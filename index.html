@@ -26,18 +26,18 @@
 
 <style>
 :root{
-  --bg:#f2f4f8; --surface:#ffffff; --panel:#ffffff; --text:#0f172a; --muted:#64748b;
-  --primary:#007aff; --primary-dark:#0a66c2; --secondary:#475569; --danger:#ef4444; --success:#10b981;
-  --orange:#f97316; --action-btn-text:#ffffff; --border:#e2e8f0;
-  --header-height: 54px; --zoom-bar-height: 40px; --base-font-size: 0.83rem;
+  --bg:#eef2f6; --surface:#ffffff; --panel:#ffffff; --text:#000000; --muted:#1e293b;
+  --primary:#007aff; --primary-dark:#0a66c2; --secondary:#334155; --danger:#dc2626; --success:#059669;
+  --orange:#ea580c; --action-btn-text:#ffffff; --border:#cbd5e1;
+  --header-height: 54px; --zoom-bar-height: 40px; --base-font-size: 0.94rem;
 }
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent;}
 html, body { margin: 0; padding: 0; min-height: 100%; width: 100%; background: var(--bg); overflow-x: hidden !important; }
-body{ color:var(--text); line-height:1.45; padding-top: calc(var(--header-height) + var(--zoom-bar-height)); padding-bottom: 64px; font-size: var(--base-font-size); }
+body{ color:#000000; font-weight:600; line-height:1.45; padding-top: calc(var(--header-height) + var(--zoom-bar-height)); padding-bottom: 64px; font-size: var(--base-font-size); }
 
 header.top{
   position:fixed;top:0;left:0;right:0;height:var(--header-height);z-index:100;padding:4px 10px;text-align:center;
-  font-weight:700;color:#ffffff;font-size:0.90rem;
+  font-weight:800;color:#ffffff;font-size:0.95rem;
   background:linear-gradient(135deg, #0a66c2 0%, #1a73e8 100%);
   box-shadow:0 2px 12px rgba(10, 102, 194, 0.22);
   display:flex;align-items:center;justify-content:center;width:100%;
@@ -45,24 +45,24 @@ header.top{
 .header-container { display:flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap; width:100%; position:relative; padding:0 38px; }
 .hamburger-btn {
   position:absolute; left:2px; top:50%; transform:translateY(-50%);
-  background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.32);
+  background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.35);
   border-radius:10px; color:#ffffff; width:36px; height:34px;
   display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
   transition:all 0.15s ease; backdrop-filter:blur(6px);
 }
 .hamburger-btn:active { background:rgba(255,255,255,0.32); transform:translateY(-50%) scale(0.94); }
 .logo-icon { width:28px; height:28px; flex-shrink:0; filter:drop-shadow(0 1px 2px rgba(0,0,0,0.18)); }
-.pill, .status{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.2);color:#fff;font-weight:600;font-size:.69rem;margin-left:2px;backdrop-filter:blur(4px);}
-.status { background:#10b981; box-shadow:0 1px 3px rgba(16,185,129,0.3); }
+.pill, .status{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.22);color:#fff;font-weight:700;font-size:.73rem;margin-left:2px;backdrop-filter:blur(4px);}
+.status { background:#059669; box-shadow:0 1px 3px rgba(5,150,105,0.35); }
 
 .new-update-banner {
   background:linear-gradient(90deg, #b45309, #dc2626); color:#ffffff; font-weight:700;
-  font-size:0.72rem; padding:5px 10px; text-align:center; display:none; align-items:center;
+  font-size:0.78rem; padding:6px 10px; text-align:center; display:none; align-items:center;
   justify-content:center; gap:6px; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.15);
 }
 .new-update-banner.visible { display:flex; }
 .feature-update-badge {
-  background:#ef4444; color:#ffffff; font-size:0.62rem; font-weight:800; padding:2px 7px;
+  background:#ef4444; color:#ffffff; font-size:0.66rem; font-weight:800; padding:2px 7px;
   border-radius:999px; margin-left:4px; display:inline-flex; align-items:center; gap:2px;
   animation:pulseGlow 1.8s infinite; vertical-align:middle;
 }
@@ -74,100 +74,100 @@ header.top{
 
 .zoom-control-bar {
   position:fixed; top:var(--header-height); left:0; right:0; height:var(--zoom-bar-height);
-  background:rgba(255,255,255,0.92); backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--border); z-index:99;
+  background:rgba(255,255,255,0.96); backdrop-filter:blur(10px);
+  border-bottom:1.5px solid var(--border); z-index:99;
   display:flex; align-items:center; justify-content:center; gap:8px; padding:0 10px;
-  font-size:0.74rem; font-weight:600; color:#334155;
+  font-size:0.80rem; font-weight:800; color:#000000;
 }
 .zoom-btn {
-  background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:2px 9px;
-  font-weight:700; font-size:0.76rem; cursor:pointer; color:#1e293b; display:flex; align-items:center; justify-content:center;
+  background:#f1f5f9; border:1.5px solid #94a3b8; border-radius:8px; padding:2px 9px;
+  font-weight:800; font-size:0.80rem; cursor:pointer; color:#000000; display:flex; align-items:center; justify-content:center;
 }
-.zoom-btn:active { transform:scale(0.94); background:#e2e8f0; }
-.zoom-slider { width:108px; max-width:28vw; cursor:pointer; height:4px; accent-color:var(--primary); }
-.zoom-badge { background:var(--primary); color:#ffffff; border-radius:999px; padding:2px 8px; font-family:monospace; font-size:0.70rem; min-width:44px; text-align:center; font-weight:700; }
-.zoom-reset-btn { background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; padding:2px 8px; font-size:0.69rem; font-weight:600; cursor:pointer; color:#475569; }
+.zoom-btn:active { transform:scale(0.94); background:#cbd5e1; }
+.zoom-slider { width:108px; max-width:28vw; cursor:pointer; height:5px; accent-color:var(--primary); }
+.zoom-badge { background:var(--primary); color:#ffffff; border-radius:999px; padding:2px 9px; font-family:monospace; font-size:0.76rem; min-width:46px; text-align:center; font-weight:800; }
+.zoom-reset-btn { background:#e2e8f0; border:1.5px solid #94a3b8; border-radius:8px; padding:2px 8px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#000000; }
 
 .wrap{ max-width:1180px; width:100%; margin:0 auto; padding:10px 8px; display:flex; flex-direction:column; gap:12px; }
 .left-col, .right-col { width:100%; min-width:0 !important; }
 .card{
-  background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px 12px;
-  box-shadow:0 4px 16px rgba(15, 23, 42, 0.04); margin-bottom:10px; position:relative; width:100%; min-width:0;
+  background:var(--surface); border:1.5px solid var(--border); border-radius:16px; padding:14px 12px;
+  box-shadow:0 4px 16px rgba(15, 23, 42, 0.05); margin-bottom:10px; position:relative; width:100%; min-width:0;
 }
-h2{margin:0 0 10px;font-size:1.00rem;font-weight:700;color:#0f172a;border-bottom:1px solid #f1f5f9;padding-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; letter-spacing:-0.01em;}
-h3{margin:10px 0 4px;font-size:0.86rem;font-weight:700;color:#1e293b;padding-bottom:4px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;}
-.muted{color:var(--muted);font-size:0.73rem}
+h2{margin:0 0 10px;font-size:1.08rem;font-weight:800;color:#000000;border-bottom:1.5px solid #e2e8f0;padding-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; letter-spacing:-0.01em;}
+h3{margin:12px 0 5px;font-size:0.95rem;font-weight:800;color:#000000;padding-bottom:4px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;}
+.muted{color:#1e293b;font-size:0.80rem;font-weight:600;}
 
 .active-project-banner {
-  background:linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border:1.5px solid #3b82f6;
+  background:linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border:1.5px solid #2563eb;
   border-radius:14px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center;
   flex-wrap:wrap; gap:8px; box-shadow:0 4px 12px rgba(59, 130, 246, 0.14);
 }
 
 .quick-quotation-card {
   background:linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%);
-  border:1.5px solid #86efac; border-radius:14px; padding:10px; margin-top:10px;
+  border:1.5px solid #6ee7b7; border-radius:14px; padding:11px; margin-top:10px;
   box-shadow:0 4px 12px rgba(16, 185, 129, 0.08);
 }
 .quick-quotation-header {
-  font-size:0.83rem; font-weight:800; color:#065f46; border-bottom:1px dashed #a7f3d0; padding-bottom:6px; margin-bottom:8px;
+  font-size:0.92rem; font-weight:800; color:#000000; border-bottom:1px dashed #6ee7b7; padding-bottom:6px; margin-bottom:8px;
   display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;
 }
 .quick-quotation-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch; }
 .quick-total-box {
-  background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; padding:8px 8px;
+  background:#ffffff; border:1.5px solid #cbd5e1; border-radius:12px; padding:9px 8px;
   text-align:center; display:flex; flex-direction:column; justify-content:center;
   box-shadow:0 2px 6px rgba(15, 23, 42, 0.04);
 }
-.quick-total-lbl { font-size:0.68rem; color:#475569; font-weight:700; display:block; margin-bottom:2px; }
-.quick-total-val { font-size:1.02rem; color:#065f46; font-weight:800; letter-spacing:-0.01em; }
+.quick-total-lbl { font-size:0.76rem; color:#000000; font-weight:800; display:block; margin-bottom:2px; }
+.quick-total-val { font-size:1.12rem; color:#047857; font-weight:900; letter-spacing:-0.01em; }
 
 .save-project-btn {
-  background:linear-gradient(135deg, #0d9488, #0f766e); color:#ffffff; border:none; border-radius:10px; padding:8px 12px;
-  font-weight:700; font-size:0.80rem; cursor:pointer; width:100%; margin-top:8px;
+  background:linear-gradient(135deg, #0d9488, #0f766e); color:#ffffff; border:none; border-radius:10px; padding:10px 12px;
+  font-weight:800; font-size:0.88rem; cursor:pointer; width:100%; margin-top:9px;
   display:inline-flex; align-items:center; justify-content:center; gap:5px;
   box-shadow:0 2px 8px rgba(15, 118, 110, 0.25); transition:transform 0.12s ease;
 }
 .save-project-btn:active { transform:scale(0.98); }
 
 .use-stock-banner {
-  background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:10px;
+  background:#eff6ff; border:1.5px solid #60a5fa; border-radius:12px; padding:10px;
   margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
 }
 .use-stock-btn {
-  background:#0284c7; color:#ffffff; border:none; border-radius:9px; padding:7px 14px;
-  font-weight:700; font-size:0.76rem; cursor:pointer; box-shadow:0 2px 6px rgba(2,132,199,0.25);
+  background:#0284c7; color:#ffffff; border:none; border-radius:9px; padding:8px 14px;
+  font-weight:800; font-size:0.82rem; cursor:pointer; box-shadow:0 2px 6px rgba(2,132,199,0.25);
 }
-.use-stock-btn.applied { background:#10b981; cursor:default; }
+.use-stock-btn.applied { background:#059669; cursor:default; }
 
 .history-card {
-  background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:10px;
+  background:#f8fafc; border:1.5px solid var(--border); border-radius:12px; padding:11px;
   margin-bottom:9px; position:relative; user-select:none; -webkit-user-select:none;
-  cursor:pointer; transition:all 0.15s ease; box-shadow:0 1px 4px rgba(15,23,42,0.04);
+  cursor:pointer; transition:all 0.15s ease; box-shadow:0 1px 4px rgba(15,23,42,0.05);
 }
 .history-card:hover { border-color:var(--primary); background:#ffffff; }
-.history-card.holding { background:#fee2e2; border-color:#ef4444; }
+.history-card.holding { background:#fee2e2; border-color:#dc2626; }
 .history-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:4px; }
-.history-party-name { font-size:0.92rem; font-weight:800; color:#0f172a; word-break:break-word; }
-.history-meta { font-size:0.70rem; color:var(--muted); margin-bottom:6px; }
+.history-party-name { font-size:1.00rem; font-weight:800; color:#000000; word-break:break-word; }
+.history-meta { font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:6px; }
 .history-rate-box {
-  background:#ffffff; border:1px solid #e2e8f0; border-radius:9px; padding:6px 9px;
-  display:flex; justify-content:space-between; align-items:center; font-size:0.77rem; font-weight:700;
-  margin-bottom:7px; color:#065f46;
+  background:#ffffff; border:1.5px solid #cbd5e1; border-radius:9px; padding:7px 10px;
+  display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; font-weight:800;
+  margin-bottom:7px; color:#000000;
 }
 .history-actions { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
 .hist-dots-btn {
-  background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; color:#475569;
-  font-weight:900; font-size:0.90rem; line-height:1; padding:4px 8px; cursor:pointer;
+  background:#ffffff; border:1.5px solid #94a3b8; border-radius:8px; color:#000000;
+  font-weight:900; font-size:0.95rem; line-height:1; padding:4px 9px; cursor:pointer;
 }
 .hist-dots-menu {
-  position:absolute; top:38px; right:10px; background:#ffffff; border:1px solid #e2e8f0;
-  border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,0.16); z-index:20; display:none; padding:5px;
+  position:absolute; top:38px; right:10px; background:#ffffff; border:1.5px solid #cbd5e1;
+  border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,0.18); z-index:20; display:none; padding:5px;
 }
 .hist-dots-menu.open { display:block; }
 .hist-delete-opt {
-  background:#ef4444; color:#ffffff; border:none; border-radius:7px; padding:6px 12px;
-  font-size:0.74rem; font-weight:700; cursor:pointer; white-space:nowrap;
+  background:#dc2626; color:#ffffff; border:none; border-radius:7px; padding:7px 12px;
+  font-size:0.80rem; font-weight:800; cursor:pointer; white-space:nowrap;
 }
 
 .ad-strict-overlay {
@@ -177,7 +177,6 @@ h3{margin:10px 0 4px;font-size:0.86rem;font-weight:700;color:#1e293b;padding-bot
 }
 .ad-strict-overlay.open { display:flex; }
 
-/* AD BLOCKER HARD LOCK WALL */
 .adblocker-wall {
   position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15, 23, 42, 0.96);
   backdrop-filter:blur(8px); z-index:100000; display:none; flex-direction:column;
@@ -185,95 +184,95 @@ h3{margin:10px 0 4px;font-size:0.86rem;font-weight:700;color:#1e293b;padding-bot
 }
 .adblocker-wall.open { display:flex; }
 .adblocker-card {
-  background:#ffffff; color:#0f172a; border-radius:20px; max-width:420px; width:100%;
+  background:#ffffff; color:#000000; border-radius:20px; max-width:420px; width:100%;
   padding:22px 18px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.45);
-  border:2px solid #ef4444;
+  border:2px solid #dc2626;
 }
 
 .row{display:grid;grid-template-columns:1fr; gap:8px; margin-bottom:8px; width:100%;}
-.lbl { display:block; margin-bottom:2px; font-size:0.76rem; font-weight:700; color:#1e293b; }
-.sub-lbl { display:block; font-size:0.68rem; color:var(--muted); font-weight:400; margin-top:-1px; margin-bottom:4px; line-height:1.25; }
-.section-guide { font-size:0.70rem; color:var(--muted); margin-bottom:6px; line-height:1.35; font-weight:normal; }
+.lbl { display:block; margin-bottom:2px; font-size:0.86rem; font-weight:800; color:#000000; }
+.sub-lbl { display:block; font-size:0.76rem; color:#1e293b; font-weight:600; margin-top:-1px; margin-bottom:4px; line-height:1.3; }
+.section-guide { font-size:0.78rem; color:#1e293b; margin-bottom:6px; line-height:1.35; font-weight:600; }
 
 .input, textarea, select{
-  width:100%; border:1.5px solid #e2e8f0; background:#f8fafc; color:var(--text);
-  border-radius:10px; padding:7px 10px; font-size:0.82rem;
+  width:100%; border:1.5px solid #cbd5e1; background:#f8fafc; color:#000000; font-weight:700;
+  border-radius:10px; padding:8px 10px; font-size:0.92rem;
   transition:border-color .18s, box-shadow .18s, background .18s; -webkit-appearance:none;
 }
-.input:focus, textarea:focus, select:focus{outline:none; background:#ffffff; border-color:var(--primary); box-shadow:0 0 0 3px rgba(0, 122, 255, .14);}
-textarea.input[rows="4"] { min-height:136px; padding:8px 10px; font-size:0.84rem; resize:vertical; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.input:focus, textarea:focus, select:focus{outline:none; background:#ffffff; border-color:var(--primary); box-shadow:0 0 0 3px rgba(0, 122, 255, .16);}
+textarea.input[rows="4"] { min-height:142px; padding:9px 10px; font-size:0.96rem; font-weight:800; color:#000000; resize:vertical; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
 
 .input-guide-grid { display:grid; grid-template-columns:6fr 4fr; gap:8px; align-items:stretch; width:100%; }
 .guide-box {
-  background:#f0f7ff; border:1px solid #bfdbfe; border-radius:10px; padding:8px 9px;
-  font-size:0.69rem; line-height:1.45; color:#1e3a8a; display:flex; flex-direction:column; justify-content:center; gap:3px;
+  background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; padding:8px 9px;
+  font-size:0.78rem; font-weight:700; line-height:1.45; color:#000000; display:flex; flex-direction:column; justify-content:center; gap:4px;
 }
 .guide-box div { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
-.guide-pill { background:#ffffff; border:1px solid #93c5fd; padding:0 5px; border-radius:6px; font-weight:700; color:#1d4ed8; font-family:monospace; font-size:0.70rem; }
-.modal-guide-banner { background:#eff6ff; border-left:3.5px solid var(--primary); padding:8px 10px; font-size:0.73rem; color:#1e3a8a; border-radius:0 10px 10px 0; margin-bottom:10px; line-height:1.4; }
+.guide-pill { background:#ffffff; border:1.5px solid #60a5fa; padding:1px 6px; border-radius:6px; font-weight:800; color:#000000; font-family:monospace; font-size:0.78rem; }
+.modal-guide-banner { background:#eff6ff; border-left:4px solid var(--primary); padding:9px 10px; font-size:0.80rem; font-weight:700; color:#000000; border-radius:0 10px 10px 0; margin-bottom:10px; line-height:1.4; }
 
-.gear-btn { background:#f1f5f9; border:1px solid #cbd5e1; font-size:0.75rem; cursor:pointer; color:#0f172a; padding:5px 10px; border-radius:10px; font-weight:700; display:inline-flex; align-items:center; gap:4px; }
-.stock-direct-btn { background:#e0f2fe; border:1px solid #7dd3fc; font-size:0.74rem; cursor:pointer; color:#0369a1; padding:4px 10px; border-radius:9px; font-weight:700; display:inline-flex; align-items:center; gap:4px; }
+.gear-btn { background:#e2e8f0; border:1.5px solid #94a3b8; font-size:0.82rem; cursor:pointer; color:#000000; padding:6px 11px; border-radius:10px; font-weight:800; display:inline-flex; align-items:center; gap:4px; }
+.stock-direct-btn { background:#e0f2fe; border:1.5px solid #38bdf8; font-size:0.80rem; cursor:pointer; color:#000000; padding:5px 11px; border-radius:9px; font-weight:800; display:inline-flex; align-items:center; gap:4px; }
 
-.toolbar { margin-top:10px; display:flex; flex-direction:column; gap:7px; }
-.toolbar .btn-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.toolbar { margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+.toolbar .btn-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 
 .btn{
-  border:0; color:var(--action-btn-text); cursor:pointer; font-weight:700; padding:8px 10px;
-  border-radius:10px; box-shadow:0 2px 6px rgba(15, 23, 42, 0.12); font-size:0.80rem;
+  border:0; color:var(--action-btn-text); cursor:pointer; font-weight:800; padding:9px 10px;
+  border-radius:10px; box-shadow:0 2px 6px rgba(15, 23, 42, 0.14); font-size:0.88rem;
   white-space:normal; width:100%; text-align:center; transition:all 0.14s ease;
   background:var(--primary); display:inline-flex; align-items:center; justify-content:center; gap:4px;
 }
 .btn:active { transform:scale(0.97); }
-.b-action-2 { background:#475569; } .b-danger { background:#ef4444; } .b-success { background:#10b981; }
+.b-action-2 { background:#334155; } .b-danger { background:#dc2626; } .b-success { background:#059669; }
 
 .mode-selector { position:relative; width:100%; }
 .mode-dropdown {
   position:absolute; top:100%; left:0; right:0; z-index:100; background:#ffffff;
-  border:1px solid #cbd5e1; border-radius:12px; box-shadow:0 10px 25px rgba(15, 23, 42, 0.16);
+  border:1.5px solid #94a3b8; border-radius:12px; box-shadow:0 10px 25px rgba(15, 23, 42, 0.18);
   display:none; padding:6px; margin-top:5px; max-height:220px; overflow-y:auto;
 }
 .mode-dropdown.open { display:grid; grid-template-columns:repeat(2, 1fr); gap:5px; }
-.mode-dropdown .btn { padding:6px 4px; font-size:0.76rem; background-color:#334155; border-radius:8px; }
+.mode-dropdown .btn { padding:7px 4px; font-size:0.82rem; background-color:#1e293b; border-radius:8px; }
 
 .toggle-group { display:inline-flex; align-items:center; gap:4px; }
-.toggle-pill { background:#475569; color:#fff; border:none; padding:4px 10px; border-radius:999px; font-size:0.70rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+.toggle-pill { background:#334155; color:#fff; border:none; padding:5px 11px; border-radius:999px; font-size:0.76rem; font-weight:800; cursor:pointer; white-space:nowrap; }
 .toggle-pill.active-orange { background:var(--orange); }
 .toggle-pill.active-green { background:var(--success); }
 .toggle-pill.active-blue { background:var(--primary); }
 .toggle-pill.active-purple { background:#7c3aed; }
 .info-icon-btn {
-  background:#f1f5f9; border:1px solid #cbd5e1; border-radius:50%; width:22px; height:22px;
-  font-size:0.70rem; font-weight:800; cursor:pointer; color:var(--primary); display:inline-flex;
+  background:#e2e8f0; border:1.5px solid #94a3b8; border-radius:50%; width:24px; height:24px;
+  font-size:0.76rem; font-weight:900; cursor:pointer; color:#000000; display:inline-flex;
   align-items:center; justify-content:center; padding:0; line-height:1;
 }
 
-.table-wrap { width:100% !important; max-width:100% !important; min-width:0 !important; overflow-x:auto !important; overflow-y:hidden !important; margin-bottom:10px; display:block; -webkit-overflow-scrolling:touch; border-radius:10px; border:1px solid #e2e8f0; }
+.table-wrap { width:100% !important; max-width:100% !important; min-width:0 !important; overflow-x:auto !important; overflow-y:hidden !important; margin-bottom:10px; display:block; -webkit-overflow-scrolling:touch; border-radius:10px; border:1.5px solid #cbd5e1; }
 table{ width:100%; min-width:320px; border-collapse:collapse; border-spacing:0; background:#ffffff; }
-th, td{ border-bottom:1px solid #e2e8f0; border-right:1px solid #f1f5f9; padding:6px 6px; text-align:left; font-size:0.73rem; word-break:break-word; }
+th, td{ border-bottom:1px solid #cbd5e1; border-right:1px solid #e2e8f0; padding:7px 6px; text-align:left; font-size:0.82rem; word-break:break-word; color:#000000; }
 th:last-child, td:last-child { border-right:none; }
 tr:last-child td { border-bottom:none; }
-th{ background:#f1f5f9; font-weight:700; color:#1e293b; text-align:left; white-space:normal; }
-td{ font-weight:500; color:#334155; }
+th{ background:#e2e8f0; font-weight:800; color:#000000; text-align:left; white-space:normal; }
+td{ font-weight:700; color:#000000; }
 td.text-right, th.text-right { text-align:right !important; }
 td.text-center, th.text-center { text-align:center !important; }
 tr:nth-child(even) td{ background:#f8fafc; }
 
-.modal{ position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15, 23, 42, 0.55); backdrop-filter:blur(4px); z-index:1000; display:none; justify-content:center; align-items:flex-start; padding:14px 8px; overflow-y:auto; overflow-x:hidden; }
+.modal{ position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15, 23, 42, 0.58); backdrop-filter:blur(4px); z-index:1000; display:none; justify-content:center; align-items:flex-start; padding:14px 8px; overflow-y:auto; overflow-x:hidden; }
 .modal.open{ display:flex; }
-.box{ background:#ffffff; border-radius:18px; padding:14px 12px; width:100%; max-width:560px; box-shadow:0 20px 45px rgba(15, 23, 42, 0.25); margin:0 auto; }
-.modal h4{ font-size:0.98rem; color:#0f172a; margin:0 0 8px; padding-bottom:6px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;}
+.box{ background:#ffffff; border-radius:18px; padding:14px 12px; width:100%; max-width:560px; box-shadow:0 20px 45px rgba(15, 23, 42, 0.28); margin:0 auto; color:#000000; }
+.modal h4{ font-size:1.04rem; font-weight:800; color:#000000; margin:0 0 8px; padding-bottom:6px; border-bottom:1.5px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center;}
 
-.wc-card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:9px; margin-bottom:8px; }
-.wc-card h4 { font-size:0.82rem; border-bottom:1px dashed #cbd5e1; padding-bottom:4px; margin-bottom:7px; color:var(--primary-dark); font-weight:700; }
+.wc-card { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; margin-bottom:9px; }
+.wc-card h4 { font-size:0.90rem; border-bottom:1px dashed #94a3b8; padding-bottom:4px; margin-bottom:7px; color:#000000; font-weight:800; }
 
-.wc-tab-row { display:flex; gap:5px; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px; flex-wrap:wrap; }
-.wc-tab-row .tab { background-color:#64748b; padding:5px 10px; font-size:0.74rem; font-weight:700; border-radius:999px; color:#ffffff !important; border:none; cursor:pointer; min-width:40px; text-align:center; display:inline-block; }
+.wc-tab-row { display:flex; gap:5px; margin-bottom:8px; border-bottom:1px solid #cbd5e1; padding-bottom:6px; flex-wrap:wrap; }
+.wc-tab-row .tab { background-color:#475569; padding:6px 11px; font-size:0.80rem; font-weight:800; border-radius:999px; color:#ffffff !important; border:none; cursor:pointer; min-width:42px; text-align:center; display:inline-block; }
 .wc-tab-row .tab.active { background-color:var(--primary) !important; color:#ffffff !important; }
 
-.chk-grid { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:5px; }
-.chk-item { font-size:0.75rem; display:flex; align-items:center; gap:5px; cursor:pointer; }
-.grid-4 { display:grid; grid-template-columns:1.15fr 1fr 1fr 1fr; gap:5px; }
+.chk-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+.chk-item { font-size:0.84rem; font-weight:700; color:#000000; display:flex; align-items:center; gap:6px; cursor:pointer; }
+.grid-4 { display:grid; grid-template-columns:1.15fr 1fr 1fr 1fr; gap:6px; }
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -281,7 +280,6 @@ tr:nth-child(even) td{ background:#f8fafc; }
 </head>
 <body>
 
-<!-- AD BLOCKER BAIT ELEMENT -->
 <div id="ad-bait-sensor" class="adsbox ad-banner ad-unit pub_300x250" style="width:1px;height:1px;position:absolute;left:-9999px;top:-9999px;pointer-events:none;">&nbsp;</div>
 
 <header class="top">
@@ -311,9 +309,9 @@ tr:nth-child(even) td{ background:#f8fafc; }
 <div class="zoom-control-bar">
   <span>🔍 <span id="zoomBarLabel">स्क्रीन फिट (Zoom):</span></span>
   <button id="zoomOutBtn" class="zoom-btn" type="button" title="Zoom Out">➖</button>
-  <input id="zoomSlider" class="zoom-slider" type="range" min="60" max="140" step="5" value="100" />
+  <input id="zoomSlider" class="zoom-slider" type="range" min="60" max="100" step="5" value="100" />
   <span id="zoomBadge" class="zoom-badge">100%</span>
-  <button id="zoomInBtn" class="zoom-btn" type="button" title="Zoom In">➕</button>
+  <button id="zoomInBtn" class="zoom-btn" type="button" title="Zoom In (Max 100%)">➕</button>
   <button id="zoomResetBtn" class="zoom-reset-btn" type="button" title="Reset Zoom">Reset</button>
 </div>
 
@@ -323,15 +321,14 @@ tr:nth-child(even) td{ background:#f8fafc; }
 </div>
 
 <main class="wrap" id="mainAppWrap">
-  <!-- ACTIVE PROJECT EDIT BANNER -->
   <div id="activeProjectBanner" class="active-project-banner" style="display:none;">
     <div>
-      <div style="font-size:0.86rem; font-weight:800; color:#1e3a8a;">📂 Editing Project: <span id="activeProjectNameDisplay"></span></div>
-      <div style="font-size:0.70rem; color:#475569;">यहाँ के सभी बदलाव सिर्फ इसी प्रोजेक्ट में सेव होंगे (Home पेज सुरक्षित है)।</div>
+      <div style="font-size:0.92rem; font-weight:800; color:#000000;">📂 Editing Project: <span id="activeProjectNameDisplay"></span></div>
+      <div style="font-size:0.76rem; font-weight:700; color:#1e293b;">यहाँ के सभी बदलाव सिर्फ इसी प्रोजेक्ट में सेव होंगे (Home पेज सुरक्षित है)।</div>
     </div>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-      <button id="updateActiveProjectBtn" class="btn b-success" type="button" style="width:auto; padding:6px 12px; font-size:0.75rem;">💾 Save Changes</button>
-      <button id="exitProjectEditBtn" class="btn b-danger" type="button" style="width:auto; padding:6px 12px; font-size:0.75rem;">⬅️ Back to Home</button>
+      <button id="updateActiveProjectBtn" class="btn b-success" type="button" style="width:auto; padding:7px 12px; font-size:0.80rem;">💾 Save Changes</button>
+      <button id="exitProjectEditBtn" class="btn b-danger" type="button" style="width:auto; padding:7px 12px; font-size:0.80rem;">⬅️ Back to Home</button>
     </div>
   </div>
 
@@ -377,7 +374,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
       </div>
 
       <div class="toolbar">
-        <button id="calculateBtn" class="btn b-success" type="button" style="font-size:0.90rem; padding:9px; font-weight:700;">🧮 हिसाब लगाएं (Calculate Project)</button>
+        <button id="calculateBtn" class="btn b-success" type="button" style="font-size:0.96rem; padding:10px; font-weight:800;">🧮 हिसाब लगाएं (Calculate Project)</button>
         <button id="unitModeBtn" class="btn b-action-2" type="button">📏 यूनिट बदलें (Unit: Inches / Sut)</button>
 
         <div class="btn-row-2">
@@ -400,21 +397,21 @@ tr:nth-child(even) td{ background:#f8fafc; }
           <span id="quickCardTitle">🏷️ फाइनल कोटेशन व कुल बिल (Final Quotation & Grand Total)</span>
         </div>
         <div class="quick-quotation-grid" id="quickQuotationGrid">
-          <div class="quick-total-box" style="border-color:#10b981;">
+          <div class="quick-total-box" style="border-color:#059669;">
             <span class="quick-total-lbl" id="quickTotalLbl">कुल बिल राशि (GRAND TOTAL)</span>
             <span class="quick-total-val" id="quickGrandTotalVal">₹ 0.00</span>
           </div>
-          <div class="quick-total-box" style="border-color:#3b82f6;">
+          <div class="quick-total-box" style="border-color:#2563eb;">
             <span class="quick-total-lbl" id="quickAvgRateLbl">औसत भाव (Avg Rate/Sq.Ft)</span>
-            <span class="quick-total-val" id="quickAvgRateVal" style="color:#1d4ed8; font-size:0.96rem;">₹ 0.00 / Sq.Ft</span>
+            <span class="quick-total-val" id="quickAvgRateVal" style="color:#1d4ed8; font-size:1.05rem;">₹ 0.00 / Sq.Ft</span>
           </div>
-          <div class="quick-total-box" style="border-color:#8b5cf6;">
+          <div class="quick-total-box" style="border-color:#7c3aed;">
             <span class="quick-total-lbl" id="quickWinCountLbl">कुल विंडो (Window Count)</span>
-            <span class="quick-total-val" id="quickWinCountVal" style="color:#6d28d9; font-size:0.96rem;">0 Nos</span>
+            <span class="quick-total-val" id="quickWinCountVal" style="color:#5b21b6; font-size:1.05rem;">0 Nos</span>
           </div>
-          <div class="quick-total-box" style="border-color:#f59e0b;">
+          <div class="quick-total-box" style="border-color:#d97706;">
             <span class="quick-total-lbl" id="quickWinSqFtLbl">कुल एरिया (Window Sq.Ft)</span>
-            <span class="quick-total-val" id="quickWinSqFtVal" style="color:#b45309; font-size:0.96rem;">0.00 Sq.Ft</span>
+            <span class="quick-total-val" id="quickWinSqFtVal" style="color:#b45309; font-size:1.05rem;">0.00 Sq.Ft</span>
           </div>
         </div>
         <button id="saveProjectBtn" class="save-project-btn" type="button">💾 प्रोजेक्ट सेव करें (Save Project to History)</button>
@@ -484,17 +481,17 @@ tr:nth-child(even) td{ background:#f8fafc; }
 <!-- AD BLOCKER HARD LOCK WALL -->
 <div id="adBlockerWall" class="adblocker-wall">
   <div class="adblocker-card">
-    <div style="font-size:2.4rem; margin-bottom:6px;">🚫</div>
-    <h3 style="justify-content:center; color:#dc2626; font-size:1.15rem; margin:0 0 8px; border:none;">⚠️ Disable Ad Blocker!</h3>
-    <div style="font-size:0.84rem; font-weight:700; color:#1e293b; margin-bottom:8px;">
+    <div style="font-size:2.6rem; margin-bottom:6px;">🚫</div>
+    <h3 style="justify-content:center; color:#dc2626; font-size:1.25rem; margin:0 0 8px; border:none;">⚠️ Disable Ad Blocker!</h3>
+    <div style="font-size:0.95rem; font-weight:800; color:#000000; margin-bottom:8px;">
       कृपया पहले अपने फ़ोन का Ad Blocker बंद करें!
     </div>
-    <div style="font-size:0.76rem; color:#475569; line-height:1.5; margin-bottom:12px; background:#fef2f2; border:1px solid #fecaca; padding:10px; border-radius:10px;">
+    <div style="font-size:0.84rem; font-weight:700; color:#000000; line-height:1.5; margin-bottom:14px; background:#fef2f2; border:1.5px solid #fca5a5; padding:11px; border-radius:10px;">
       आपके फ़ोन में <strong>Ad Blocker / Private DNS / AdGuard</strong> चालू है। यह एक मुफ़्त ऐप है जो विज्ञापनों (Ads) से चलता है।<br><br>
       <strong>कैसे बंद करें:</strong><br>
       Phone Settings → Network / Connections → <strong>Private DNS → Off (बंद करें)</strong> या अपना Ad Blocker / VPN बंद करें।
     </div>
-    <button id="recheckAdBlockerBtn" class="btn b-danger" type="button" style="font-size:0.86rem; padding:10px;">
+    <button id="recheckAdBlockerBtn" class="btn b-danger" type="button" style="font-size:0.92rem; padding:11px;">
       🔄 मैंने बंद कर दिया — दोबारा जाँचें (Recheck)
     </button>
   </div>
@@ -502,8 +499,8 @@ tr:nth-child(even) td{ background:#f8fafc; }
 
 <!-- STRICT AD LOCK OVERLAY -->
 <div id="adStrictOverlay" class="ad-strict-overlay">
-  <div style="font-size:1.2rem; font-weight:800; margin-bottom:8px;">⏳ विज्ञापन चल रहा है...</div>
-  <div style="font-size:0.85rem; color:#cbd5e1;">कृपया पूरा विज्ञापन देखने के बाद ही आगे बढ़ें। (Back Disabled)</div>
+  <div style="font-size:1.25rem; font-weight:800; margin-bottom:8px;">⏳ विज्ञापन चल रहा है...</div>
+  <div style="font-size:0.90rem; color:#f1f5f9; font-weight:700;">कृपया पूरा विज्ञापन देखने के बाद ही आगे बढ़ें। (Back Disabled)</div>
 </div>
 
 <!-- HISTORY MODAL -->
@@ -511,7 +508,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
   <div class="box" style="max-width:540px;">
     <h4>
       <span>📜 पार्टी प्रोजेक्ट हिस्ट्री (Saved Party Projects)</span>
-      <button id="historyCloseBtn" class="btn b-danger" type="button" style="width:auto; padding:4px 12px; font-size:0.75rem;">✖ बंद करें</button>
+      <button id="historyCloseBtn" class="btn b-danger" type="button" style="width:auto; padding:5px 13px; font-size:0.82rem;">✖ बंद करें</button>
     </h4>
     <div class="modal-guide-banner">
       💡 <strong>निर्देश:</strong> प्रोजेक्ट को पूरा एडिट करने के लिए कार्ड पर क्लिक करें। डिलीट करने के लिए <strong>⋮</strong> दबाएं या कार्ड को <strong>दबाकर रखें (Press & Hold)</strong>।
@@ -526,7 +523,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
     <h4>💾 प्रोजेक्ट सेव करें (Save Party Project)</h4>
     <div class="wc-card">
       <label class="lbl" for="partyNameInput">पार्टी / कस्टमर का नाम दर्ज करें (Party Name):</label>
-      <input id="partyNameInput" class="input" type="text" placeholder="e.g. Suresh Ji Site" style="margin-top:4px; font-size:0.86rem; padding:7px;" />
+      <input id="partyNameInput" class="input" type="text" placeholder="e.g. Suresh Ji Site" style="margin-top:4px;" />
     </div>
     <div class="row" style="margin-top:10px; grid-template-columns:1fr 1fr;">
       <button id="saveProjectConfirmBtn" class="btn b-success" type="button">✔️ सेव करें (Save)</button>
@@ -538,22 +535,22 @@ tr:nth-child(even) td{ background:#f8fafc; }
 <!-- WHAT'S NEW / UPDATE NOTICE MODAL -->
 <div id="updateNoticeModal" class="modal">
   <div class="box" style="max-width:480px;">
-    <h4 style="color:#d97706;">🚀 नया ऐप अपडेट उपलब्ध है! (WindowCraft v1.0.5)</h4>
-    <div style="font-size:0.77rem; line-height:1.55; color:#1e293b;">
-      <div style="background:#fef3c7; border-left:3px solid #f59e0b; padding:9px; border-radius:8px; margin-bottom:8px;">
-        <strong style="color:#92400e;">✨ इस नए अपडेट में जोड़े गए खास फ़ीचर्स:</strong><br>
+    <h4 style="color:#b45309;">🚀 नया ऐप अपडेट उपलब्ध है! (WindowCraft v1.0.5)</h4>
+    <div style="font-size:0.84rem; font-weight:700; line-height:1.55; color:#000000;">
+      <div style="background:#fef3c7; border-left:4px solid #d97706; padding:10px; border-radius:8px; margin-bottom:8px;">
+        <strong style="color:#78350f;">✨ इस नए अपडेट में जोड़े गए खास फ़ीचर्स:</strong><br>
         1. <strong>🪟 कांच के 3 नए बिलिंग मोड:</strong> नॉर्मल 6" स्टेप, 1" टफ़न मोड (+1" W&H) और 2" टफ़न मोड (+2" W&H)।<br>
         2. <strong>📏 ट्रैक पट्टी में आधा सूत (.5):</strong> ट्रैक पट्टी कटिंग में भी अब आधा सूत (.5 / ½) सपोर्ट चालू है।<br>
         3. <strong>🗑️ 2-स्टेप सेफ क्लियर बटन:</strong> गलती से डेटा डिलीट होने से बचाने के लिए 2-क्लिक कन्फर्मेशन।<br>
         4. <strong>📜 एडिटेबल पार्टी प्रोजेक्ट हिस्ट्री:</strong> अपने प्रोजेक्ट को पार्टी के नाम से सेव करें, अलग डेटा के साथ एडिट करें और कभी भी PDF निकालें।
       </div>
-      <div style="color:#475569; font-size:0.72rem;">
+      <div style="color:#1e293b; font-size:0.78rem;">
         💡 <em>(नोट: यदि आपने प्ले स्टोर से पहले ही अपडेट कर लिया है, तो 'अपडेट देख लिया' पर क्लिक करें।)</em>
       </div>
     </div>
     <div style="margin-top:12px; display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-      <a id="playStoreUpdateLink" href="https://play.google.com/store/apps/details?id=com.windowcraft.pro" target="_blank" class="btn b-success" style="flex:1; text-decoration:none; padding:7px 10px;">📲 Play Store से अपडेट करें</a>
-      <button id="dismissUpdateNoticeBtn" class="btn b-action-2" style="flex:1; padding:7px 10px;">✔️ समझ गया</button>
+      <a id="playStoreUpdateLink" href="https://play.google.com/store/apps/details?id=com.windowcraft.pro" target="_blank" class="btn b-success" style="flex:1; text-decoration:none; padding:8px 10px;">📲 Play Store से अपडेट करें</a>
+      <button id="dismissUpdateNoticeBtn" class="btn b-action-2" style="flex:1; padding:8px 10px;">✔️ समझ गया</button>
     </div>
   </div>
 </div>
@@ -562,9 +559,9 @@ tr:nth-child(even) td{ background:#f8fafc; }
 <div id="infoModal" class="modal">
   <div class="box" style="max-width:480px;">
     <h4 id="infoModalTitle">ℹ️ मोड जानकारी (Mode Information)</h4>
-    <div id="infoModalBody" style="font-size:0.76rem; line-height:1.5; color:#334155;"></div>
+    <div id="infoModalBody" style="font-size:0.84rem; font-weight:700; line-height:1.55; color:#000000;"></div>
     <div style="margin-top:12px; text-align:right;">
-      <button id="infoModalCloseBtn" class="btn b-success" type="button" style="width:auto; padding:6px 18px;">समझ गया (Close)</button>
+      <button id="infoModalCloseBtn" class="btn b-success" type="button" style="width:auto; padding:7px 20px;">समझ गया (Close)</button>
     </div>
   </div>
 </div>
@@ -578,7 +575,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
     </div>
     <div class="wc-card">
       <label class="lbl" id="pdfCustLbl" for="pdfCustomNameInput">कस्टमर या प्रोजेक्ट का नाम दर्ज करें:</label>
-      <input id="pdfCustomNameInput" class="input" type="text" value="" placeholder="e.g. Ramesh_Window_Project" style="margin-top:4px; font-size:0.85rem; padding:7px;" />
+      <input id="pdfCustomNameInput" class="input" type="text" value="" placeholder="e.g. Ramesh_Window_Project" style="margin-top:4px;" />
     </div>
     <div class="row" style="margin-top:10px; grid-template-columns:1fr 1fr;">
       <button id="pdfConfirmBtn" class="btn b-success" type="button">📥 डाउनलोड PDF (Download)</button>
@@ -600,7 +597,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
       <div class="row" style="grid-template-columns:1fr;">
         <div class="group">
           <label class="lbl" id="langSelectLbl">ऐप की भाषा चुनें (Select App Language):</label>
-          <select id="languageSelect" class="input" style="font-weight:700;">
+          <select id="languageSelect" class="input" style="font-weight:800;">
             <option value="hi_en">हिन्दी + English (Bilingual - मिश्रित)</option>
             <option value="hi">केवल हिन्दी (Pure Hindi)</option>
             <option value="en">English (Pure English)</option>
@@ -634,7 +631,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
       <div class="row" style="margin-top:4px; grid-template-columns:1fr;">
         <div class="group">
           <label class="lbl" id="glassModeLbl">कांच बिलिंग मोड (Glass Area Calculation Mode):</label>
-          <select id="glassModeSelect" class="input" style="font-weight:700; color:#4338ca;">
+          <select id="glassModeSelect" class="input" style="font-weight:800; color:#312e81;">
             <option value="normal_6step">1. सामान्य 6" स्टेप मोड (Normal 6" Step)</option>
             <option value="toughened_1inch">2. 1" टफ़न मोड (+1" Width & Height टफ़न ग्लास)</option>
             <option value="toughened_2inch">3. 2" टफ़न मोड (+2" Width & Height टफ़न ग्लास)</option>
@@ -679,8 +676,8 @@ tr:nth-child(even) td{ background:#f8fafc; }
 <!-- RULES MODAL -->
 <div id="rulesModal" class="modal">
   <div class="box" style="max-width:580px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px; margin-bottom:6px;">
-      <h4 id="rulesModalHeader" style="border-bottom:none; margin-bottom:0; font-size:0.94rem;">📐 विंडो रूल्स और कटिंग फ़ॉर्मूला (Window Rules & Formulas)</h4>
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #cbd5e1; padding-bottom:6px; margin-bottom:6px;">
+      <h4 id="rulesModalHeader" style="border-bottom:none; margin-bottom:0; font-size:1.00rem;">📐 विंडो रूल्स और कटिंग फ़ॉर्मूला (Window Rules & Formulas)</h4>
     </div>
     <div class="modal-guide-banner" id="rulesModalBanner">
       💡 <strong>निर्देश:</strong> भाग (Divide By) में 0, 1, 2, 3... अपनी पसंद से लिखें। (0 या 1 = पूरा पीस, 2 = 2 टुकड़ों में divide). आधा सूत के लिए <span class="guide-pill">3.5.5</span> लिखें।
@@ -688,7 +685,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
 
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px; flex-wrap:wrap;">
       <div class="wc-tab-row" id="rulesTabContainer" style="margin-bottom:0; border-bottom:none; flex:1;"></div>
-      <button id="addCustomModeBtn" class="btn b-success" type="button" style="width:auto; padding:5px 12px; font-size:0.75rem;">➕ नई विंडो जोड़ें (Add Custom)</button>
+      <button id="addCustomModeBtn" class="btn b-success" type="button" style="width:auto; padding:6px 12px; font-size:0.80rem;">➕ नई विंडो जोड़ें (Add Custom)</button>
     </div>
     
     <div id="rulesBody"></div>
@@ -713,15 +710,15 @@ tr:nth-child(even) td{ background:#f8fafc; }
         </div>
       </div>
       <div style="margin-top:6px; margin-bottom:6px;">
-        <label class="lbl" style="color:var(--primary-dark);">ट्रैक का प्रकार (Track Architecture):</label>
-        <select id="customTrackArchitecture" class="input" style="font-weight:600;">
+        <label class="lbl">ट्रैक का प्रकार (Track Architecture):</label>
+        <select id="customTrackArchitecture" class="input" style="font-weight:700;">
           <option value="sameOuter">1. चारों तरफ एक जैसी ट्रैक (Domal Style - 1 Track Bin)</option>
           <option value="topSidesBottom">2. 3 साइड टॉप + 1 बॉटम ट्रैक (N2/N3 Style - 2 Track Bins)</option>
           <option value="topBottomSides">3. टॉप/बॉटम + साइड्स अलग (2+2 Style - 2 Track Bins)</option>
         </select>
       </div>
       <div style="margin-top:6px; margin-bottom:6px;">
-        <label class="chk-item" style="font-weight:bold; color:var(--primary-dark);">
+        <label class="chk-item">
           <input type="checkbox" id="customIncludeJali"> 🦟 मच्छर जाली शामिल करें
         </label>
       </div>
@@ -767,9 +764,6 @@ const ADMOB_CONFIG = {
   rewarded: "ca-app-pub-7546176089076400/3275677784"
 };
 
-// ==========================================
-// AD BLOCKER SENSOR (DOM + NETWORK/DNS CHECK)
-// ==========================================
 window.__adBlockerDetected = false;
 
 async function probeUrlNoCors(url, timeoutMs = 4000) {
@@ -788,39 +782,30 @@ async function probeUrlNoCors(url, timeoutMs = 4000) {
 async function runAdBlockerSensor() {
   let blocked = false;
   try {
-    // 1. Native AndroidBridge check (if supported)
     if (window.AndroidBridge && typeof window.AndroidBridge.isAdBlockerActive === 'function') {
       if (window.AndroidBridge.isAdBlockerActive()) blocked = true;
     }
 
-    // 2. DOM Bait Element Check (catches browser AdBlock extensions & cosmetic WebView filters)
     const bait = document.getElementById('ad-bait-sensor');
     if (bait) {
       const style = window.getComputedStyle(bait);
-      if (style.display === 'none' || style.visibility === 'hidden' || bait.offsetParent === null && style.position !== 'fixed' && bait.offsetHeight === 0) {
-        if (bait.offsetHeight === 0 || style.display === 'none' || style.visibility === 'hidden') {
-          blocked = true;
-        }
+      if (style.display === 'none' || style.visibility === 'hidden' || bait.offsetHeight === 0) {
+        blocked = true;
       }
     }
 
-    // 3. Network / Private DNS Ad-Domain Probe (only when online)
     if (!blocked && navigator.onLine) {
       const cb = Date.now();
       const [okGeneral1, okGeneral2] = await Promise.all([
         probeUrlNoCors('https://www.gstatic.com/generate_204?cb=' + cb, 4000),
         probeUrlNoCors('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js?cb=' + cb, 4000)
       ]);
-      const internetIsWorking = okGeneral1 || okGeneral2;
-
-      if (internetIsWorking) {
+      if (okGeneral1 || okGeneral2) {
         const [okAd1, okAd2] = await Promise.all([
           probeUrlNoCors('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?cb=' + cb, 4000),
           probeUrlNoCors('https://googleads.g.doubleclick.net/pagead/id?cb=' + cb, 4000)
         ]);
-        if (!okAd1 && !okAd2) {
-          blocked = true;
-        }
+        if (!okAd1 && !okAd2) blocked = true;
       }
     }
   } catch (e) {}
@@ -1570,8 +1555,8 @@ const LS = {
   setCustomModes(arr){ localStorage.setItem('fs_custom_modes', JSON.stringify(arr)); },
   getLang(){ return localStorage.getItem('fs_app_lang') || 'hi_en'; },
   setLang(v){ localStorage.setItem('fs_app_lang', v); },
-  getZoom(){ return parseInt(localStorage.getItem('fs_ui_zoom')||'100', 10); },
-  setZoom(v){ localStorage.setItem('fs_ui_zoom', v); },
+  getZoom(){ return Math.max(60, Math.min(100, parseInt(localStorage.getItem('fs_ui_zoom')||'100', 10) || 100)); },
+  setZoom(v){ localStorage.setItem('fs_ui_zoom', Math.max(60, Math.min(100, v))); },
   getGlassMode(){ return localStorage.getItem('fs_glass_mode') || 'normal_6step'; },
   setGlassMode(v){ localStorage.setItem('fs_glass_mode', v); },
   getAckVersion(){ return localStorage.getItem('wc_acknowledged_version') || ''; },
@@ -1798,11 +1783,15 @@ function checkAndUpdateVersionNotice() {
 
 function dismissUpdateNotice() { LS.setAckVersion(APP_VERSION); checkAndUpdateVersionNotice(); $('#updateNoticeModal').classList.remove('open'); }
 
+// ZOOM MAX LIMIT STRICTLY 100%
 function applyScreenZoom(scale) {
-  STATE.zoom = scale; LS.setZoom(scale);
-  $('#zoomSlider').value = scale; $('#zoomBadge').textContent = scale + '%';
-  if ('zoom' in document.body.style) document.body.style.zoom = (scale / 100);
-  else document.documentElement.style.fontSize = (scale * 0.16) + 'px';
+  const clamped = Math.max(60, Math.min(100, parseInt(scale, 10) || 100));
+  STATE.zoom = clamped;
+  LS.setZoom(clamped);
+  $('#zoomSlider').value = clamped;
+  $('#zoomBadge').textContent = clamped + '%';
+  if ('zoom' in document.body.style) document.body.style.zoom = (clamped / 100);
+  else document.documentElement.style.fontSize = (clamped * 0.16) + 'px';
 }
 
 function updateGlassModeButtonLabel() {
@@ -1970,10 +1959,10 @@ function showInfoModal(type) {
   const title = $('#infoModalTitle'), body = $('#infoModalBody'), l = STATE.lang;
   if (type === 'sqft') {
     title.textContent = l === 'en' ? 'ℹ️ Window & Glass Modes Guide' : 'ℹ️ विंडो व कांच मोड्स की जानकारी';
-    body.innerHTML = `<div style="margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid #e2e8f0;"><strong style="color:#1d4ed8;">1. 6" Step Mode (विंडो):</strong> Rounds W & H to 6-inch steps with 7-sut tolerance.<br><strong style="color:#1d4ed8;">2. 3" Step Mode (विंडो):</strong> Rounds W & H to 3-inch steps with 7-sut tolerance.<br><strong style="color:#1d4ed8;">3. Inch Mode:</strong> Exact (W × H ÷ 144) without step rounding.</div><div><strong style="color:#7c3aed;">🪟 कांच मोड्स (Glass Modes):</strong><br>• <strong>सामान्य 6" स्टेप:</strong> कांच के नाप को 6" के राउंड में गिनता है।<br>• <strong>1" टफ़न मोड:</strong> कांच चौड़ाई व ऊंचाई में 1-1 इंच जोड़कर स्क्वायर फीट बनाता है (W+1 × H+1 ÷ 144).<br>• <strong>2" टफ़न मोड:</strong> कांच चौड़ाई व ऊंचाई में 2-2 इंच जोड़कर स्क्वायर फीट बनाता है (W+2 × H+2 ÷ 144).</div>`;
+    body.innerHTML = `<div style="margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid #cbd5e1; color:#000000;"><strong style="color:#1d4ed8;">1. 6" Step Mode (विंडो):</strong> Rounds W & H to 6-inch steps with 7-sut tolerance.<br><strong style="color:#1d4ed8;">2. 3" Step Mode (विंडो):</strong> Rounds W & H to 3-inch steps with 7-sut tolerance.<br><strong style="color:#1d4ed8;">3. Inch Mode:</strong> Exact (W × H ÷ 144) without step rounding.</div><div style="color:#000000;"><strong style="color:#6d28d9;">🪟 कांच मोड्स (Glass Modes):</strong><br>• <strong>सामान्य 6" स्टेप:</strong> कांच के नाप को 6" के राउंड में गिनता है।<br>• <strong>1" टफ़न मोड:</strong> कांच चौड़ाई व ऊंचाई में 1-1 इंच जोड़कर स्क्वायर फीट बनाता है (W+1 × H+1 ÷ 144).<br>• <strong>2" टफ़न मोड:</strong> कांच चौड़ाई व ऊंचाई में 2-2 इंच जोड़कर स्क्वायर फीट बनाता है (W+2 × H+2 ÷ 144).</div>`;
   } else {
     title.textContent = l === 'en' ? 'ℹ️ Profile Billed Weight Modes Guide' : 'ℹ️ बार बिलिंग वजन मोड्स की जानकारी';
-    body.innerHTML = `<div style="margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid #e2e8f0;"><strong style="color:#1d4ed8;">1. 4 Ft Slab:</strong> 0-49" = 49", 49-96" = 96", 96-145" = 145", >145" = 192".<br><strong style="color:#1d4ed8;">2. Inch-to-Weight:</strong> Exact cut length weight billed.<br><strong style="color:#1d4ed8;">3. Full Bar:</strong> Full 16 Ft bar weight billed.</div>`;
+    body.innerHTML = `<div style="margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid #cbd5e1; color:#000000;"><strong style="color:#1d4ed8;">1. 4 Ft Slab:</strong> 0-49" = 49", 49-96" = 96", 96-145" = 145", >145" = 192".<br><strong style="color:#1d4ed8;">2. Inch-to-Weight:</strong> Exact cut length weight billed.<br><strong style="color:#1d4ed8;">3. Full Bar:</strong> Full 16 Ft bar weight billed.</div>`;
   }
   $('#infoModal').classList.add('open');
 }
@@ -2226,7 +2215,7 @@ function renderReportTables(data) {
   const hasAnyUsedStock = Object.values(data.cutPlans || {}).some(p => p.usedFromStock && p.usedFromStock.length > 0);
   if (hasAnyUsedStock) {
     const stockBanner = document.createElement('div'); stockBanner.className = 'use-stock-banner';
-    stockBanner.innerHTML = `<span style="font-size:0.76rem; font-weight:700; color:#1e3a8a;">📦 इस प्रोजेक्ट में उपलब्ध स्टॉक (Available Stock) इस्तेमाल हुआ है।</span>
+    stockBanner.innerHTML = `<span style="font-size:0.82rem; font-weight:800; color:#000000;">📦 इस प्रोजेक्ट में उपलब्ध स्टॉक (Available Stock) इस्तेमाल हुआ है।</span>
       <button id="useAvailableStockBtn" class="use-stock-btn ${STATE.stockDeducted ? 'applied' : ''}" type="button" ${STATE.stockDeducted ? 'disabled' : ''}>
         ${STATE.stockDeducted ? '✔️ स्टॉक हटा दिया गया (Stock Updated)' : '✅ Use Available Stock (इस्तेमाल हुआ स्टॉक हटाएं)'}
       </button>`;
@@ -2255,7 +2244,7 @@ function renderReportTables(data) {
     };
     if (hasStock) {
       const title = document.createElement("div"); title.style.margin = "4px 0";
-      title.innerHTML = `<small style="color:var(--primary-dark);font-weight:bold;">✓ Satisfied from Available Stock</small>`;
+      title.innerHTML = `<small style="color:#000000;font-weight:800;">✓ Satisfied from Available Stock</small>`;
       sec.appendChild(title);
       sec.appendChild(buildTable(["Stock Piece", "Pieces (ID)", "Leftover"], plan.usedFromStock.map(u => [u.origFmt, u.cutsStr, u.leftFmt])));
     }
@@ -2397,7 +2386,7 @@ function renderHistoryList() {
   const wrap = $('#historyListWrap'); if (!wrap) return;
   const list = LS.getHistory(); wrap.innerHTML = '';
   if (!list.length) {
-    wrap.innerHTML = '<div style="text-align:center; padding:20px; color:#64748b; font-size:0.82rem;">अभी कोई प्रोजेक्ट सेव नहीं है। पहले Calculate करें और "Save Project" दबाएं।</div>';
+    wrap.innerHTML = '<div style="text-align:center; padding:20px; color:#000000; font-weight:700; font-size:0.90rem;">अभी कोई प्रोजेक्ट सेव नहीं है। पहले Calculate करें और "Save Project" दबाएं।</div>';
     return;
   }
 
@@ -2411,21 +2400,21 @@ function renderHistoryList() {
     card.innerHTML = `
       <div class="history-card-top">
         <div>
-          <div class="history-party-name">👤 ${partySafe} ${isCurrent ? '<span style="font-size:0.68rem; background:#2563eb; color:#fff; padding:1px 6px; border-radius:999px;">OPEN</span>' : ''}</div>
+          <div class="history-party-name">👤 ${partySafe} ${isCurrent ? '<span style="font-size:0.70rem; background:#2563eb; color:#fff; padding:2px 7px; border-radius:999px;">OPEN</span>' : ''}</div>
           <div class="history-meta">📅 ${item.dateStr || ''} | Mode: ${item.mode || 'D3'} | Windows: ${t.windowsCount || 0} Nos (${t.totalWindowSqFt || 0} Sq.Ft)</div>
         </div>
         <button class="hist-dots-btn" type="button" title="Options">⋮</button>
       </div>
       <div class="hist-dots-menu"><button class="hist-delete-opt" type="button">🗑️ डिलीट करें (Delete)</button></div>
       <div class="history-rate-box">
-        <span>💰 कुल बिल: ₹ ${t.grandTotal || '0.00'}</span>
+        <span style="color:#047857;">💰 कुल बिल: ₹ ${t.grandTotal || '0.00'}</span>
         <span style="color:#1d4ed8;">Rate: ₹ ${t.avgRatePerSqFt || '0.00'} / Sq.Ft</span>
       </div>
       <div class="history-actions">
-        <button class="btn b-action-2 hist-cut-pdf" type="button" style="font-size:0.74rem; padding:6px;">📐 Fabrication PDF</button>
-        <button class="btn b-success hist-bill-pdf" type="button" style="font-size:0.74rem; padding:6px;">💰 Quotation PDF</button>
+        <button class="btn b-action-2 hist-cut-pdf" type="button" style="font-size:0.80rem; padding:7px;">📐 Fabrication PDF</button>
+        <button class="btn b-success hist-bill-pdf" type="button" style="font-size:0.80rem; padding:7px;">💰 Quotation PDF</button>
       </div>
-      <div style="font-size:0.67rem; color:#475569; margin-top:5px; text-align:center;">✏️ पूरा प्रोजेक्ट खोलने व एडिट करने के लिए कार्ड पर क्लिक करें</div>`;
+      <div style="font-size:0.75rem; font-weight:700; color:#000000; margin-top:6px; text-align:center;">✏️ पूरा प्रोजेक्ट खोलने व एडिट करने के लिए कार्ड पर क्लिक करें</div>`;
 
     const dotsBtn = card.querySelector('.hist-dots-btn'), dotsMenu = card.querySelector('.hist-dots-menu');
     dotsBtn.onclick = (e) => { e.stopPropagation(); $$('.hist-dots-menu.open').forEach(m => { if (m !== dotsMenu) m.classList.remove('open'); }); dotsMenu.classList.toggle('open'); };
@@ -2614,7 +2603,6 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
     });
     currentY = doc.lastAutoTable.finalY + 10;
 
-    // 4. PROFILE BARS & WEIGHT SUMMARY (ORIGINAL 7-COLUMN PDF FORMAT)
     const pdfBarRows = (dataToUse.barSummary?.rows || []).map(r => [r[0], r[1], r[2], r[3], r[5], r[6], r[7]]);
     pdfBarRows.push([
       "TOTAL SUMMARY",
@@ -2651,7 +2639,6 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
     });
     currentY = doc.lastAutoTable.finalY + 10;
 
-    // 5. WINDOW-WISE COMPLETE COST BREAKDOWN TABLE
     const winBreakdowns = dataToUse.windowBreakdowns || [];
     if (winBreakdowns.length > 0) {
       if (currentY + 110 > pageHeight - 35) {
@@ -2702,7 +2689,6 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
       currentY = doc.lastAutoTable.finalY + 8;
     }
 
-    // 6. SCRAP & USABLE OFFCUTS TABLE
     const pdfScrapRows = (dataToUse.scrapSummary?.rows || []).map(r => [r[0], r[1], r[2], r[3], r[4]]);
     pdfScrapRows.push([
       "TOTAL SUMMARY", "—", `${dataToUse.scrapSummary?.grandUsefulWeight} kg`, "—", `${dataToUse.scrapSummary?.grandScrapWeight} kg`
@@ -2978,7 +2964,7 @@ function bindEvents(){
 
   $('#unitModeBtn').onclick = () => { convertUnitModeToggle(); };
   $('#zoomSlider').oninput = (e) => { applyScreenZoom(parseInt(e.target.value, 10)); };
-  $('#zoomInBtn').onclick = () => { applyScreenZoom(Math.min(140, (STATE.zoom || 100) + 5)); };
+  $('#zoomInBtn').onclick = () => { applyScreenZoom(Math.min(100, (STATE.zoom || 100) + 5)); };
   $('#zoomOutBtn').onclick = () => { applyScreenZoom(Math.max(60, (STATE.zoom || 100) - 5)); };
   $('#zoomResetBtn').onclick = () => { applyScreenZoom(100); };
 
