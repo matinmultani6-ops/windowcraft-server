@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes,maximum-scale=3.0" />
 <title>WindowCraft Pro</title>
 
-<!-- PWA Manifest & Theme Settings -->
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#1a73e8">
 <meta name="mobile-web-app-capable" content="yes">
@@ -55,7 +54,6 @@ header.top{
 .pill, .status{display:inline-block;padding:2px 7px;border-radius:999px;background:var(--secondary);color:#fff;font-weight:600;font-size:.70rem;margin-left:4px;}
 .status { background: #28a745; }
 
-/* 🆕 APP UPDATE TOP BANNER & BADGES */
 .new-update-banner {
   background: linear-gradient(90deg, #b45309, #dc2626); color: #ffffff; font-weight: 700;
   font-size: 0.72rem; padding: 3px 8px; text-align: center; display: none; align-items: center;
@@ -93,20 +91,13 @@ header.top{
 .card{ background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px 8px; box-shadow:0 1px 3px rgba(0,0,0, .06); margin-bottom: 10px; position: relative; width: 100%; min-width: 0; box-sizing: border-box; }
 h2{margin:0 0 8px;font-size:0.98rem;font-weight:700;color:var(--primary);border-bottom: 1px solid var(--border);padding-bottom: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;}
 h3{margin:0 0 4px;font-size:0.85rem;font-weight:600;color:var(--text);border-bottom:1px dashed var(--border);padding-bottom:3px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;}
-.sub-table-title { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin: 6px 0 3px 0; display: flex; align-items: center; gap: 4px; }
 .muted{color:var(--muted);font-size:0.72rem}
 
-.demo-preview-card {
-  background: #f0f7ff; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 8px; margin-top: 8px;
-  box-shadow: 0 1px 4px rgba(26, 115, 232, 0.08);
+.active-project-banner {
+  background: #eff6ff; border: 2px solid #2563eb; border-radius: 8px; padding: 8px 10px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15);
 }
-.demo-preview-header {
-  font-size: 0.80rem; font-weight: 700; color: #1e40af; border-bottom: 1px dashed #bfdbfe; padding-bottom: 4px; margin-bottom: 6px;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: 0.72rem; }
-.demo-item { display: flex; justify-content: space-between; background: #ffffff; padding: 3px 6px; border-radius: 4px; border: 1px solid #dbeafe; }
-.demo-item strong { color: #1e3a8a; }
 
 .quick-quotation-card {
   background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 8px; padding: 8px; margin-top: 8px;
@@ -116,10 +107,10 @@ h3{margin:0 0 4px;font-size:0.85rem;font-weight:600;color:var(--text);border-bot
   font-size: 0.82rem; font-weight: 800; color: #065f46; border-bottom: 1px dashed #a7f3d0; padding-bottom: 4px; margin-bottom: 6px;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;
 }
-.quick-quotation-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6px; align-items: center; }
-.quick-total-box { background: #ffffff; border: 1px solid #10b981; border-radius: 6px; padding: 6px 8px; text-align: center; }
+.quick-quotation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: stretch; }
+.quick-total-box { background: #ffffff; border: 1px solid #10b981; border-radius: 6px; padding: 6px 8px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
 .quick-total-lbl { font-size: 0.68rem; color: #047857; font-weight: 700; display: block; }
-.quick-total-val { font-size: 1.05rem; color: #065f46; font-weight: 900; }
+.quick-total-val { font-size: 1.00rem; color: #065f46; font-weight: 900; }
 
 .save-project-btn {
   background: #0f766e; color: #ffffff; border: none; border-radius: 5px; padding: 6px 10px;
@@ -140,16 +131,14 @@ h3{margin:0 0 4px;font-size:0.85rem;font-weight:600;color:var(--text);border-bot
 }
 .use-stock-btn.applied { background: #16a34a; cursor: default; }
 
-/* HISTORY CARDS */
 .history-card {
   background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 9px;
   margin-bottom: 8px; position: relative; user-select: none; -webkit-user-select: none;
-  transition: background 0.15s ease;
+  cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
 }
+.history-card:hover { border-color: var(--primary); }
 .history-card.holding { background: #fee2e2; border-color: #ef4444; }
-.history-card-top {
-  display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 4px;
-}
+.history-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 4px; }
 .history-party-name { font-size: 0.90rem; font-weight: 800; color: var(--primary); word-break: break-word; }
 .history-meta { font-size: 0.70rem; color: var(--muted); margin-bottom: 5px; }
 .history-rate-box {
@@ -172,7 +161,6 @@ h3{margin:0 0 4px;font-size:0.85rem;font-weight:600;color:var(--text);border-bot
   font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
 
-/* STRICT AD BLOCKER OVERLAY */
 .ad-strict-overlay {
   position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.88);
   z-index: 99999; display: none; flex-direction: column; justify-content: center; align-items: center;
@@ -189,22 +177,12 @@ h3{margin:0 0 4px;font-size:0.85rem;font-weight:600;color:var(--text);border-bot
 .input:focus, textarea:focus, select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 2px rgba(26, 115, 232, .18);}
 textarea.input[rows="4"] { min-height: 140px; padding: 6px; font-size: 0.82rem; resize: vertical; }
 
-.group[data-span="2"] { grid-column: span 2; }
-
-/* 60% INPUT & 40% INSTRUCTION RATIO */
-.input-guide-grid {
-  display: grid;
-  grid-template-columns: 6fr 4fr;
-  gap: 6px;
-  align-items: stretch;
-  width: 100%;
-}
+.input-guide-grid { display: grid; grid-template-columns: 6fr 4fr; gap: 6px; align-items: stretch; width: 100%; }
 .guide-box { background: #f0f7ff; border: 1px solid #cce3fd; border-radius: 6px; padding: 6px 8px; font-size: 0.69rem; line-height: 1.42; color: #1e3a8a; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
 .guide-box div { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .guide-pill { background: #ffffff; border: 1px solid #93c5fd; padding: 0 4px; border-radius: 4px; font-weight: 700; color: #1d4ed8; font-family: monospace; font-size: 0.70rem; }
 .modal-guide-banner { background: #f0f7ff; border-left: 3px solid var(--primary); padding: 6px 8px; font-size: 0.72rem; color: #1e3a8a; border-radius: 0 4px 4px 0; margin-bottom: 8px; line-height: 1.35; }
 
-/* BUTTONS */
 .gear-btn { background: var(--primary); border: none; font-size: 0.75rem; cursor: pointer; color: #ffffff; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
 .stock-direct-btn { background: #0284c7; border: none; font-size: 0.74rem; cursor: pointer; color: #ffffff; padding: 4px 8px; border-radius: 4px; font-weight: 700; display: inline-flex; align-items: center; gap: 3px; }
 
@@ -257,7 +235,6 @@ tr:nth-child(even) td{ background:#f9fbfd }
 .chk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 4px; }
 .chk-item { font-size: 0.75rem; display: flex; align-items: center; gap: 4px; cursor: pointer; }
 .grid-4 { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; gap: 4px; }
-.grid-3 { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 4px; }
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -267,7 +244,6 @@ tr:nth-child(even) td{ background:#f9fbfd }
 
 <header class="top">
   <div class="header-container">
-    <!-- THREE-LINE PROFESSIONAL HISTORY MENU BUTTON -->
     <button id="historyMenuBtn" class="hamburger-btn" type="button" title="Saved Party History (इतिहास)">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
         <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -286,12 +262,10 @@ tr:nth-child(even) td{ background:#f9fbfd }
     <span id="companyHeaderDisplay" style="margin-left:5px; font-weight:bold;">WindowCraft Pro</span>
     <span id="modePill" class="pill">Mode: D3</span>
     <span id="statusPill" class="status">Status: Ready</span>
-    <!-- UPDATE APP BADGE IN HEADER (VISIBLE ONLY FOR OLD/UNACKNOWLEDGED USERS) -->
     <span id="headerUpdateBtn" class="feature-update-badge" style="cursor:pointer; display:none;">✨ UPDATE APP (अपडेट उपलब्ध)</span>
   </div>
 </header>
 
-<!-- SCREEN ZOOM BAR & UPDATE ALERT -->
 <div class="zoom-control-bar">
   <span>🔍 <span id="zoomBarLabel">स्क्रीन फिट (Zoom):</span></span>
   <button id="zoomOutBtn" class="zoom-btn" type="button" title="Zoom Out">➖</button>
@@ -301,14 +275,25 @@ tr:nth-child(even) td{ background:#f9fbfd }
   <button id="zoomResetBtn" class="zoom-reset-btn" type="button" title="Reset Zoom">Reset</button>
 </div>
 
-<!-- TOP UPDATE BANNER (SHOWN IF USER HAS AN OLDER VERSION ACKNOWLEDGED) -->
 <div id="topUpdateBanner" class="new-update-banner">
   <span>🚀 नया अपडेट v1.0.5 उपलब्ध है! टफ़न कांच मोड्स व हिस्ट्री सेव जोड़े गए हैं।</span>
   <span style="text-decoration:underline; font-weight:900;">यहाँ देखें (View Update)</span>
 </div>
 
 <main class="wrap" id="mainAppWrap">
-  <!-- SECTION 1: INPUTS, DEMO & QUICK FINAL BILL -->
+  <!-- ACTIVE PROJECT EDIT BANNER (SHOWN ONLY WHEN EDITING A SAVED PARTY PROJECT) -->
+  <div id="activeProjectBanner" class="active-project-banner" style="display:none;">
+    <div>
+      <div style="font-size:0.84rem; font-weight:800; color:#1e3a8a;">📂 Editing Project: <span id="activeProjectNameDisplay"></span></div>
+      <div style="font-size:0.70rem; color:#475569;">यहाँ किए गए बदलाव सिर्फ इसी प्रोजेक्ट में सेव होंगे (Home पेज सुरक्षित है)।</div>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button id="updateActiveProjectBtn" class="btn b-success" type="button" style="width:auto; padding:5px 10px; font-size:0.75rem;">💾 Save Changes</button>
+      <button id="exitProjectEditBtn" class="btn b-danger" type="button" style="width:auto; padding:5px 10px; font-size:0.75rem;">⬅️ Back to Home</button>
+    </div>
+  </div>
+
+  <!-- SECTION 1: INPUTS & QUICK FINAL BILL -->
   <div class="left-col">
     <section class="card">
       <h2>
@@ -318,7 +303,6 @@ tr:nth-child(even) td{ background:#f9fbfd }
         </div>
       </h2>
       
-      <!-- WINDOW STOCK LENGTH WITH AVAILABLE STOCK BUTTON RIGHT IN FRONT -->
       <div class="row" style="margin-bottom:6px;">
         <div class="group">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
@@ -330,7 +314,6 @@ tr:nth-child(even) td{ background:#f9fbfd }
         </div>
       </div>
       
-      <!-- WINDOW SIZES (60% INPUT : 40% INSTRUCTION) -->
       <div style="margin-bottom: 8px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px; flex-wrap:wrap; gap:4px;">
           <div>
@@ -360,7 +343,6 @@ tr:nth-child(even) td{ background:#f9fbfd }
             <button id="modeBtn" class="btn" type="button">D3 Mode (मोड बदलें / Switch Mode)</button>
             <div id="modeDropdown" class="mode-dropdown"></div>
           </div>
-          <!-- 🗑️ 2-STEP SAFE CLEAR ALL BUTTON -->
           <button id="clearAllBtn" class="btn b-danger" type="button" data-confirming="false">🗑️ साफ़ करें (Clear All)</button>
         </div>
         
@@ -370,16 +352,7 @@ tr:nth-child(even) td{ background:#f9fbfd }
         </div>
       </div>
 
-      <!-- 48x48 LIVE DEMO BOX -->
-      <div class="demo-preview-card" id="demo48Card">
-        <div class="demo-preview-header">
-          <span>⚡ 48×48 लाइव फॉर्मूला प्रीव्यू (Live Demo)</span>
-          <span id="demoModeBadge" style="background:#2563eb; color:#fff; padding:1px 6px; border-radius:4px; font-size:0.70rem;">Mode: D3</span>
-        </div>
-        <div class="demo-grid" id="demo48Grid"></div>
-      </div>
-
-      <!-- FINAL QUOTATION & GRAND TOTAL CARD -->
+      <!-- FINAL QUOTATION & GRAND TOTAL CARD (4 BOXES: TOTAL, AVG RATE, WINDOW COUNT, WINDOW SQ.FT) -->
       <div class="quick-quotation-card" id="quickQuotationCard">
         <div class="quick-quotation-header">
           <span id="quickCardTitle">🏷️ फाइनल कोटेशन व कुल बिल (Final Quotation & Grand Total)</span>
@@ -393,31 +366,31 @@ tr:nth-child(even) td{ background:#f9fbfd }
             <span class="quick-total-lbl" id="quickAvgRateLbl">औसत भाव (Avg Rate/Sq.Ft)</span>
             <span class="quick-total-val" id="quickAvgRateVal" style="color:#1d4ed8; font-size:0.95rem;">₹ 0.00 / Sq.Ft</span>
           </div>
+          <div class="quick-total-box" style="border-color:#8b5cf6;">
+            <span class="quick-total-lbl" id="quickWinCountLbl">कुल विंडो (Window Count)</span>
+            <span class="quick-total-val" id="quickWinCountVal" style="color:#6d28d9; font-size:0.95rem;">0 Nos</span>
+          </div>
+          <div class="quick-total-box" style="border-color:#f59e0b;">
+            <span class="quick-total-lbl" id="quickWinSqFtLbl">कुल एरिया (Window Sq.Ft)</span>
+            <span class="quick-total-val" id="quickWinSqFtVal" style="color:#b45309; font-size:0.95rem;">0.00 Sq.Ft</span>
+          </div>
         </div>
-        <!-- SAVE PROJECT TO HISTORY BUTTON -->
         <button id="saveProjectBtn" class="save-project-btn" type="button">💾 प्रोजेक्ट सेव करें (Save Project to History)</button>
       </div>
 
     </section>
   </div>
 
-  <!-- SECTION 2: FULL-WIDTH REPORT & CUTTING PLANS -->
+  <!-- SECTION 2: FULL-WIDTH REPORT & CUTTING PLANS (SUMMARY & SCRAP REMOVED FROM HOME PAGE ONLY; KEPT IN PDF) -->
   <div class="right-col">
     <section class="card">
       <h2 id="reportSectionTitle">2. 📊 प्रोजेक्ट रिपोर्ट एवं कटिंग विवरण (Project Report)</h2>
       <div class="tables">
-        
-        <!-- 1. MEASUREMENTS & EXPENSES -->
-        <div style="margin-bottom: 10px;">
-          <h3 id="sec1Title">1. प्रोजेक्ट माप एवं खर्च सारांश (Project Summary & Expenses)</h3>
-          <div class="section-guide" id="sec1Guide">💡 माप, सामग्री मात्रा और अलग-अलग खर्चों का विवरण</div>
-          <div id="totalsWrap" style="display: flex; flex-direction: column; gap: 8px;">—</div>
-        </div>
 
-        <!-- 2. PROFILE BARS & WEIGHT SUMMARY -->
+        <!-- 1. PROFILE BARS & WEIGHT SUMMARY -->
         <div>
           <h3>
-            <span id="sec2Title">2. प्रोफाइल बार और वजन सारांश (Profile Bars & Weight Summary)</span>
+            <span id="sec2Title">1. प्रोफाइल बार और वजन सारांश (Profile Bars & Weight Summary)</span>
             <div class="toggle-group">
               <button id="weightModeBtn" class="toggle-pill active-blue" title="वजन गणना मोड बदलें">वजन: 4 फीट स्लैब</button>
               <button id="weightInfoBtn" class="info-icon-btn" title="वजन मोड की जानकारी">ℹ️</button>
@@ -427,20 +400,12 @@ tr:nth-child(even) td{ background:#f9fbfd }
           <div id="barSummaryWrap" class="table-wrap muted">—</div>
         </div>
 
-        <!-- 3. SCRAP & USABLE OFFCUTS -->
-        <div>
-          <h3 id="sec3ScrapTitle">3. ♻️ स्क्रैप एवं उपयोगी टुकड़े विवरण (Scrap & Usable Offcuts Analysis)</h3>
-          <div class="section-guide" id="sec3ScrapGuide">💡 24" से बड़े टुकड़े उपयोगी (Usable Offcuts) हैं और 24" से छोटे टुकड़े असली स्क्रैप (Pure Scrap) हैं।</div>
-          <div id="scrapSummaryWrap" class="table-wrap muted">—</div>
-        </div>
-
-        <!-- 4. WINDOW SIZES & GLASS (WITH 3 GLASS MODES: 6", 1" TUFFEN, 2" TUFFEN) -->
+        <!-- 2. WINDOW SIZES & GLASS -->
         <div>
           <h3>
-            <span id="sec4Title">4. विंडो साइज और कांच नाप (Window Sizes & Glass)</span>
+            <span id="sec4Title">2. विंडो साइज और कांच नाप (Window Sizes & Glass)</span>
             <div class="toggle-group">
-              <!-- 🪟 3-MODE GLASS BILLING TOGGLE -->
-              <button id="glassModeBtn" class="toggle-pill active-purple" title="कांच गणना मोड बदलें (नॉर्मल 6 / 1 टफ़न / 2 टफ़न)">कांच: 6" Step</button>
+              <button id="glassModeBtn" class="toggle-pill active-purple" title="कांच गणना मोड बदलें">कांच: 6" Step</button>
               <button id="sqftModeBtn" class="toggle-pill">Sq.Ft: 6" Step</button>
               <button id="sqftInfoBtn" class="info-icon-btn" title="Sq.Ft और कांच मोड की जानकारी">ℹ️</button>
             </div>
@@ -449,16 +414,16 @@ tr:nth-child(even) td{ background:#f9fbfd }
           <div id="windowSizeGlassDetails" class="table-wrap muted">Enter sizes and press Calculate.</div>
         </div>
 
-        <!-- 5. PROFILE CUT LENGTHS -->
+        <!-- 3. PROFILE CUT LENGTHS -->
         <div>
-          <h3 id="sec5Title">5. प्रोफाइल कटिंग साइज (Profile Cut Lengths)</h3>
+          <h3 id="sec5Title">3. प्रोफाइल कटिंग साइज (Profile Cut Lengths)</h3>
           <div class="section-guide" id="sec5Guide">💡 प्रत्येक विंडो के अनुसार ट्रैक, शटर, इंटरलोक व अन्य प्रोफाइल की कटिंग लंबाई</div>
           <div id="windowDetails" class="table-wrap muted">—</div>
         </div>
 
-        <!-- 6. CUTTING PLAN - FULL SCREEN WIDTH -->
+        <!-- 4. CUTTING PLAN - FULL SCREEN WIDTH -->
         <div>
-          <h3 id="sec6Title">6. कटिंग प्लान - बार ऑप्टिमाइजेशन (Cutting Plan - Full Width)</h3>
+          <h3 id="sec6Title">4. कटिंग प्लान - बार ऑप्टिमाइजेशन (Cutting Plan - Full Width)</h3>
           <div class="section-guide" id="sec6Guide">💡 16 फीट बार से न्यूनतम वेस्टेज में कटिंग लेआउट (Min Waste / Min Bars स्विच करें)</div>
           <div id="cutPlan" class="table-wrap muted">—</div>
         </div>
@@ -473,7 +438,7 @@ tr:nth-child(even) td{ background:#f9fbfd }
   <div style="font-size:0.85rem; color:#cbd5e1;">कृपया पूरा विज्ञापन देखने के बाद ही आगे बढ़ें। (Back Disabled)</div>
 </div>
 
-<!-- HISTORY MODAL (SAVED PARTY PROJECTS) -->
+<!-- HISTORY MODAL -->
 <div id="historyModal" class="modal">
   <div class="box" style="max-width: 540px;">
     <h4>
@@ -481,7 +446,7 @@ tr:nth-child(even) td{ background:#f9fbfd }
       <button id="historyCloseBtn" class="btn b-danger" type="button" style="width:auto; padding:3px 10px; font-size:0.75rem;">✖ बंद करें</button>
     </h4>
     <div class="modal-guide-banner">
-      💡 <strong>निर्देश:</strong> डिलीट करने के लिए कार्ड पर <strong>⋮ (Three-Dot)</strong> दबाएं या कार्ड को <strong>दबाकर रखें (Press & Hold)</strong>।
+      💡 <strong>निर्देश:</strong> प्रोजेक्ट को पूरा एडिट करने के लिए कार्ड पर क्लिक करें। डिलीट करने के लिए <strong>⋮</strong> दबाएं या कार्ड को <strong>दबाकर रखें (Press & Hold)</strong>।
     </div>
     <div id="historyListWrap" style="max-height: 65vh; overflow-y: auto; padding-right: 2px;"></div>
   </div>
@@ -502,7 +467,7 @@ tr:nth-child(even) td{ background:#f9fbfd }
   </div>
 </div>
 
-<!-- 🆕 WHAT'S NEW / UPDATE NOTICE MODAL -->
+<!-- WHAT'S NEW / UPDATE NOTICE MODAL -->
 <div id="updateNoticeModal" class="modal">
   <div class="box" style="max-width: 480px;">
     <h4 style="color:#d97706;">🚀 नया ऐप अपडेट उपलब्ध है! (WindowCraft v1.0.5)</h4>
@@ -512,7 +477,7 @@ tr:nth-child(even) td{ background:#f9fbfd }
         1. <strong>🪟 कांच के 3 नए बिलिंग मोड:</strong> नॉर्मल 6" स्टेप, 1" टफ़न मोड (+1" W&H) और 2" टफ़न मोड (+2" W&H)।<br>
         2. <strong>📏 ट्रैक पट्टी में आधा सूत (.5):</strong> ट्रैक पट्टी कटिंग में भी अब आधा सूत (.5 / ½) सपोर्ट चालू है।<br>
         3. <strong>🗑️ 2-स्टेप सेफ क्लियर बटन:</strong> गलती से डेटा डिलीट होने से बचाने के लिए 2-क्लिक कन्फर्मेशन।<br>
-        4. <strong>📜 पार्टी प्रोजेक्ट हिस्ट्री:</strong> अपने प्रोजेक्ट को पार्टी के नाम से सेव करें और कभी भी PDF निकालें।
+        4. <strong>📜 एडिटेबल पार्टी प्रोजेक्ट हिस्ट्री:</strong> अपने प्रोजेक्ट को पार्टी के नाम से सेव करें, अलग डेटा के साथ एडिट करें और कभी भी PDF निकालें।
       </div>
       <div style="color:#475569; font-size:0.72rem;">
         💡 <em>(नोट: यदि आपने प्ले स्टोर से पहले ही अपडेट कर लिया है, तो 'अपडेट देख लिया' पर क्लिक करें। यह सूचना अपने आप छिप जाएगी।)</em>
@@ -586,7 +551,6 @@ tr:nth-child(even) td{ background:#f9fbfd }
       </div>
     </div>
     
-    <!-- 💰 BASE MATERIAL RATES & 3 GLASS MODES -->
     <div class="wc-card">
       <h4 id="ratesCardTitle">💰 मुख्य माल भाव (Base Material Rates)</h4>
       <div class="row" style="grid-template-columns: 1fr 1fr;">
@@ -599,7 +563,6 @@ tr:nth-child(even) td{ background:#f9fbfd }
           <input id="grInput" class="input" type="number" value="60" />
         </div>
       </div>
-      <!-- 🪟 3-MODE GLASS SETTING IN DROPDOWN -->
       <div class="row" style="margin-top: 4px; grid-template-columns: 1fr;">
         <div class="group">
           <label class="lbl" id="glassModeLbl">कांच बिलिंग मोड (Glass Area Calculation Mode):</label>
@@ -727,8 +690,9 @@ tr:nth-child(even) td{ background:#f9fbfd }
     </div>
   </div>
 </div>
+
 <script>
-const APP_VERSION = "1.0.5"; // 🆕 वर्तमान संस्करण कोड
+const APP_VERSION = "1.0.5";
 
 const ADMOB_CONFIG = {
   appId: "ca-app-pub-7546176089076400~4241275099",
@@ -738,7 +702,6 @@ const ADMOB_CONFIG = {
   rewarded: "ca-app-pub-7546176089076400/3275677784"
 };
 
-// STRICT AD BACK-PRESS LOCK HANDLER
 window.__isAdShowing = false;
 window.addEventListener('popstate', () => {
   if (window.__isAdShowing) {
@@ -772,16 +735,12 @@ function setStrictAdLock(active) {
 const AdMobBridge = {
   showAppOpen() {
     try {
-      if (window.AndroidBridge && window.AndroidBridge.showAppOpenAd) {
-        window.AndroidBridge.showAppOpenAd(ADMOB_CONFIG.appOpen);
-      }
+      if (window.AndroidBridge && window.AndroidBridge.showAppOpenAd) window.AndroidBridge.showAppOpenAd(ADMOB_CONFIG.appOpen);
     } catch(e) {}
   },
   showBanner() {
     try {
-      if (window.AndroidBridge && window.AndroidBridge.showBanner) {
-        window.AndroidBridge.showBanner(ADMOB_CONFIG.banner);
-      }
+      if (window.AndroidBridge && window.AndroidBridge.showBanner) window.AndroidBridge.showBanner(ADMOB_CONFIG.banner);
     } catch(e) {}
   },
   showInterstitial(onComplete) {
@@ -804,9 +763,7 @@ const AdMobBridge = {
       } else {
         if (onComplete) onComplete();
       }
-    } catch (e) {
-      triggerNext();
-    }
+    } catch (e) { triggerNext(); }
   },
   showRewarded(onRewardSuccess, onDismissed) {
     let finished = false;
@@ -836,16 +793,8 @@ const AdMobBridge = {
           else triggerDismissed();
         }, 60000);
 
-        window.onRewardSuccess = () => {
-          rewardEarned = true;
-          clearTimeout(failSafeTimer);
-          triggerSuccess();
-        };
-        window.onRewarded = () => {
-          rewardEarned = true;
-          clearTimeout(failSafeTimer);
-          triggerSuccess();
-        };
+        window.onRewardSuccess = () => { rewardEarned = true; clearTimeout(failSafeTimer); triggerSuccess(); };
+        window.onRewarded = () => { rewardEarned = true; clearTimeout(failSafeTimer); triggerSuccess(); };
         window.onRewardClosed = () => {
           setTimeout(() => {
             clearTimeout(failSafeTimer);
@@ -888,13 +837,8 @@ function evaluateFormula(formula, W, H) {
   if (!formula) return NaN;
   let fn = FORMULA_CACHE.get(formula);
   if (!fn) {
-    try {
-      fn = new Function('W', 'H', 'return ' + formula);
-      FORMULA_CACHE.set(formula, fn);
-    } catch (e) {
-      fn = () => NaN;
-      FORMULA_CACHE.set(formula, fn);
-    }
+    try { fn = new Function('W', 'H', 'return ' + formula); FORMULA_CACHE.set(formula, fn); }
+    catch (e) { fn = () => NaN; FORMULA_CACHE.set(formula, fn); }
   }
   try { return num(fn(W, H)); } catch (e) { return NaN; }
 }
@@ -904,18 +848,13 @@ function parseSutToken(str, unitMode='inch') {
   if (typeof str === 'number') return str;
   const s = String(str).trim();
   if (!s) return 0;
-  if (unitMode === 'mm') {
-    const val = parseFloat(s);
-    return isNaN(val) ? 0 : val / 25.4;
-  }
+  if (unitMode === 'mm') { const val = parseFloat(s); return isNaN(val) ? 0 : val / 25.4; }
   const dot1 = s.indexOf('.');
   if (dot1 !== -1) {
     const dot2 = s.indexOf('.', dot1 + 1);
     if (dot2 !== -1) {
       const doubleDotMatch = s.match(/^(\d+)\.(\d)\.5$/);
-      if (doubleDotMatch) {
-        return parseInt(doubleDotMatch[1], 10) + ((parseInt(doubleDotMatch[2], 10) + 0.5) / 8);
-      }
+      if (doubleDotMatch) return parseInt(doubleDotMatch[1], 10) + ((parseInt(doubleDotMatch[2], 10) + 0.5) / 8);
     } else {
       const singleDotMatch = s.match(/^(\d+)\.(\d)$/);
       if (singleDotMatch) {
@@ -928,7 +867,6 @@ function parseSutToken(str, unitMode='inch') {
   return isNaN(val) ? 0 : val;
 }
 
-// 📏 आधा सूत (.5 / ½) सपोर्टेड सूत ऑफ़सेट पार्सर (TrackStrip व अन्य के लिए)
 function parseSutOffset(val) {
   if (val === undefined || val === null || val === '') return 0;
   if (typeof val === 'number') return val;
@@ -938,17 +876,12 @@ function parseSutOffset(val) {
 
   const doubleDotMatch = clean.match(/^(\d+)\.(\d)\.5$/);
   if (doubleDotMatch) {
-    const inch = parseInt(doubleDotMatch[1], 10);
-    const sut = parseInt(doubleDotMatch[2], 10) + 0.5;
-    const res = inch + (sut / 8);
+    const res = parseInt(doubleDotMatch[1], 10) + ((parseInt(doubleDotMatch[2], 10) + 0.5) / 8);
     return isNeg ? -res : res;
   }
-
   const halfSymbolMatch = clean.match(/^(\d+)\.(\d)½$/);
   if (halfSymbolMatch) {
-    const inch = parseInt(halfSymbolMatch[1], 10);
-    const sut = parseInt(halfSymbolMatch[2], 10) + 0.5;
-    const res = inch + (sut / 8);
+    const res = parseInt(halfSymbolMatch[1], 10) + ((parseInt(halfSymbolMatch[2], 10) + 0.5) / 8);
     return isNeg ? -res : res;
   }
 
@@ -956,9 +889,8 @@ function parseSutOffset(val) {
   if (parts.length === 2) {
     const inch = parseInt(parts[0], 10) || 0;
     const dec = parts[1];
-    let sut = 0;
     if (dec.length === 1) {
-      sut = parseInt(dec, 10);
+      const sut = parseInt(dec, 10);
       if (sut >= 0 && sut <= 7) return isNeg ? -(inch + (sut / 8)) : (inch + (sut / 8));
     } else if (dec === '25' || dec === '2') return isNeg ? -(inch + 0.25) : (inch + 0.25);
     else if (dec === '75' || dec === '6') return isNeg ? -(inch + 0.75) : (inch + 0.75);
@@ -1018,57 +950,17 @@ function applySutRounding(valInInches, profileType, isWidth) {
   const totalSut = valInInches * 8;
   const wholeSut = Math.floor(totalSut + 0.00001);
   const fracSut = totalSut - wholeSut;
-  if (Math.abs(fracSut - 0.5) < 0.01) {
-    return isWidth ? wholeSut / 8 : (wholeSut + 1) / 8;
-  }
+  if (Math.abs(fracSut - 0.5) < 0.01) return isWidth ? wholeSut / 8 : (wholeSut + 1) / 8;
   return Math.round(totalSut) / 8;
 }
 
 const DEFAULT_RULES_CONFIG = {
-  D2: { 
-    arw: 500, lr: 100, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, 
-    glassW_offset: -4.1, glassH_offset: -4.1, 
-    ShutterW: { formula: 'W / 2', qty: 4, divisor: 2, base: 'W' }, 
-    ShutterH: { formula: 'H - 2.5', qty: 4, divisor: 0, base: 'H' }, 
-    Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' } 
-  },
-  D3: { 
-    arw: 700, lr: 120, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, 
-    glassW_offset: -4.1, glassH_offset: -4.1, 
-    ShutterW: { formula: 'W / 2', qty: 6, divisor: 2, base: 'W' }, 
-    ShutterH: { formula: 'H - 2.5', qty: 6, divisor: 0, base: 'H' }, 
-    Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' } 
-  },
-  S2: { 
-    arw: 1000, lr: 130, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, 
-    glassW_offset: -1.5, glassH_offset: -4.1, 
-    ShutterW: { formula: '(W - 4) / 2', qty: 4, divisor: 2, base: 'W' }, 
-    ShutterH: { formula: 'H - 2.5', qty: 4, divisor: 0, base: 'H' }, 
-    Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' }, 
-    TrackStrip: { formula: 'W - 3.5', qty: 2, divisor: 0, base: 'W', stockLen: 192, rate: 800 } 
-  },
-  S3: { 
-    arw: 1500, lr: 150, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, 
-    glassW_offset: -1.5, glassH_offset: -4.1, 
-    ShutterW: { formula: '(W - 4) / 2', qty: 6, divisor: 2, base: 'W' }, 
-    ShutterH: { formula: 'H - 2.5', qty: 3, divisor: 0, base: 'H' }, 
-    Interlock: { formula: 'H - 2.5', qty: 3, divisor: 0, base: 'H' }, 
-    TrackStrip: { formula: 'W - 3.5', qty: 3, divisor: 0, base: 'W', stockLen: 192, rate: 800 } 
-  },
-  N2: { 
-    arw: 200, lr: 80, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, 
-    glassW_offset: 0.5, glassH_offset: -2.4, 
-    BearingBottomW: { formula: '(W - 6.2) / 2', qty: 4, divisor: 2, base: 'W' }, 
-    Handle: { formula: 'H - 1.4', qty: 2, divisor: 0, base: 'H' }, 
-    Interlock: { formula: 'H - 1.4', qty: 2, divisor: 0, base: 'H' } 
-  },
-  N3: { 
-    arw: 300, lr: 80, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, 
-    glassW_offset: 0.5, glassH_offset: -2.4, 
-    BearingBottomW: { formula: '(W - 6.2) / 2', qty: 6, divisor: 2, base: 'W' }, 
-    Handle: { formula: 'H - 1.4', qty: 3, divisor: 0, base: 'H' }, 
-    Interlock: { formula: 'H - 1.4', qty: 3, divisor: 0, base: 'H' } 
-  }
+  D2: { arw: 500, lr: 100, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -4.1, glassH_offset: -4.1, ShutterW: { formula: 'W / 2', qty: 4, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 4, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' } },
+  D3: { arw: 700, lr: 120, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -4.1, glassH_offset: -4.1, ShutterW: { formula: 'W / 2', qty: 6, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 6, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' } },
+  S2: { arw: 1000, lr: 130, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -1.5, glassH_offset: -4.1, ShutterW: { formula: '(W - 4) / 2', qty: 4, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 4, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' }, TrackStrip: { formula: 'W - 3.5', qty: 2, divisor: 0, base: 'W', stockLen: 192, rate: 800 } },
+  S3: { arw: 1500, lr: 150, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -1.5, glassH_offset: -4.1, ShutterW: { formula: '(W - 4) / 2', qty: 6, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 3, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 3, divisor: 0, base: 'H' }, TrackStrip: { formula: 'W - 3.5', qty: 3, divisor: 0, base: 'W', stockLen: 192, rate: 800 } },
+  N2: { arw: 200, lr: 80, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: 0.5, glassH_offset: -2.4, BearingBottomW: { formula: '(W - 6.2) / 2', qty: 4, divisor: 2, base: 'W' }, Handle: { formula: 'H - 1.4', qty: 2, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 1.4', qty: 2, divisor: 0, base: 'H' } },
+  N3: { arw: 300, lr: 80, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: 0.5, glassH_offset: -2.4, BearingBottomW: { formula: '(W - 6.2) / 2', qty: 6, divisor: 2, base: 'W' }, Handle: { formula: 'H - 1.4', qty: 3, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 1.4', qty: 3, divisor: 0, base: 'H' } }
 };
 
 const DEFAULT_WEIGHTS = {
@@ -1220,13 +1112,9 @@ function getWindowPiecesAndGlass(W, H, mode, rules) {
     pieces[key] = lenArr;
   }
 
-  let hasSashW = false;
-  let hasSashH = false;
-
-  if (isBuiltIn) {
-    hasSashW = true;
-    hasSashH = true;
-  } else if (Array.isArray(included)) {
+  let hasSashW = false, hasSashH = false;
+  if (isBuiltIn) { hasSashW = true; hasSashH = true; }
+  else if (Array.isArray(included)) {
     hasSashW = included.some(p => p === 'ShutterW' || p === 'BearingBottomW');
     hasSashH = included.some(p => p === 'ShutterH' || p === 'Handle');
   } else {
@@ -1234,22 +1122,13 @@ function getWindowPiecesAndGlass(W, H, mode, rules) {
     hasSashH = !!(rules.ShutterH || rules.Handle);
   }
 
-  let shutterW_val = hasSashW 
-    ? evaluateFormula(rules.ShutterW?.formula || rules.BearingBottomW?.formula || 'W / 2', W_shutter, H_shutter)
-    : W_shutter;
-
-  let shutterH_val = hasSashH
-    ? evaluateFormula(rules.ShutterH?.formula || rules.Handle?.formula || 'H', W_shutter, H_shutter)
-    : H_shutter;
+  let shutterW_val = hasSashW ? evaluateFormula(rules.ShutterW?.formula || rules.BearingBottomW?.formula || 'W / 2', W_shutter, H_shutter) : W_shutter;
+  let shutterH_val = hasSashH ? evaluateFormula(rules.ShutterH?.formula || rules.Handle?.formula || 'H', W_shutter, H_shutter) : H_shutter;
 
   const rawGlassW = safeNum(shutterW_val) + parseSutOffset(rules.glassW_offset ?? -4.1);
   const rawGlassH = safeNum(shutterH_val) + parseSutOffset(rules.glassH_offset ?? -4.1);
 
-  const g = {
-    w: applySutRounding(rawGlassW, 'Glass', true),
-    h: applySutRounding(rawGlassH, 'Glass', false),
-    qty: safeNum(rules.glassQty) || 2
-  };
+  const g = { w: applySutRounding(rawGlassW, 'Glass', true), h: applySutRounding(rawGlassH, 'Glass', false), qty: safeNum(rules.glassQty) || 2 };
   return { pieces, glass: g, originalLengths };
 }
 
@@ -1263,10 +1142,7 @@ function assignFromStock(required, stockPieces){
     for(let j=0; j<stock.length; j++){
       if(stock[j].len>=cut.len){
         const left=num(stock[j].len-cut.len);
-        if(left<bestLeft){
-          bestLeft=left; best=j;
-          if (left === 0) break;
-        }
+        if(left<bestLeft){ bestLeft=left; best=j; if (left === 0) break; }
       }
     }
     if(best>=0){ stock[best].len = num(stock[best].len - cut.len); stock[best].cuts.push(cut); }
@@ -1295,9 +1171,7 @@ function optimizeMinWaste(cuts, stockLen){
   function updateTree(val, delta) {
     let idx = treeSize + val;
     segTree[idx] += delta;
-    for (idx >>= 1; idx > 0; idx >>= 1) {
-      segTree[idx] = segTree[idx << 1] + segTree[(idx << 1) | 1];
-    }
+    for (idx >>= 1; idx > 0; idx >>= 1) segTree[idx] = segTree[idx << 1] + segTree[(idx << 1) | 1];
   }
 
   function queryBestFit(node, l, r, minCap) {
@@ -1315,22 +1189,15 @@ function optimizeMinWaste(cuts, stockLen){
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
     const itemLenInt = Math.round(item.len * SCALE);
-    if (itemLenInt > targetInt) {
-      bins.push({ cuts: [item], used: num(item.len), waste: 0 });
-      continue;
-    }
+    if (itemLenInt > targetInt) { bins.push({ cuts: [item], used: num(item.len), waste: 0 }); continue; }
 
     const bestRemInt = queryBestFit(1, 0, treeSize - 1, itemLenInt);
-
     if (bestRemInt !== -1) {
-      const binList = bucketBins[bestRemInt];
-      const bin = binList.pop();
+      const bin = bucketBins[bestRemInt].pop();
       updateTree(bestRemInt, -1);
-
       bin.cuts.push(item);
       bin.used = num(bin.used + item.len);
       bin.waste = num(stockLen - bin.used);
-
       const newRemInt = bestRemInt - itemLenInt;
       bucketBins[newRemInt].push(bin);
       updateTree(newRemInt, 1);
@@ -1369,36 +1236,22 @@ function bestFitSubsetIndices(items, stockLen, scale = 1000) {
     const val = ints[i];
     if (val > target) continue;
     for (let s = target; s >= val; s--) {
-      if (dp[s] === -1 && dp[s - val] !== -1) {
-        dp[s] = i;
-      }
+      if (dp[s] === -1 && dp[s - val] !== -1) dp[s] = i;
     }
   }
 
   let best = -1;
-  for (let s = target; s >= 0; s--) {
-    if (dp[s] !== -1) { best = s; break; }
-  }
+  for (let s = target; s >= 0; s--) { if (dp[s] !== -1) { best = s; break; } }
 
   if (best <= 0) {
     let ix = -1, mx = -1;
-    for (let i = 0; i < n; i++) {
-      if (ints[i] <= target && ints[i] > mx) {
-        mx = ints[i];
-        ix = i;
-      }
-    }
+    for (let i = 0; i < n; i++) { if (ints[i] <= target && ints[i] > mx) { mx = ints[i]; ix = i; } }
     return ix === -1 ? [] : [ix];
   }
 
   const chosen = [];
   let cur = best;
-  while (cur > 0) {
-    const i = dp[cur];
-    if (i < 0) break;
-    chosen.push(i);
-    cur -= ints[i];
-  }
+  while (cur > 0) { const i = dp[cur]; if (i < 0) break; chosen.push(i); cur -= ints[i]; }
   return chosen;
 }
 
@@ -1426,20 +1279,11 @@ function optimizeMinBars(cuts, stockLen) {
   return bins;
 }
 
-// 🪟 3-MODE GLASS SQUARE FEET ENGINE (Normal 6", 1" Tuffen, 2" Tuffen)
 function roundGlassStep(val){ const base = Math.floor(val/6)*6; return (val % 6 === 0)? base : base + 6; }
 
 function glassSqFt(w, h, mode='normal_6step'){
-  if (mode === 'toughened_1inch') {
-    const effectiveW = w + 1;
-    const effectiveH = h + 1;
-    return num((effectiveW * effectiveH) / 144, 3);
-  }
-  if (mode === 'toughened_2inch') {
-    const effectiveW = w + 2;
-    const effectiveH = h + 2;
-    return num((effectiveW * effectiveH) / 144, 3);
-  }
+  if (mode === 'toughened_1inch') return num(((w + 1) * (h + 1)) / 144, 3);
+  if (mode === 'toughened_2inch') return num(((w + 2) * (h + 2)) / 144, 3);
   return (roundGlassStep(w) * roundGlassStep(h)) / 144;
 }
 
@@ -1512,10 +1356,7 @@ function runCalculationEngine(reqBody) {
     if (type === 'Track' || type === 'TopTrack' || type === 'BottomTrack' || type === 'TopBottomTrack' || type === 'SideTrack') {
       let hasMultipleModesInFamily = false;
       for (const m of modeSet) {
-        if (getModeFamily(m) === family && m !== windowMode) {
-          hasMultipleModesInFamily = true;
-          break;
-        }
+        if (getModeFamily(m) === family && m !== windowMode) { hasMultipleModesInFamily = true; break; }
       }
       if (hasMultipleModesInFamily || isMultiFamily) cat = `${type} (${windowMode})`;
       else cat = type;
@@ -1558,7 +1399,6 @@ function runCalculationEngine(reqBody) {
 
     const singleRubberCost = (glassRunningFeet(g.w || 0, g.h || 0, g.qty || 2) * (rules.rubberWtFt || 0.025)) * (rules.rubberRate || 160);
     const singleLabourCost = safeNum(rules.lr) * labourSqFt;
-    
     const singleJaliCost = (rules.hasJali && rules.jaliRate > 0) ? safeNum(rules.jaliRate) * winSq : 0;
     const singleHwCost = safeNum(rules.arw);
     const singleGlassCost = singleGlassSq * gr;
@@ -1570,15 +1410,13 @@ function runCalculationEngine(reqBody) {
 
     let winWoolpileInches = 0;
     const isNSeries = winMode.startsWith('N');
-
     if (isNSeries) {
       winWoolpileInches += (W * 4) + (W * 4);
     } else {
       if (pc.ShutterW) winWoolpileInches += pc.ShutterW.reduce((sum, len) => sum + len, 0);
       if (pc.ShutterH) {
-        const lockCount = 2;
         const shutterHLen = pc.ShutterH[0] || H;
-        winWoolpileInches += (lockCount * shutterHLen * 2);
+        winWoolpileInches += (2 * shutterHLen * 2);
       }
       if (pc.Interlock) winWoolpileInches += pc.Interlock.reduce((sum, len) => sum + len, 0);
     }
@@ -1600,24 +1438,14 @@ function runCalculationEngine(reqBody) {
     const singleTotalCost = singleMetalCost + singleGlassCost + singleLabourCost + singleHwCost + singleRubberCost + singleWoolpileCost + singleJaliCost;
 
     windowBreakdowns.push({
-      window: sz.id,
-      mode: winMode,
-      sizeFmt: `${fmtLength(W, unitMode)} x ${fmtLength(H, unitMode)}`,
-      winSqFt: safeFix(winSq),
-      isMinLabour: isMinLabour,
-      labourSqFt: safeFix(labourSqFt),
-      labourCost: safeFix(singleLabourCost),
+      window: sz.id, mode: winMode, sizeFmt: `${fmtLength(W, unitMode)} x ${fmtLength(H, unitMode)}`,
+      winSqFt: safeFix(winSq), isMinLabour, labourSqFt: safeFix(labourSqFt), labourCost: safeFix(singleLabourCost),
       glassCutFmt: `${fmtLength(g.w, unitMode)} x ${fmtLength(g.h, unitMode)} (x${g.qty})`,
-      glassSqFt: safeFix(singleGlassSq),
-      glassCost: safeFix(singleGlassCost),
-      hwCost: safeFix(singleHwCost),
-      rubberCost: safeFix(singleRubberCost),
-      woolpileCost: safeFix(singleWoolpileCost),
-      jaliCost: safeFix(singleJaliCost),
+      glassSqFt: safeFix(singleGlassSq), glassCost: safeFix(singleGlassCost),
+      hwCost: safeFix(singleHwCost), rubberCost: safeFix(singleRubberCost),
+      woolpileCost: safeFix(singleWoolpileCost), jaliCost: safeFix(singleJaliCost),
       otherAccCost: safeFix(singleHwCost + singleRubberCost + singleWoolpileCost + singleJaliCost),
-      metalWeight: safeFix(winMetalWeight, 3),
-      metalCost: safeFix(singleMetalCost),
-      totalCost: safeFix(singleTotalCost)
+      metalWeight: safeFix(winMetalWeight, 3), metalCost: safeFix(singleMetalCost), totalCost: safeFix(singleTotalCost)
     });
 
     glasses.push({
@@ -1650,8 +1478,7 @@ function runCalculationEngine(reqBody) {
         const cutLen = arr[a];
         const origVal = isArr ? orig[a % origLen] : orig;
         piecesByType[category].push({
-          len: cutLen, id: `W${sz.id}`, winMode: winMode, originalLen: origVal,
-          origFmt: fmtLength(origVal, unitMode)
+          len: cutLen, id: `W${sz.id}`, winMode: winMode, originalLen: origVal, origFmt: fmtLength(origVal, unitMode)
         });
       }
     }
@@ -1673,25 +1500,17 @@ function runCalculationEngine(reqBody) {
     const af = assignFromStock(cuts, stockArr);
 
     const strategy = optStrategy[type] || 'minWaste';
-    const bins = (strategy === 'minBars')
-      ? optimizeMinBars(af.remainingReq, stockLen)
-      : optimizeMinWaste(af.remainingReq, stockLen);
+    const bins = (strategy === 'minBars') ? optimizeMinBars(af.remainingReq, stockLen) : optimizeMinWaste(af.remainingReq, stockLen);
 
     const formattedBins = new Array(bins.length);
-    let profUsedInches = 0;
-    let profBilledInches = 0;
-    let profStockInches = 0;
-    let profUsefulInches = 0, profUsefulPcs = 0;
-    let profScrapInches = 0, profScrapPcs = 0;
+    let profUsedInches = 0, profBilledInches = 0, profStockInches = 0;
+    let profUsefulInches = 0, profUsefulPcs = 0, profScrapInches = 0, profScrapPcs = 0;
 
-    // 1. CALCULATE WEIGHT & SCRAP FOR AVAILABLE STOCK PIECES USED
     const formattedStockGrouped = new Array(af.usedFromStockGrouped.length);
     for (let uIdx = 0; uIdx < af.usedFromStockGrouped.length; uIdx++) {
       const stockItem = af.usedFromStockGrouped[uIdx];
       let stockCutLen = 0;
-      for (let k = 0; k < stockItem.cuts.length; k++) {
-        stockCutLen += stockItem.cuts[k].len;
-      }
+      for (let k = 0; k < stockItem.cuts.length; k++) stockCutLen += stockItem.cuts[k].len;
       profStockInches += stockCutLen;
       profUsedInches += stockCutLen;
 
@@ -1720,7 +1539,6 @@ function runCalculationEngine(reqBody) {
       };
     }
 
-    // 2. CALCULATE WEIGHT & SCRAP FOR NEW BARS (BINS)
     for (let b = 0; b < bins.length; b++) {
       const bin = bins[b];
       const u = bin.used;
@@ -1751,11 +1569,7 @@ function runCalculationEngine(reqBody) {
       };
     }
 
-    cutPlans[type] = {
-      usedFromStock: formattedStockGrouped,
-      bins: formattedBins,
-      stockLenFmt: fmtLength(stockLen, unitMode)
-    };
+    cutPlans[type] = { usedFromStock: formattedStockGrouped, bins: formattedBins, stockLenFmt: fmtLength(stockLen, unitMode) };
 
     const bars = bins.length;
     const kgPerBar = getWeight(defaultMode, type, weights);
@@ -1800,75 +1614,52 @@ function runCalculationEngine(reqBody) {
   return {
     sizes: glasses, windowCutDetails, windowBreakdowns, cutPlans,
     barSummary: {
-      rows: barSummaryRows,
-      grandBars,
-      grandFullBarWeight: safeFix(grandFullBarWeight, 3),
-      grandPurchaseCost: safeFix(grandPurchaseCost),
-      grandStockWeight: safeFix(grandStockWeight, 3),
-      grandUsedWeight: safeFix(grandUsedWeight, 3),
-      grandWeight: safeFix(grandBilledWeight, 3),
-      totalCost: safeFix(weightCost)
+      rows: barSummaryRows, grandBars, grandFullBarWeight: safeFix(grandFullBarWeight, 3),
+      grandPurchaseCost: safeFix(grandPurchaseCost), grandStockWeight: safeFix(grandStockWeight, 3),
+      grandUsedWeight: safeFix(grandUsedWeight, 3), grandWeight: safeFix(grandBilledWeight, 3), totalCost: safeFix(weightCost)
     },
     scrapSummary: {
-      rows: scrapSummaryRows,
-      grandUsefulWeight: safeFix(grandUsefulWeight, 3),
-      grandScrapWeight: safeFix(grandScrapWeight, 3)
+      rows: scrapSummaryRows, grandUsefulWeight: safeFix(grandUsefulWeight, 3), grandScrapWeight: safeFix(grandScrapWeight, 3)
     },
     totals: {
       windowsCount, totalWindowSqFt: safeFix(totalWindowSqFt), totalBars: grandBars,
-      totalFullBarWeightKg: safeFix(grandFullBarWeight, 3),
-      totalPurchaseCost: safeFix(grandPurchaseCost),
-      totalStockWeightKg: safeFix(grandStockWeight, 3),
-      totalUsedWeightKg: safeFix(grandUsedWeight, 3),
-      totalUsefulWeightKg: safeFix(grandUsefulWeight, 3),
-      totalScrapWeightKg: safeFix(grandScrapWeight, 3),
-      totalWeightKg: safeFix(grandBilledWeight, 3),
-      weightCost: safeFix(weightCost),
+      totalFullBarWeightKg: safeFix(grandFullBarWeight, 3), totalPurchaseCost: safeFix(grandPurchaseCost),
+      totalStockWeightKg: safeFix(grandStockWeight, 3), totalUsedWeightKg: safeFix(grandUsedWeight, 3),
+      totalUsefulWeightKg: safeFix(grandUsefulWeight, 3), totalScrapWeightKg: safeFix(grandScrapWeight, 3),
+      totalWeightKg: safeFix(grandBilledWeight, 3), weightCost: safeFix(weightCost),
       totalGlassSqFt: safeFix(totalGlassSqFt), glassCost: safeFix(glassCost),
-      totalRubberCost: safeFix(totalRubberCost),
-      totalHardwareCost: safeFix(totalHardwareCost),
-      hwPerWindow: safeFix(activeRules.arw ?? 500),
-      totalWoolpileCost: safeFix(totalWoolpileCost),
-      totalWoolpileFt: safeFix(totalWoolpileFt, 1),
-      laborCost: safeFix(laborCost),
-      jaliCost: safeFix(jaliCost),
-      trackStripTotalCost: safeFix(trackStripTotalCost),
+      totalRubberCost: safeFix(totalRubberCost), totalHardwareCost: safeFix(totalHardwareCost),
+      hwPerWindow: safeFix(activeRules.arw ?? 500), totalWoolpileCost: safeFix(totalWoolpileCost),
+      totalWoolpileFt: safeFix(totalWoolpileFt, 1), laborCost: safeFix(laborCost),
+      jaliCost: safeFix(jaliCost), trackStripTotalCost: safeFix(trackStripTotalCost),
       grandTotal: safeFix(grandTotal), avgRatePerSqFt: safeFix(avgRatePerSqFt),
       matsRate: mrc, glassRate: gr, woolpileRate: woolpileRate,
-      labourRate: activeRules.lr ?? 100,
-      arwRate: activeRules.arw ?? 500,
-      jaliRate: activeRules.jaliRate ?? 30,
-      rubberRate: activeRules.rubberRate ?? 160,
-      hasMinLabourApplied,
-      glassMode: glassMode
+      labourRate: activeRules.lr ?? 100, arwRate: activeRules.arw ?? 500,
+      jaliRate: activeRules.jaliRate ?? 30, rubberRate: activeRules.rubberRate ?? 160,
+      hasMinLabourApplied, glassMode: glassMode
     }
   };
 }
   // ==========================================
-// 2. APP STATE, I18N, ZOOM & UI LOGIC
+// 2. APP STATE, PROJECT ISOLATION, I18N & UI
 // ==========================================
 const $ = (s, r=document)=>r.querySelector(s);
 const $$ = (s, r=document)=>Array.from(r.querySelectorAll(s));
+function deepClone(obj) { try { return JSON.parse(JSON.stringify(obj)); } catch(e) { return null; } }
 
 (function safeDataMigration() {
   try {
     const existingRules = JSON.parse(localStorage.getItem('fs_customRules') || '{}');
     let rulesModified = false;
     for (const mode in DEFAULT_RULES_CONFIG) {
-      if (!existingRules[mode]) {
-        existingRules[mode] = { ...DEFAULT_RULES_CONFIG[mode] };
-        rulesModified = true;
-      }
+      if (!existingRules[mode]) { existingRules[mode] = { ...DEFAULT_RULES_CONFIG[mode] }; rulesModified = true; }
     }
     if (rulesModified) localStorage.setItem('fs_customRules', JSON.stringify(existingRules));
 
     const existingWeights = JSON.parse(localStorage.getItem('fs_weights') || '{}');
     let weightsModified = false;
     for (const mode in DEFAULT_WEIGHTS) {
-      if (!existingWeights[mode]) {
-        existingWeights[mode] = { ...DEFAULT_WEIGHTS[mode] };
-        weightsModified = true;
-      }
+      if (!existingWeights[mode]) { existingWeights[mode] = { ...DEFAULT_WEIGHTS[mode] }; weightsModified = true; }
     }
     if (weightsModified) localStorage.setItem('fs_weights', JSON.stringify(existingWeights));
   } catch(e) {}
@@ -1892,7 +1683,11 @@ const LS = {
   getAckVersion(){ return localStorage.getItem('wc_acknowledged_version') || ''; },
   setAckVersion(v){ localStorage.setItem('wc_acknowledged_version', v); },
   getHistory(){ try{ return JSON.parse(localStorage.getItem('wc_project_history')||'[]'); }catch(e){ return []; } },
-  setHistory(arr){ localStorage.setItem('wc_project_history', JSON.stringify(arr)); }
+  setHistory(arr){ localStorage.setItem('wc_project_history', JSON.stringify(arr)); },
+  getHomeBackup(){ try{ return JSON.parse(localStorage.getItem('wc_home_backup')||'null'); }catch(e){ return null; } },
+  setHomeBackup(obj){ if (obj) localStorage.setItem('wc_home_backup', JSON.stringify(obj)); else localStorage.removeItem('wc_home_backup'); },
+  getActiveProjectId(){ return localStorage.getItem('wc_active_project_id') || ''; },
+  setActiveProjectId(id){ if (id) localStorage.setItem('wc_active_project_id', String(id)); else localStorage.removeItem('wc_active_project_id'); }
 };
 
 const STATE = {
@@ -1901,6 +1696,7 @@ const STATE = {
   customRules: LS.getRules(), stockMap: LS.getStock(), customModes: LS.getCustomModes(),
   currentRulesTab: 'D3', currentWeightTab: 'D3', optStrategy: {}, serverData: null, pdfCount: 0,
   pendingPdfType: null, pendingPdfSnapshot: null, stockDeducted: false,
+  activeProjectId: null, activeProjectName: '', homeBackup: null,
   lang: LS.getLang(), zoom: LS.getZoom()
 };
 
@@ -1910,14 +1706,186 @@ function setStatus(msg){
   $('#statusPill').textContent = prefix + msg;
 }
 
-// 🆕 UPDATE BADGE & BANNER MANAGER (SHOWS ONLY UNTIL ACKNOWLEDGED)
+function captureCurrentWorkspaceState() {
+  return {
+    companyName: $('#companyNameInput').value || 'WindowCraft Pro',
+    unitMode: STATE.unitMode,
+    sizes: $('#sizesInput').value,
+    lc: $('#lcInput').value,
+    mrc: $('#mrcInput').value,
+    woolpileRate: $('#woolpileRateInput').value,
+    gr: $('#grInput').value,
+    mode: STATE.mode,
+    sqftMode: STATE.sqftMode,
+    glassMode: STATE.glassMode,
+    weightMode: STATE.weightMode,
+    optStrategy: deepClone(STATE.optStrategy) || {},
+    customRules: deepClone(STATE.customRules) || {},
+    customModes: deepClone(STATE.customModes) || [],
+    weights: deepClone(LS.getWeights()) || {},
+    stockMap: deepClone(LS.getStock()) || {},
+    serverData: deepClone(STATE.serverData),
+    stockDeducted: !!STATE.stockDeducted
+  };
+}
+
+function applyWorkspaceState(snap) {
+  if (!snap) return;
+  STATE.companyName = snap.companyName || 'WindowCraft Pro';
+  $('#companyNameInput').value = snap.companyName || '';
+  STATE.unitMode = snap.unitMode || 'inch';
+  $('#sizesInput').value = snap.sizes !== undefined ? snap.sizes : '';
+  $('#lcInput').value = snap.lc !== undefined ? snap.lc : '192';
+  $('#mrcInput').value = snap.mrc !== undefined ? snap.mrc : '520';
+  $('#woolpileRateInput').value = snap.woolpileRate !== undefined ? snap.woolpileRate : '2';
+  $('#grInput').value = snap.gr !== undefined ? snap.gr : '60';
+  STATE.mode = snap.mode || 'D3';
+  STATE.currentRulesTab = STATE.mode;
+  STATE.currentWeightTab = STATE.mode;
+  STATE.sqftMode = snap.sqftMode || '6step';
+  STATE.glassMode = snap.glassMode || 'normal_6step';
+  LS.setGlassMode(STATE.glassMode);
+  STATE.weightMode = snap.weightMode || '4ft_step';
+  STATE.optStrategy = deepClone(snap.optStrategy) || {};
+
+  STATE.customRules = deepClone(snap.customRules) || {};
+  for (const m in DEFAULT_RULES_CONFIG) {
+    if (!STATE.customRules[m]) STATE.customRules[m] = { ...DEFAULT_RULES_CONFIG[m] };
+  }
+  LS.setRules(STATE.customRules);
+
+  STATE.customModes = deepClone(snap.customModes) || [];
+  LS.setCustomModes(STATE.customModes);
+
+  const w = deepClone(snap.weights) || {};
+  for (const m in DEFAULT_WEIGHTS) {
+    if (!w[m]) w[m] = { ...DEFAULT_WEIGHTS[m] };
+  }
+  LS.setWeights(w);
+
+  STATE.stockMap = deepClone(snap.stockMap) || {};
+  LS.setStock(STATE.stockMap);
+
+  STATE.serverData = deepClone(snap.serverData);
+  STATE.stockDeducted = !!snap.stockDeducted;
+
+  saveInputs();
+  updateModeDropdownsAndTabs();
+  updateHeaderCompany();
+  applyLanguageUI();
+  updateWeightButtonLabel();
+  updateGlassModeButtonLabel();
+  updateSqftButtonLabel();
+  $('#modePill').textContent = `Mode: ${STATE.mode}`;
+  $('#modeBtn').textContent = `${STATE.mode} Mode (मोड बदलें / Switch Mode)`;
+
+  if (STATE.serverData) renderReportTables(STATE.serverData);
+  else clearReportView();
+}
+
+function updateActiveProjectBannerUI() {
+  const banner = $('#activeProjectBanner');
+  if (!banner) return;
+  if (STATE.activeProjectId !== null) {
+    banner.style.display = 'flex';
+    $('#activeProjectNameDisplay').textContent = STATE.activeProjectName || 'Party Project';
+  } else {
+    banner.style.display = 'none';
+  }
+  applyLanguageUI();
+}
+
+function saveActiveProjectToHistory(showToast = false) {
+  if (STATE.activeProjectId === null) return;
+  const list = LS.getHistory();
+  const idx = list.findIndex(item => String(item.id) === String(STATE.activeProjectId));
+  if (idx === -1) return;
+
+  const snap = captureCurrentWorkspaceState();
+  list[idx] = {
+    ...list[idx],
+    dateStr: new Date().toLocaleString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }),
+    mode: STATE.mode,
+    unitMode: STATE.unitMode,
+    companyName: STATE.companyName,
+    glassMode: STATE.glassMode,
+    sqftMode: STATE.sqftMode,
+    weightMode: STATE.weightMode,
+    serverData: deepClone(STATE.serverData),
+    workspace: snap
+  };
+  LS.setHistory(list);
+  if (showToast) {
+    alert(`✅ "${list[idx].partyName}" के सभी बदलाव सेव हो गए हैं!`);
+    setStatus('Project changes saved');
+  }
+}
+
+function openHistoryProjectForEdit(id) {
+  const list = LS.getHistory();
+  const item = list.find(x => String(x.id) === String(id));
+  if (!item) return;
+
+  if (STATE.activeProjectId === null) {
+    const homeSnap = captureCurrentWorkspaceState();
+    STATE.homeBackup = homeSnap;
+    LS.setHomeBackup(homeSnap);
+  } else {
+    saveActiveProjectToHistory(false);
+  }
+
+  STATE.activeProjectId = item.id;
+  STATE.activeProjectName = item.partyName || 'Party Project';
+  LS.setActiveProjectId(item.id);
+
+  const fallbackWorkspace = {
+    companyName: item.companyName || STATE.companyName,
+    unitMode: item.unitMode || 'inch',
+    sizes: '',
+    lc: '192',
+    mrc: item.serverData?.totals?.matsRate ?? '520',
+    woolpileRate: item.serverData?.totals?.woolpileRate ?? '2',
+    gr: item.serverData?.totals?.glassRate ?? '60',
+    mode: item.mode || 'D3',
+    sqftMode: item.sqftMode || '6step',
+    glassMode: item.glassMode || 'normal_6step',
+    weightMode: item.weightMode || '4ft_step',
+    optStrategy: {},
+    customRules: LS.getRules(),
+    customModes: LS.getCustomModes(),
+    weights: LS.getWeights(),
+    stockMap: {},
+    serverData: item.serverData || null,
+    stockDeducted: false
+  };
+
+  applyWorkspaceState(item.workspace || fallbackWorkspace);
+  updateActiveProjectBannerUI();
+  $('#historyModal').classList.remove('open');
+  setStatus(`Editing: ${STATE.activeProjectName}`);
+}
+
+function exitProjectEditMode(skipSave = false) {
+  if (!skipSave && STATE.activeProjectId !== null) {
+    saveActiveProjectToHistory(false);
+  }
+  const backup = STATE.homeBackup || LS.getHomeBackup();
+  STATE.activeProjectId = null;
+  STATE.activeProjectName = '';
+  STATE.homeBackup = null;
+  LS.setActiveProjectId('');
+  LS.setHomeBackup(null);
+
+  updateActiveProjectBannerUI();
+  if (backup) applyWorkspaceState(backup);
+  setStatus('Back to Home');
+}
+
 function checkAndUpdateVersionNotice() {
   const acknowledged = LS.getAckVersion();
   const isOldUser = acknowledged !== APP_VERSION;
-
   const topBanner = $('#topUpdateBanner');
   const headerBtn = $('#headerUpdateBtn');
-
   if (isOldUser) {
     if (topBanner) topBanner.classList.add('visible');
     if (headerBtn) headerBtn.style.display = 'inline-flex';
@@ -1938,43 +1906,8 @@ function applyScreenZoom(scale) {
   LS.setZoom(scale);
   $('#zoomSlider').value = scale;
   $('#zoomBadge').textContent = scale + '%';
-  if ('zoom' in document.body.style) {
-    document.body.style.zoom = (scale / 100);
-  } else {
-    document.documentElement.style.fontSize = (scale * 0.16) + 'px';
-  }
-}
-
-function render48DemoBox() {
-  const grid = $('#demo48Grid');
-  const badge = $('#demoModeBadge');
-  if (!grid) return;
-
-  const mode = STATE.mode;
-  if (badge) badge.textContent = `Mode: ${mode}`;
-
-  const rules = getCurrentRulesConfig(mode, STATE.customRules);
-  const W = 48, H = 48;
-  const { pieces, glass, originalLengths } = getWindowPiecesAndGlass(W, H, mode, rules);
-
-  grid.innerHTML = '';
-  const glassDiv = document.createElement('div');
-  glassDiv.className = 'demo-item';
-  glassDiv.style.gridColumn = 'span 2';
-  glassDiv.style.background = '#e0f2fe';
-  glassDiv.style.borderColor = '#7dd3fc';
-  glassDiv.innerHTML = `<span>🪟 <strong>Glass (कांच):</strong></span> <strong>${fmtLength(glass.w, STATE.unitMode)} x ${fmtLength(glass.h, STATE.unitMode)} (${glass.qty} Pcs)</strong>`;
-  grid.appendChild(glassDiv);
-
-  for (const [key, arr] of Object.entries(pieces)) {
-    if (!arr || arr.length === 0) continue;
-    const orig = originalLengths[key];
-    const lenStr = Array.isArray(orig) ? orig.map(v => fmtLength(v, STATE.unitMode)).join(', ') : fmtLength(orig, STATE.unitMode);
-    const itemDiv = document.createElement('div');
-    itemDiv.className = 'demo-item';
-    itemDiv.innerHTML = `<span>${key}:</span> <strong>${lenStr} (x${arr.length})</strong>`;
-    grid.appendChild(itemDiv);
-  }
+  if ('zoom' in document.body.style) document.body.style.zoom = (scale / 100);
+  else document.documentElement.style.fontSize = (scale * 0.16) + 'px';
 }
 
 function updateGlassModeButtonLabel() {
@@ -1999,6 +1932,7 @@ function updateGlassModeButtonLabel() {
 function applyLanguageUI() {
   const l = STATE.lang || 'hi_en';
   if ($('#languageSelect')) $('#languageSelect').value = l;
+  const isEditingProj = STATE.activeProjectId !== null;
 
   if (l === 'hi') {
     $('#zoomBarLabel').textContent = 'स्क्रीन साइज (Zoom):';
@@ -2018,20 +1952,18 @@ function applyLanguageUI() {
     $('#quickCardTitle').textContent = '🏷️ फाइनल कोटेशन व कुल बिल';
     $('#quickTotalLbl').textContent = 'कुल बिल राशि (GRAND TOTAL)';
     $('#quickAvgRateLbl').textContent = 'औसत भाव (Avg Rate)';
-    $('#saveProjectBtn').textContent = '💾 प्रोजेक्ट सेव करें (Save Project)';
+    $('#quickWinCountLbl').textContent = 'कुल विंडो (Window Count)';
+    $('#quickWinSqFtLbl').textContent = 'कुल एरिया (Window Sq.Ft)';
+    $('#saveProjectBtn').textContent = isEditingProj ? '💾 प्रोजेक्ट अपडेट करें (Update Project)' : '💾 प्रोजेक्ट सेव करें (Save Project)';
 
     $('#reportSectionTitle').textContent = '2. 📊 प्रोजेक्ट रिपोर्ट एवं कटिंग विवरण';
-    $('#sec1Title').textContent = '1. प्रोजेक्ट माप एवं खर्च सारांश';
-    $('#sec1Guide').textContent = '💡 माप, सामग्री मात्रा और अलग-अलग खर्चों का विवरण';
-    $('#sec2Title').textContent = '2. प्रोफाइल बार और वजन सारांश';
+    $('#sec2Title').textContent = '1. प्रोफाइल बार और वजन सारांश';
     $('#sec2Guide').textContent = '💡 कुल नई बार वजन व खरीद लागत, उपलब्ध स्टॉक वजन, इस्तेमाल वजन, बिलिंग वजन व बिलिंग लागत';
-    $('#sec3ScrapTitle').textContent = '3. ♻️ स्क्रैप एवं उपयोगी टुकड़े विवरण';
-    $('#sec3ScrapGuide').textContent = '💡 24" से बड़े टुकड़े उपयोगी (Usable Offcuts) हैं और 24" से छोटे टुकड़े असली स्क्रैप (Pure Scrap) हैं।';
-    $('#sec4Title').textContent = '4. विंडो साइज और कांच नाप';
+    $('#sec4Title').textContent = '2. विंडो साइज और कांच नाप';
     $('#sec4Guide').textContent = '💡 हर खिड़की का स्क्वायर फीट एरिया और सटीक ग्लास कटिंग साइज';
-    $('#sec5Title').textContent = '5. प्रोफाइल कटिंग साइज';
+    $('#sec5Title').textContent = '3. प्रोफाइल कटिंग साइज';
     $('#sec5Guide').textContent = '💡 प्रत्येक विंडो के अनुसार ट्रैक, शटर, इंटरलोक व अन्य प्रोफाइल की कटिंग लंबाई';
-    $('#sec6Title').textContent = '6. कटिंग प्लान - बार ऑप्टिमाइजेशन';
+    $('#sec6Title').textContent = '4. कटिंग प्लान - बार ऑप्टिमाइजेशन';
     $('#sec6Guide').textContent = '💡 16 फीट बार से न्यूनतम वेस्टेज में कटिंग लेआउट (Min Waste / Min Bars स्विच करें)';
 
     $('#settingsModalHeader').textContent = '⚙️ सेटिंग्स और रेट्स';
@@ -2066,20 +1998,18 @@ function applyLanguageUI() {
     $('#quickCardTitle').textContent = '🏷️ Final Quotation & Grand Total';
     $('#quickTotalLbl').textContent = 'GRAND TOTAL BILL';
     $('#quickAvgRateLbl').textContent = 'Avg Rate per Sq.Ft';
-    $('#saveProjectBtn').textContent = '💾 Save Project to History';
+    $('#quickWinCountLbl').textContent = 'Total Windows';
+    $('#quickWinSqFtLbl').textContent = 'Total Window Sq.Ft';
+    $('#saveProjectBtn').textContent = isEditingProj ? '💾 Update Saved Project' : '💾 Save Project to History';
     
     $('#reportSectionTitle').textContent = '2. 📊 Project Report & Cut Details';
-    $('#sec1Title').textContent = '1. Project Measurements & Expenses';
-    $('#sec1Guide').textContent = '💡 Measurements, material breakdown, and detailed project expenses';
-    $('#sec2Title').textContent = '2. Profile Bars & Weight Summary';
+    $('#sec2Title').textContent = '1. Profile Bars & Weight Summary';
     $('#sec2Guide').textContent = '💡 Full raw bar weight, purchase cost, stock weight, actual used weight, billed weight and metal cost (Kg)';
-    $('#sec3ScrapTitle').textContent = '3. ♻️ Scrap & Usable Offcuts Analysis';
-    $('#sec3ScrapGuide').textContent = '💡 Remnants >= 24" are Usable Offcuts, while remnants < 24" are Pure Scrap.';
-    $('#sec4Title').textContent = '4. Window Sizes & Glass Cut Sizes';
+    $('#sec4Title').textContent = '2. Window Sizes & Glass Cut Sizes';
     $('#sec4Guide').textContent = '💡 Square footage area and accurate glass cut dimensions per window';
-    $('#sec5Title').textContent = '5. Profile Cut Lengths';
+    $('#sec5Title').textContent = '3. Profile Cut Lengths';
     $('#sec5Guide').textContent = '💡 Track, shutter, interlock and frame cutting dimensions per window';
-    $('#sec6Title').textContent = '6. Cutting Plan - Bar Optimization';
+    $('#sec6Title').textContent = '4. Cutting Plan - Bar Optimization';
     $('#sec6Guide').textContent = '💡 Optimized 16 Ft bar cutting layout (Toggle Min Waste / Min Bars)';
 
     $('#settingsModalHeader').textContent = '⚙️ Settings & Base Rates';
@@ -2114,20 +2044,18 @@ function applyLanguageUI() {
     $('#quickCardTitle').textContent = '🏷️ फाइनल कोटेशन व कुल बिल (Final Quotation & Grand Total)';
     $('#quickTotalLbl').textContent = 'कुल बिल राशि (GRAND TOTAL)';
     $('#quickAvgRateLbl').textContent = 'औसत भाव (Avg Rate/Sq.Ft)';
-    $('#saveProjectBtn').textContent = '💾 प्रोजेक्ट सेव करें (Save Project to History)';
+    $('#quickWinCountLbl').textContent = 'कुल विंडो (Window Count)';
+    $('#quickWinSqFtLbl').textContent = 'कुल एरिया (Window Sq.Ft)';
+    $('#saveProjectBtn').textContent = isEditingProj ? '💾 प्रोजेक्ट अपडेट करें (Update Project)' : '💾 प्रोजेक्ट सेव करें (Save Project to History)';
 
     $('#reportSectionTitle').textContent = '2. 📊 प्रोजेक्ट रिपोर्ट एवं कटिंग विवरण (Project Report)';
-    $('#sec1Title').textContent = '1. प्रोजेक्ट माप एवं खर्च सारांश (Project Summary & Expenses)';
-    $('#sec1Guide').textContent = '💡 माप, सामग्री मात्रा और अलग-अलग खर्चों का विवरण';
-    $('#sec2Title').textContent = '2. प्रोफाइल बार और वजन सारांश (Profile Bars & Weight Summary)';
+    $('#sec2Title').textContent = '1. प्रोफाइल बार और वजन सारांश (Profile Bars & Weight Summary)';
     $('#sec2Guide').textContent = '💡 कुल नई बार वजन व खरीद लागत, उपलब्ध स्टॉक वजन, इस्तेमाल वजन, बिलिंग वजन व बिलिंग लागत';
-    $('#sec3ScrapTitle').textContent = '3. ♻️ स्क्रैप एवं उपयोगी टुकड़े विवरण (Scrap & Usable Offcuts Analysis)';
-    $('#sec3ScrapGuide').textContent = '💡 24" से बड़े टुकड़े उपयोगी (Usable Offcuts) हैं और 24" से छोटे टुकड़े असली स्क्रैप (Pure Scrap) हैं।';
-    $('#sec4Title').textContent = '4. विंडो साइज और कांच नाप (Window Sizes & Glass)';
+    $('#sec4Title').textContent = '2. विंडो साइज और कांच नाप (Window Sizes & Glass)';
     $('#sec4Guide').textContent = '💡 हर खिड़की का स्क्वायर फीट एरिया और सटीक ग्लास कटिंग साइज';
-    $('#sec5Title').textContent = '5. प्रोफाइल कटिंग साइज (Profile Cut Lengths)';
+    $('#sec5Title').textContent = '3. प्रोफाइल कटिंग साइज (Profile Cut Lengths)';
     $('#sec5Guide').textContent = '💡 प्रत्येक विंडो के अनुसार ट्रैक, शटर, इंटरलोक व अन्य प्रोफाइल की कटिंग लंबाई';
-    $('#sec6Title').textContent = '6. कटिंग प्लान - बार ऑप्टिमाइजेशन (Cutting Plan - Full Width)';
+    $('#sec6Title').textContent = '4. कटिंग प्लान - बार ऑप्टिमाइजेशन (Cutting Plan - Full Width)';
     $('#sec6Guide').textContent = '💡 16 फीट बार से न्यूनतम वेस्टेज में कटिंग लेआउट (Min Waste / Min Bars स्विच करें)';
 
     $('#settingsModalHeader').textContent = '⚙️ सेटिंग्स और रेट्स (Settings & Base Rates)';
@@ -2181,8 +2109,7 @@ function showInfoModal(type) {
         • <strong>सामान्य 6" स्टेप:</strong> कांच के नाप को 6" के राउंड में गिनता है।<br>
         • <strong>1" टफ़न मोड:</strong> कांच चौड़ाई व ऊंचाई में 1-1 इंच जोड़कर स्क्वायर फीट बनाता है (W+1 × H+1 ÷ 144).<br>
         • <strong>2" टफ़न मोड:</strong> कांच चौड़ाई व ऊंचाई में 2-2 इंच जोड़कर स्क्वायर फीट बनाता है (W+2 × H+2 ÷ 144).
-      </div>
-    `;
+      </div>`;
   } else if (type === 'weight') {
     title.textContent = l === 'en' ? 'ℹ️ Profile Billed Weight Modes Guide' : 'ℹ️ बार बिलिंग वजन मोड्स की जानकारी';
     body.innerHTML = `
@@ -2190,8 +2117,7 @@ function showInfoModal(type) {
         <strong style="color:#1d4ed8;">1. 4 Ft Slab:</strong> 0-49" = 49", 49-96" = 96", 96-145" = 145", >145" = 192".<br>
         <strong style="color:#1d4ed8;">2. Inch-to-Weight:</strong> Exact cut length weight billed.<br>
         <strong style="color:#1d4ed8;">3. Full Bar:</strong> Full 16 Ft bar weight billed.
-      </div>
-    `;
+      </div>`;
   }
   $('#infoModal').classList.add('open');
 }
@@ -2208,29 +2134,20 @@ function updateHeaderCompany(){
   $('#companyHeaderDisplay').textContent = name;
 }
 
-function updateUnitUI(){
-  applyLanguageUI();
-}
+function updateUnitUI(){ applyLanguageUI(); }
 
 function convertUnitModeToggle() {
   const isCurrentlyInch = STATE.unitMode === 'inch';
   STATE.unitMode = isCurrentlyInch ? 'mm' : 'inch';
   let curLc = parseFloat($('#lcInput').value) || (isCurrentlyInch ? 192 : 4876.8);
-
-  if (STATE.unitMode === 'mm') {
-    $('#lcInput').value = safeFix(curLc * 25.4, 1);
-  } else {
-    $('#lcInput').value = safeFix(curLc / 25.4, 2);
-  }
+  $('#lcInput').value = STATE.unitMode === 'mm' ? safeFix(curLc * 25.4, 1) : safeFix(curLc / 25.4, 2);
   saveInputs();
   updateUnitUI();
-  render48DemoBox();
   setStatus('Unit changed — Press Calculate');
 }
 
 function getAllModesList(){
-  const builtIn = ['D2', 'D3', 'S2', 'S3', 'N2', 'N3'];
-  return [...builtIn, ...(STATE.customModes || [])];
+  return ['D2', 'D3', 'S2', 'S3', 'N2', 'N3', ...(STATE.customModes || [])];
 }
 
 function updateModeDropdownsAndTabs(){
@@ -2249,9 +2166,10 @@ function updateModeDropdownsAndTabs(){
         $('#modeBtn').textContent = `${m} Mode (मोड बदलें / Switch Mode)`;
         $('#modePill').textContent = `Mode: ${m}`;
         dropdown.classList.remove('open');
-        saveInputs();
-        render48DemoBox();
-        setStatus(`Mode ${m} selected — Press Calculate`);
+        // Mode change triggers Ad + automatic calculation
+        AdMobBridge.showInterstitial(() => {
+          hydrateView();
+        });
       };
       dropdown.appendChild(btn);
     });
@@ -2262,8 +2180,7 @@ function updateModeDropdownsAndTabs(){
     rTabs.innerHTML = '';
     modes.forEach(m => {
       const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.dataset.mode = m;
+      btn.type = 'button'; btn.dataset.mode = m;
       btn.className = 'tab' + (m === STATE.currentRulesTab ? ' active' : '');
       btn.textContent = m;
       btn.onclick = (e) => {
@@ -2281,8 +2198,7 @@ function updateModeDropdownsAndTabs(){
     wTabs.innerHTML = '';
     modes.forEach(m => {
       const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.dataset.mode = m;
+      btn.type = 'button'; btn.dataset.mode = m;
       btn.className = 'tab' + (m === STATE.currentWeightTab ? ' active' : '');
       btn.textContent = m;
       btn.onclick = (e) => {
@@ -2301,15 +2217,9 @@ function fmtSutOffset(n) {
   const isNeg = n < 0;
   const absVal = Math.abs(n);
   const whole = Math.floor(absVal);
-  const dec = absVal - whole;
-  const sut16 = Math.round(dec * 16);
+  const sut16 = Math.round((absVal - whole) * 16);
   if (sut16 === 0) return isNeg ? `-${whole}` : String(whole);
-  let sutStr = '';
-  if (sut16 % 2 === 0) {
-    sutStr = `${whole}.${sut16 / 2}`;
-  } else {
-    sutStr = `${whole}.${Math.floor(sut16 / 2)}.5`;
-  }
+  const sutStr = (sut16 % 2 === 0) ? `${whole}.${sut16 / 2}` : `${whole}.${Math.floor(sut16 / 2)}.5`;
   return isNeg ? `-${sutStr}` : sutStr;
 }
 
@@ -2318,39 +2228,20 @@ function parseFormulaToParts(formulaStr, defaultBase = 'W', defaultDivisor = 0) 
   const s = formulaStr.trim();
   const baseMatch = s.match(/(W|H)/i);
   const base = baseMatch ? baseMatch[1].toUpperCase() : defaultBase;
-  
-  let divisor = defaultDivisor;
   const divMatch = s.match(/\/\s*([\d\.]+)/);
-  if (divMatch) divisor = parseFloat(divMatch[1]);
-  else divisor = defaultDivisor;
-  
+  const divisor = divMatch ? parseFloat(divMatch[1]) : defaultDivisor;
   let offset = 0;
-  const target = s.split('/')[0];
-  const matches = target.match(/[\+\-]\s*[\d\.]+/g);
-  if (matches) {
-    matches.forEach(m => {
-      const val = parseFloat(m.replace(/\s+/g, ''));
-      if (!isNaN(val)) offset += val;
-    });
-  }
+  const matches = s.split('/')[0].match(/[\+\-]\s*[\d\.]+/g);
+  if (matches) matches.forEach(m => { const val = parseFloat(m.replace(/\s+/g, '')); if (!isNaN(val)) offset += val; });
   return { base, offset: num(offset, 4), divisor };
 }
 
 function buildFormulaFromParts(base, offset, divisor) {
   const b = base.toUpperCase();
-  const offNum = safeNum(offset);
-  const divNum = safeNum(divisor);
-  let offStr = '';
-  if (offNum > 0) offStr = ` + ${offNum}`;
-  else if (offNum < 0) offStr = ` - ${Math.abs(offNum)}`;
-  
-  if (divNum > 1) {
-    if (offNum !== 0) return `(${b}${offStr}) / ${divNum}`;
-    else return `${b} / ${divNum}`;
-  } else {
-    if (offNum !== 0) return `${b}${offStr}`;
-    else return `${b}`;
-  }
+  const offNum = safeNum(offset), divNum = safeNum(divisor);
+  const offStr = offNum > 0 ? ` + ${offNum}` : (offNum < 0 ? ` - ${Math.abs(offNum)}` : '');
+  if (divNum > 1) return offNum !== 0 ? `(${b}${offStr}) / ${divNum}` : `${b} / ${divNum}`;
+  return offNum !== 0 ? `${b}${offStr}` : `${b}`;
 }
 
 function getGlassOffset(ruleVal, defaultVal = -4.1) {
@@ -2363,15 +2254,10 @@ function getGlassOffset(ruleVal, defaultVal = -4.1) {
 function saveInputs(){
   try {
     const data = {
-      companyName: $('#companyNameInput').value,
-      unitMode: STATE.unitMode, sizes: $('#sizesInput').value,
-      lc: $('#lcInput').value,
-      mrc: $('#mrcInput').value,
-      woolpileRate: $('#woolpileRateInput').value,
-      gr: $('#grInput').value, mode: STATE.mode, sqftMode: STATE.sqftMode,
-      glassMode: STATE.glassMode,
-      weightMode: STATE.weightMode, optStrategy: STATE.optStrategy, lang: STATE.lang,
-      zoom: STATE.zoom
+      companyName: $('#companyNameInput').value, unitMode: STATE.unitMode, sizes: $('#sizesInput').value,
+      lc: $('#lcInput').value, mrc: $('#mrcInput').value, woolpileRate: $('#woolpileRateInput').value,
+      gr: $('#grInput').value, mode: STATE.mode, sqftMode: STATE.sqftMode, glassMode: STATE.glassMode,
+      weightMode: STATE.weightMode, optStrategy: STATE.optStrategy, lang: STATE.lang, zoom: STATE.zoom
     };
     localStorage.setItem('fs_all_inputs', JSON.stringify(data));
   } catch(e) {}
@@ -2432,9 +2318,9 @@ function buildTable(headers, rows, maxLimit = 100) {
 function clearReportView() {
   if ($('#quickGrandTotalVal')) $('#quickGrandTotalVal').textContent = '₹ 0.00';
   if ($('#quickAvgRateVal')) $('#quickAvgRateVal').textContent = '₹ 0.00 / Sq.Ft';
-  if ($('#totalsWrap')) $('#totalsWrap').innerHTML = '—';
+  if ($('#quickWinCountVal')) $('#quickWinCountVal').textContent = '0 Nos';
+  if ($('#quickWinSqFtVal')) $('#quickWinSqFtVal').textContent = '0.00 Sq.Ft';
   if ($('#barSummaryWrap')) $('#barSummaryWrap').innerHTML = '—';
-  if ($('#scrapSummaryWrap')) $('#scrapSummaryWrap').innerHTML = '—';
   if ($('#windowSizeGlassDetails')) $('#windowSizeGlassDetails').textContent = 'Enter sizes and press Calculate.';
   if ($('#windowDetails')) $('#windowDetails').innerHTML = '—';
   if ($('#cutPlan')) $('#cutPlan').innerHTML = '—';
@@ -2452,10 +2338,7 @@ function deductUsedAvailableStock() {
     const list = currentStock[type].slice();
     plan.usedFromStock.forEach(u => {
       const idx = list.findIndex(val => Math.abs(safeNum(val) - safeNum(u.originalLength)) < 0.01);
-      if (idx !== -1) {
-        list.splice(idx, 1);
-        removedCount++;
-      }
+      if (idx !== -1) { list.splice(idx, 1); removedCount++; }
     });
     currentStock[type] = list;
   });
@@ -2463,6 +2346,7 @@ function deductUsedAvailableStock() {
   STATE.stockMap = currentStock;
   LS.setStock(currentStock);
   STATE.stockDeducted = true;
+  if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
 
   const btn = $('#useAvailableStockBtn');
   if (btn) {
@@ -2479,60 +2363,16 @@ function renderReportTables(data) {
   const t = data.totals;
   const l = STATE.lang;
 
-  const qTotalVal = $('#quickGrandTotalVal');
-  const qAvgRateVal = $('#quickAvgRateVal');
-  if (qTotalVal) qTotalVal.textContent = `₹ ${t.grandTotal}`;
-  if (qAvgRateVal) qAvgRateVal.textContent = `₹ ${t.avgRatePerSqFt} / Sq.Ft`;
-
-  const totalsWrap = $('#totalsWrap'); totalsWrap.innerHTML = '';
-
-  // TABLE 1: MEASUREMENTS & QUANTITIES
-  const t1Box = document.createElement('div');
-  const t1Title = document.createElement('div');
-  t1Title.className = 'sub-table-title';
-  t1Title.innerHTML = l === 'hi' ? '📐 1. प्रोजेक्ट माप व सामग्री सारांश' : (l === 'en' ? '📐 1. Project Measurements & Quantities' : '📐 1. प्रोजेक्ट माप व सामग्री सारांश (Measurements & Quantities)');
-  t1Box.appendChild(t1Title);
+  if ($('#quickGrandTotalVal')) $('#quickGrandTotalVal').textContent = `₹ ${t.grandTotal}`;
+  if ($('#quickAvgRateVal')) $('#quickAvgRateVal').textContent = `₹ ${t.avgRatePerSqFt} / Sq.Ft`;
+  if ($('#quickWinCountVal')) $('#quickWinCountVal').textContent = `${t.windowsCount} Nos`;
+  if ($('#quickWinSqFtVal')) $('#quickWinSqFtVal').textContent = `${t.totalWindowSqFt} Sq.Ft`;
 
   let glassModeTag = '';
   if (STATE.glassMode === 'toughened_1inch') glassModeTag = ' (1" टफ़न)';
   else if (STATE.glassMode === 'toughened_2inch') glassModeTag = ' (2" टफ़न)';
 
-  const mRows = [
-    [l === 'hi' ? "कुल विंडो संख्या" : (l === 'en' ? "Total Windows Count" : "कुल विंडो संख्या (Total Windows)"), `${t.windowsCount} Nos`],
-    [l === 'hi' ? "कुल विंडो क्षेत्रफल" : (l === 'en' ? "Total Window Area" : "कुल विंडो क्षेत्रफल (Total Area)"), `${t.totalWindowSqFt} Sq.Ft (${STATE.sqftMode})`],
-    [l === 'hi' ? "कुल 16' प्रोफाइल बार" : (l === 'en' ? "Total 16' Bars" : "कुल 16' प्रोफाइल बार (Total Bars)"), `${t.totalBars} Bars`],
-    [l === 'hi' ? "कुल नई बार वजन" : (l === 'en' ? "Total Full Bar Weight" : "कुल नई बार वजन (Full Bar Weight)"), `${t.totalFullBarWeightKg} kg`],
-    [l === 'hi' ? "उपलब्ध स्टॉक वजन" : (l === 'en' ? "Used Stock Weight" : "उपलब्ध स्टॉक वजन (Available Stock Wt)"), `${t.totalStockWeightKg || '0.000'} kg`],
-    [l === 'hi' ? "वास्तविक इस्तेमाल वजन" : (l === 'en' ? "Actual Used Weight" : "वास्तविक इस्तेमाल वजन (Used Weight)"), `${t.totalUsedWeightKg} kg`],
-    [l === 'hi' ? "बिलिंग मेटल वजन" : (l === 'en' ? "Billed Metal Weight" : "बिलिंग मेटल वजन (Billed Metal Wt)"), `${t.totalWeightKg} kg`],
-    [l === 'hi' ? "कुल कांच क्षेत्रफल" : (l === 'en' ? "Total Glass Area" : "कुल कांच क्षेत्रफल (Total Glass Area)"), `${t.totalGlassSqFt} Sq.Ft${glassModeTag}`],
-    [l === 'hi' ? "कुल वूलपाइल लंबाई" : (l === 'en' ? "Total Woolpile Length" : "कुल वूलपाइल लंबाई (Total Woolpile)"), `${t.totalWoolpileFt} R.Ft`]
-  ];
-  t1Box.appendChild(buildTable([l === 'hi' ? "माप / सामग्री" : (l === 'en' ? "Measurement / Item" : "माप / सामग्री (Item)"), l === 'hi' ? "मात्रा / नाप" : (l === 'en' ? "Quantity" : "मात्रा / नाप (Details)")], mRows));
-  totalsWrap.appendChild(t1Box);
-
-  // TABLE 2: EXPENSES
-  const t2Box = document.createElement('div');
-  const t2Title = document.createElement('div');
-  t2Title.className = 'sub-table-title';
-  t2Title.innerHTML = l === 'hi' ? '💰 2. अलग-अलग खर्चों का विवरण (₹)' : (l === 'en' ? '💰 2. Detailed Expense Breakdown (Rs.)' : '💰 2. अलग-अलग खर्चों का विवरण (Expense Breakdown ₹)');
-  t2Box.appendChild(t2Title);
-
-  const labourTag = t.hasMinLabourApplied ? (l === 'hi' ? ' [Min 12.5 नियम लागू]' : ' [Min 12.5 Sq.Ft Applied]') : '';
-  const eRows = [
-    [`${l === 'hi' ? 'बिलिंग मेटल खर्च' : 'Billed Metal Cost'} (${t.totalWeightKg} kg @ Rs. ${t.matsRate}/kg)`, `Rs. ${t.weightCost}`],
-    [`${l === 'hi' ? 'कांच खर्च' : 'Glass Cost'} (@ Rs. ${t.glassRate}/sq.ft)${glassModeTag}`, `Rs. ${t.glassCost}`],
-    [`${l === 'hi' ? 'हार्डवेयर एवं अतिरिक्त खर्च' : 'Hardware & Addl. Cost'} (@ Rs. ${t.hwPerWindow}/win)`, `Rs. ${t.totalHardwareCost}`],
-    [`${l === 'hi' ? 'वूलपाइल खर्च' : 'Woolpile Cost'} (${t.totalWoolpileFt} Ft @ Rs. ${t.woolpileRate}/Ft)`, `Rs. ${t.totalWoolpileCost}`],
-    [`${l === 'hi' ? 'रबर कुल खर्च' : 'Rubber Cost'} (@ Rs. ${t.rubberRate}/kg)`, `Rs. ${t.totalRubberCost}`],
-    [`${l === 'hi' ? 'कुल मजदूरी खर्च' : 'Labour Total'} (@ Rs. ${t.labourRate}/sq.ft)${labourTag}`, `Rs. ${t.laborCost}`]
-  ];
-  if (parseFloat(t.jaliCost) > 0) eRows.push([`${l === 'hi' ? 'जाली खर्च' : 'Jali Cost'} (@ Rs. ${t.jaliRate}/sq.ft)`, `Rs. ${t.jaliCost}`]);
-  if (parseFloat(t.trackStripTotalCost) > 0) eRows.push([l === 'hi' ? "ट्रैक पट्टी खर्च" : "Track Strip Cost", `Rs. ${t.trackStripTotalCost}`]);
-  t2Box.appendChild(buildTable([l === 'hi' ? "खर्च विवरण" : "Description", l === 'hi' ? "रकम (₹)" : "Amount (Rs.)"], eRows));
-  totalsWrap.appendChild(t2Box);
-
-  // 2. BARS SUMMARY TABLE
+  // 1. PROFILE BARS & WEIGHT SUMMARY
   const barWrap = $('#barSummaryWrap'); barWrap.innerHTML = '';
   const barRows = data.barSummary.rows.map(r => [...r]);
   barRows.push([
@@ -2551,19 +2391,7 @@ function renderReportTables(data) {
     : ["Profile / Bar", "Bars", "Full Bar Wt", "Purchase Cost (खरीद ₹)", "Stock Wt (स्टॉक)", "Used Wt (इस्तेमाल)", "Billed Wt (बिलिंग)", "Billed Cost (लागत ₹)"]);
   barWrap.appendChild(buildTable(barHeaders, barRows));
 
-  // 3. SCRAP SUMMARY TABLE
-  const scrapWrap = $('#scrapSummaryWrap'); scrapWrap.innerHTML = '';
-  const scrapRows = data.scrapSummary.rows.map(r => [...r]);
-  scrapRows.push([
-    `<strong>${l === 'hi' ? 'कुल सारांश' : 'TOTAL SUMMARY'}</strong>`, `—`, `<strong>${data.scrapSummary.grandUsefulWeight} kg</strong>`, `—`, `<strong>${data.scrapSummary.grandScrapWeight} kg</strong>`
-  ]);
-  const scrapHeaders = l === 'hi'
-    ? ["प्रोफाइल / बार", "उपयोगी टुकड़े (≥24\")", "उपयोगी वजन", "स्क्रैप टुकड़े (<24\")", "स्क्रैप वजन"]
-    : (l === 'en' ? ["Profile / Bar", "Useful Pcs (>=24\")", "Useful Wt", "Scrap Pcs (<24\")", "Scrap Wt"]
-    : ["Profile / Bar", "Useful Offcuts (≥24\")", "Useful Wt (kg)", "Pure Scrap (<24\")", "Scrap Wt (kg)"]);
-  scrapWrap.appendChild(buildTable(scrapHeaders, scrapRows));
-
-  // 4. WINDOW SIZES & GLASS
+  // 2. WINDOW SIZES & GLASS
   const winWrap = $('#windowSizeGlassDetails'); winWrap.innerHTML = '';
   const winRows = data.sizes.map(g => [ `W${g.window} (${g.mode})`, g.sizeFmt, g.winSqFt, `${g.widthFmt} x ${g.heightFmt}`, String(g.qty), g.totalGlassSq ]);
   const winHeaders = l === 'hi'
@@ -2572,7 +2400,7 @@ function renderReportTables(data) {
     : ["Win # (Mode)", "Window Size", "Sq.Ft", "Glass Size", "Qty", `Total Glass Sq.Ft${glassModeTag}`]);
   winWrap.appendChild(buildTable(winHeaders, winRows, 100));
 
-  // 5. PROFILE CUT LENGTHS (WITH EXACT RULE QUANTITIES)
+  // 3. PROFILE CUT LENGTHS
   const cutDetailWrap = $('#windowDetails'); cutDetailWrap.innerHTML = '';
   if (data.windowCutDetails && data.windowCutDetails.length) {
     const cdRows = data.windowCutDetails.map(cd => {
@@ -2596,7 +2424,7 @@ function renderReportTables(data) {
     cutDetailWrap.appendChild(buildTable(cdHeaders, cdRows, 100));
   }
 
-  // 6. CUTTING PLAN + USE AVAILABLE STOCK OPTION
+  // 4. CUTTING PLAN + USE AVAILABLE STOCK OPTION
   const cutWrap = $('#cutPlan'); cutWrap.innerHTML = '';
   const hasAnyUsedStock = Object.values(data.cutPlans || {}).some(p => p.usedFromStock && p.usedFromStock.length > 0);
   if (hasAnyUsedStock) {
@@ -2606,13 +2434,10 @@ function renderReportTables(data) {
       <span style="font-size:0.76rem; font-weight:700; color:#1e3a8a;">📦 इस प्रोजेक्ट में उपलब्ध स्टॉक (Available Stock) इस्तेमाल हुआ है।</span>
       <button id="useAvailableStockBtn" class="use-stock-btn ${STATE.stockDeducted ? 'applied' : ''}" type="button" ${STATE.stockDeducted ? 'disabled' : ''}>
         ${STATE.stockDeducted ? '✔️ स्टॉक हटा दिया गया (Stock Updated)' : '✅ Use Available Stock (इस्तेमाल हुआ स्टॉक हटाएं)'}
-      </button>
-    `;
+      </button>`;
     cutWrap.appendChild(stockBanner);
     const useBtn = stockBanner.querySelector('#useAvailableStockBtn');
-    if (useBtn && !STATE.stockDeducted) {
-      useBtn.onclick = deductUsedAvailableStock;
-    }
+    if (useBtn && !STATE.stockDeducted) useBtn.onclick = deductUsedAvailableStock;
   }
 
   Object.entries(data.cutPlans).forEach(([type, plan]) => {
@@ -2622,7 +2447,6 @@ function renderReportTables(data) {
 
     const sec = document.createElement('div'); sec.style.marginBottom = '10px';
     const h = document.createElement('h3');
-
     const strategy = STATE.optStrategy[type] || 'minWaste';
     const toggleBtnText = strategy === 'minWaste' ? 'Min Waste' : 'Min Bars';
     const btnClass = strategy === 'minWaste' ? 'toggle-pill active-orange' : 'toggle-pill active-green';
@@ -2716,10 +2540,7 @@ function buildRulesUI(tabMode){
     
     const parts = parseFormulaToParts(cur.formula, defaultBase, 0);
     const chosenBase = cur.base || parts.base || defaultBase;
-    const chosenDivisor = (cur.divisor !== undefined && cur.divisor !== null && cur.divisor !== '')
-      ? cur.divisor
-      : (parts.divisor !== undefined ? parts.divisor : 0);
-    
+    const chosenDivisor = (cur.divisor !== undefined && cur.divisor !== null && cur.divisor !== '') ? cur.divisor : (parts.divisor !== undefined ? parts.divisor : 0);
     const chosenOffset = (cur.offset !== undefined && cur.offset !== null) ? cur.offset : parts.offset;
     const offDisp = isMM ? safeFix(chosenOffset * 25.4, 1) : fmtSutOffset(chosenOffset);
     const curQtyVal = (cur.qty !== undefined && cur.qty !== null && cur.qty !== '') ? cur.qty : 2;
@@ -2735,40 +2556,25 @@ function buildRulesUI(tabMode){
     else if (key === 'Interlock') headerTitle = `🔒 ${secNum - 1}. इंटरलोक नियम (Interlock - H Rules)`;
     else if (key === 'TrackStrip') headerTitle = `📏 ${secNum - 1}. ट्रैक पट्टी नियम (Track Strip - W Rules) [आधा सूत मान्य]`;
 
-    if (isTrackStrip) {
-      const stockDisp = isMM ? safeFix((cur.stockLen ?? 192) * 25.4, 1) : (cur.stockLen ?? 192);
-      card.innerHTML = `<h4>${headerTitle}</h4>
-        <div class="grid-4">
-          <div class="group">
-            <label class="lbl">नाप का आधार</label>
-            <select class="input wc-prof-part" data-type="${key}" data-prop="base">
-              <option value="W" ${chosenBase === 'W' ? 'selected' : ''}>चौड़ाई (W)</option>
-              <option value="H" ${chosenBase === 'H' ? 'selected' : ''}>ऊंचाई (H)</option>
-            </select>
-          </div>
-          <div class="group"><label class="lbl">माइनस सूत (Offset: e.g. -3.5.5)</label><input class="input wc-prof-part" data-type="${key}" data-prop="offset" type="text" value="${offDisp}" placeholder="-3.5.5" /></div>
-          <div class="group"><label class="lbl">भाग (Divide By)</label><input class="input wc-prof-part" data-type="${key}" data-prop="divisor" type="number" step="any" min="0" value="${chosenDivisor}" placeholder="0, 1, 2, 3..." /></div>
-          <div class="group"><label class="lbl">कुल पट्टी (Qty)</label><input class="input wc-prof-part" data-type="${key}" data-prop="qty" type="number" min="0" value="${curQtyVal}" /></div>
+    const stockExtra = isTrackStrip ? `
+      <div class="row" style="margin-top:4px; grid-template-columns: 1fr 1fr;">
+        <div class="group"><label class="lbl">पट्टी लंबाई (Stock Length)</label><input class="input wc-prof-part" data-type="TrackStrip" data-prop="stockLen" type="number" step="0.25" value="${isMM ? safeFix((cur.stockLen ?? 192) * 25.4, 1) : (cur.stockLen ?? 192)}" /></div>
+        <div class="group"><label class="lbl">पट्टी का भाव (₹/Bar)</label><input class="input wc-prof-part" data-type="TrackStrip" data-prop="rate" type="number" value="${cur.rate ?? 800}" /></div>
+      </div>` : '';
+
+    card.innerHTML = `<h4>${headerTitle}</h4>
+      <div class="grid-4">
+        <div class="group">
+          <label class="lbl">नाप का आधार</label>
+          <select class="input wc-prof-part" data-type="${key}" data-prop="base">
+            <option value="W" ${chosenBase === 'W' ? 'selected' : ''}>चौड़ाई (W)</option>
+            <option value="H" ${chosenBase === 'H' ? 'selected' : ''}>ऊंचाई (H)</option>
+          </select>
         </div>
-        <div class="row" style="margin-top:4px; grid-template-columns: 1fr 1fr;">
-          <div class="group"><label class="lbl">पट्टी लंबाई (Stock Length)</label><input class="input wc-prof-part" data-type="TrackStrip" data-prop="stockLen" type="number" step="0.25" value="${stockDisp}" /></div>
-          <div class="group"><label class="lbl">पट्टी का भाव (₹/Bar)</label><input class="input wc-prof-part" data-type="TrackStrip" data-prop="rate" type="number" value="${cur.rate ?? 800}" /></div>
-        </div>`;
-    } else {
-      card.innerHTML = `<h4>${headerTitle}</h4>
-        <div class="grid-4">
-          <div class="group">
-            <label class="lbl">नाप का आधार</label>
-            <select class="input wc-prof-part" data-type="${key}" data-prop="base">
-              <option value="W" ${chosenBase === 'W' ? 'selected' : ''}>चौड़ाई (W)</option>
-              <option value="H" ${chosenBase === 'H' ? 'selected' : ''}>ऊंचाई (H)</option>
-            </select>
-          </div>
-          <div class="group"><label class="lbl">माइनस सूत (Offset)</label><input class="input wc-prof-part" data-type="${key}" data-prop="offset" type="text" value="${offDisp}" /></div>
-          <div class="group"><label class="lbl">भाग (Divide By)</label><input class="input wc-prof-part" data-type="${key}" data-prop="divisor" type="number" step="any" min="0" value="${chosenDivisor}" placeholder="0, 1, 2, 3..." /></div>
-          <div class="group"><label class="lbl">कुल पीस (Qty)</label><input class="input wc-prof-part" data-type="${key}" data-prop="qty" type="number" min="0" value="${curQtyVal}" /></div>
-        </div>`;
-    }
+        <div class="group"><label class="lbl">माइनस सूत (Offset)</label><input class="input wc-prof-part" data-type="${key}" data-prop="offset" type="text" value="${offDisp}" /></div>
+        <div class="group"><label class="lbl">भाग (Divide By)</label><input class="input wc-prof-part" data-type="${key}" data-prop="divisor" type="number" step="any" min="0" value="${chosenDivisor}" placeholder="0, 1, 2..." /></div>
+        <div class="group"><label class="lbl">कुल पीस (Qty)</label><input class="input wc-prof-part" data-type="${key}" data-prop="qty" type="number" min="0" value="${curQtyVal}" /></div>
+      </div>${stockExtra}`;
     body.appendChild(card);
   });
 }
@@ -2776,22 +2582,17 @@ function buildRulesUI(tabMode){
 function buildWeightUI(tabMode){
   STATE.currentWeightTab = tabMode;
   $$('#weightTabContainer .tab').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === tabMode));
-
   const weightsAll = LS.getWeights();
   const stored = weightsAll[tabMode] || {};
   const defaults = DEFAULT_WEIGHTS[tabMode] || {};
   const body = $("#wcBody"); body.innerHTML = "";
-  const types = getWeightTypesForMode(tabMode);
-
-  types.forEach(tp => {
+  getWeightTypesForMode(tabMode).forEach(tp => {
     const card = document.createElement('div'); card.className = 'wc-card';
     const val = stored[tp] !== undefined ? stored[tp] : (defaults[tp] ?? '2.0');
     card.innerHTML = `<h4>⚖️ ${tp} प्रोफाइल वजन</h4>
       <div class="row" style="grid-template-columns: 1fr;">
-        <div class="group">
-          <label class="lbl">16' फुल बार वजन (Kg)</label>
-          <input class="input wc-field" data-type="${tp}" type="number" step="0.001" value="${val}" placeholder="e.g. 2.150">
-        </div>
+        <div class="group"><label class="lbl">16' फुल बार वजन (Kg)</label>
+          <input class="input wc-field" data-type="${tp}" type="number" step="0.001" value="${val}" placeholder="e.g. 2.150"></div>
       </div>`;
     body.appendChild(card);
   });
@@ -2801,11 +2602,7 @@ function loadDynamicStockModal(){
   const body = $('#dynamicStockBody'); body.innerHTML = '';
   const allStock = LS.getStock();
   let activeTypes = STATE.serverData && STATE.serverData.cutPlans ? Object.keys(STATE.serverData.cutPlans) : ["Track", "Shutter", "Interlock", "Clip"];
-
-  Object.keys(allStock).forEach(k => {
-    if (allStock[k] && allStock[k].length > 0 && !activeTypes.includes(k)) activeTypes.push(k);
-  });
-
+  Object.keys(allStock).forEach(k => { if (allStock[k] && allStock[k].length > 0 && !activeTypes.includes(k)) activeTypes.push(k); });
   activeTypes.forEach(tp => {
     const card = document.createElement('div'); card.className = 'wc-card';
     const val = (allStock[tp] || []).map(v => v.toString()).join('\n');
@@ -2823,31 +2620,22 @@ function saveStockModal(){
   STATE.stockMap = newStockMap;
   STATE.stockDeducted = false;
   LS.setStock(newStockMap);
+  if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
   $('#stockModal').classList.remove('open');
   setStatus('Stock saved — Press Calculate');
 }
 
 function hydrateView() {
-  saveInputs(); updateHeaderCompany(); updateUnitUI(); applyLanguageUI(); updateWeightButtonLabel(); updateGlassModeButtonLabel(); render48DemoBox();
-
+  saveInputs(); updateHeaderCompany(); updateUnitUI(); applyLanguageUI(); updateWeightButtonLabel(); updateGlassModeButtonLabel();
   let lcVal = parseFloat($('#lcInput').value) || 192;
-  if (STATE.unitMode === 'mm') { lcVal = lcVal / 25.4; }
+  if (STATE.unitMode === 'mm') lcVal = lcVal / 25.4;
 
   const reqBody = {
-    sizesRaw: $('#sizesInput').value,
-    defaultMode: STATE.mode,
-    stockLen: lcVal,
-    unitMode: STATE.unitMode,
-    mrc: parseFloat($('#mrcInput').value) || 520,
-    woolpileRate: parseFloat($('#woolpileRateInput').value) || 2,
-    gr: parseFloat($('#grInput').value) || 60,
-    sqftMode: STATE.sqftMode,
-    glassMode: STATE.glassMode,
-    weightMode: STATE.weightMode,
-    customRules: STATE.customRules,
-    weights: LS.getWeights(),
-    stockMap: STATE.stockMap,
-    optStrategy: STATE.optStrategy
+    sizesRaw: $('#sizesInput').value, defaultMode: STATE.mode, stockLen: lcVal, unitMode: STATE.unitMode,
+    mrc: parseFloat($('#mrcInput').value) || 520, woolpileRate: parseFloat($('#woolpileRateInput').value) || 2,
+    gr: parseFloat($('#grInput').value) || 60, sqftMode: STATE.sqftMode, glassMode: STATE.glassMode,
+    weightMode: STATE.weightMode, customRules: STATE.customRules, weights: LS.getWeights(),
+    stockMap: STATE.stockMap, optStrategy: STATE.optStrategy
   };
 
   const t0 = performance.now();
@@ -2858,17 +2646,22 @@ function hydrateView() {
   STATE.stockDeducted = false;
   renderReportTables(data);
 
+  if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
+
   $('#modePill').textContent = `Mode: ${STATE.mode}`;
   $('#modeBtn').textContent = `${STATE.mode} Mode (मोड बदलें / Switch Mode)`;
   setStatus(`Calculated in ${(t1 - t0).toFixed(1)}ms`);
 }
 
 // ==========================================
-// 3. HISTORY MANAGEMENT (SAVE / VIEW / PDF / DELETE)
+// 3. HISTORY MANAGEMENT (OPEN FULL EDIT / PDF / DELETE)
 // ==========================================
 function deleteHistoryProject(id) {
-  const list = LS.getHistory().filter(item => item.id !== id);
+  const list = LS.getHistory().filter(item => String(item.id) !== String(id));
   LS.setHistory(list);
+  if (STATE.activeProjectId !== null && String(STATE.activeProjectId) === String(id)) {
+    exitProjectEditMode(true);
+  }
   renderHistoryList();
   setStatus('Project deleted from history');
 }
@@ -2887,6 +2680,8 @@ function renderHistoryList() {
   list.forEach(item => {
     const card = document.createElement('div');
     card.className = 'history-card';
+    const isCurrent = STATE.activeProjectId !== null && String(STATE.activeProjectId) === String(item.id);
+    if (isCurrent) { card.style.borderColor = '#2563eb'; card.style.background = '#eff6ff'; }
 
     const t = item.serverData?.totals || item.totals || {};
     const partySafe = (item.partyName || 'Party').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -2894,7 +2689,7 @@ function renderHistoryList() {
     card.innerHTML = `
       <div class="history-card-top">
         <div>
-          <div class="history-party-name">👤 ${partySafe}</div>
+          <div class="history-party-name">👤 ${partySafe} ${isCurrent ? '<span style="font-size:0.68rem; background:#2563eb; color:#fff; padding:1px 5px; border-radius:4px;">OPEN</span>' : ''}</div>
           <div class="history-meta">📅 ${item.dateStr || ''} | Mode: ${item.mode || 'D3'} | Windows: ${t.windowsCount || 0} Nos (${t.totalWindowSqFt || 0} Sq.Ft)</div>
         </div>
         <button class="hist-dots-btn" type="button" title="Options">⋮</button>
@@ -2910,6 +2705,7 @@ function renderHistoryList() {
         <button class="btn b-action-2 hist-cut-pdf" type="button" style="font-size:0.74rem; padding:6px;">📐 Fabrication PDF</button>
         <button class="btn b-success hist-bill-pdf" type="button" style="font-size:0.74rem; padding:6px;">💰 Quotation PDF</button>
       </div>
+      <div style="font-size:0.67rem; color:#475569; margin-top:4px; text-align:center;">✏️ पूरा प्रोजेक्ट खोलने व एडिट करने के लिए कार्ड पर क्लिक करें</div>
     `;
 
     const dotsBtn = card.querySelector('.hist-dots-btn');
@@ -2924,26 +2720,22 @@ function renderHistoryList() {
 
     delOptBtn.onclick = (e) => {
       e.stopPropagation();
-      if (confirm(`क्या आप "${item.partyName}" प्रोजेक्ट को हिस्ट्री से डिलीट करना चाहते हैं?`)) {
-        deleteHistoryProject(item.id);
-      }
+      if (confirm(`क्या आप "${item.partyName}" प्रोजेक्ट को हिस्ट्री से डिलीट करना चाहते हैं?`)) deleteHistoryProject(item.id);
     };
 
     let holdTimer = null;
+    let didHold = false;
     const startHold = (e) => {
       if (e.target.closest('button')) return;
+      didHold = false;
       card.classList.add('holding');
       holdTimer = setTimeout(() => {
+        didHold = true;
         card.classList.remove('holding');
-        if (confirm(`क्या आप "${item.partyName}" प्रोजेक्ट को हिस्ट्री से डिलीट करना चाहते हैं?`)) {
-          deleteHistoryProject(item.id);
-        }
+        if (confirm(`क्या आप "${item.partyName}" प्रोजेक्ट को हिस्ट्री से डिलीट करना चाहते हैं?`)) deleteHistoryProject(item.id);
       }, 600);
     };
-    const cancelHold = () => {
-      clearTimeout(holdTimer);
-      card.classList.remove('holding');
-    };
+    const cancelHold = () => { clearTimeout(holdTimer); card.classList.remove('holding'); };
 
     card.addEventListener('touchstart', startHold, { passive: true });
     card.addEventListener('touchend', cancelHold);
@@ -2953,19 +2745,20 @@ function renderHistoryList() {
     card.addEventListener('mouseup', cancelHold);
     card.addEventListener('mouseleave', cancelHold);
 
+    // Click card body -> Open Full Editable Project
+    card.onclick = (e) => {
+      if (didHold || e.target.closest('button') || e.target.closest('.hist-dots-menu')) return;
+      openHistoryProjectForEdit(item.id);
+    };
+
     const cleanPartyFile = (item.partyName || 'Party').replace(/[^a-zA-Z0-9_\-\u0900-\u097F ]/g, '').trim() || 'Party';
     card.querySelector('.hist-cut-pdf').onclick = (e) => {
       e.stopPropagation();
+      if (!item.serverData) { alert("⚠️ पहले इस प्रोजेक्ट को खोलकर Calculate करें!"); return; }
       STATE.pendingPdfType = 'cut';
       STATE.pendingPdfSnapshot = {
         data: item.serverData,
-        meta: {
-          companyName: item.companyName || STATE.companyName,
-          mode: item.mode || STATE.mode,
-          unitMode: item.unitMode || STATE.unitMode,
-          glassMode: item.glassMode || STATE.glassMode,
-          sqftMode: item.sqftMode || STATE.sqftMode
-        }
+        meta: { companyName: item.companyName || STATE.companyName, mode: item.mode || STATE.mode, unitMode: item.unitMode || STATE.unitMode, glassMode: item.glassMode || STATE.glassMode, sqftMode: item.sqftMode || STATE.sqftMode }
       };
       $('#pdfCustomNameInput').value = `${cleanPartyFile}_CutReport.pdf`;
       $('#pdfNameModal').classList.add('open');
@@ -2973,16 +2766,11 @@ function renderHistoryList() {
 
     card.querySelector('.hist-bill-pdf').onclick = (e) => {
       e.stopPropagation();
+      if (!item.serverData) { alert("⚠️ पहले इस प्रोजेक्ट को खोलकर Calculate करें!"); return; }
       STATE.pendingPdfType = 'bill';
       STATE.pendingPdfSnapshot = {
         data: item.serverData,
-        meta: {
-          companyName: item.companyName || STATE.companyName,
-          mode: item.mode || STATE.mode,
-          unitMode: item.unitMode || STATE.unitMode,
-          glassMode: item.glassMode || STATE.glassMode,
-          sqftMode: item.sqftMode || STATE.sqftMode
-        }
+        meta: { companyName: item.companyName || STATE.companyName, mode: item.mode || STATE.mode, unitMode: item.unitMode || STATE.unitMode, glassMode: item.glassMode || STATE.glassMode, sqftMode: item.sqftMode || STATE.sqftMode }
       };
       $('#pdfCustomNameInput').value = `${cleanPartyFile}_Quotation.pdf`;
       $('#pdfNameModal').classList.add('open');
@@ -2993,62 +2781,36 @@ function renderHistoryList() {
 }
 
 // ==========================================
-// 4. PDF GENERATION & SAVE
+// 4. PDF GENERATION & SAVE (FULL DETAILS INCLUDING SUMMARY & SCRAP)
 // ==========================================
 function saveOrDownloadPdf(doc, fileName) {
   try {
     if (!fileName.toLowerCase().endsWith('.pdf')) fileName += '.pdf';
-
     let dataUri = '';
     try { dataUri = doc.output('dataurlstring'); } catch(e) { dataUri = doc.output('datauristring'); }
     const pureBase64 = dataUri.indexOf(',') !== -1 ? dataUri.split(',')[1] : dataUri;
 
     if (window.AndroidBridge) {
-      if (typeof window.AndroidBridge.saveBase64Pdf === 'function') {
-        window.AndroidBridge.saveBase64Pdf(pureBase64, fileName);
-        return;
-      } else if (typeof window.AndroidBridge.savePdf === 'function') {
-        window.AndroidBridge.savePdf(pureBase64, fileName);
-        return;
-      } else if (typeof window.AndroidBridge.downloadPdf === 'function') {
-        window.AndroidBridge.downloadPdf(pureBase64, fileName);
-        return;
-      }
+      if (typeof window.AndroidBridge.saveBase64Pdf === 'function') { window.AndroidBridge.saveBase64Pdf(pureBase64, fileName); return; }
+      else if (typeof window.AndroidBridge.savePdf === 'function') { window.AndroidBridge.savePdf(pureBase64, fileName); return; }
+      else if (typeof window.AndroidBridge.downloadPdf === 'function') { window.AndroidBridge.downloadPdf(pureBase64, fileName); return; }
     }
-
-    try {
-      doc.save(fileName);
-    } catch(err) {
+    try { doc.save(fileName); }
+    catch(err) {
       const blob = doc.output('blob');
       const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      const a = document.createElement('a'); a.href = blobUrl; a.download = fileName;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
     }
-  } catch(e) {
-    console.error("PDF Download error:", e);
-    doc.save(fileName);
-  }
+  } catch(e) { doc.save(fileName); }
 }
 
 function generateBillPDF(fileName, customData = null, customMeta = null) {
   try {
     const dataToUse = customData || STATE.serverData;
-    if (!dataToUse) {
-      alert("⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!");
-      return;
-    }
-    const meta = customMeta || {
-      companyName: STATE.companyName,
-      mode: STATE.mode,
-      unitMode: STATE.unitMode,
-      glassMode: STATE.glassMode,
-      sqftMode: STATE.sqftMode
-    };
+    if (!dataToUse) { alert("⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!"); return; }
+    const meta = customMeta || { companyName: STATE.companyName, mode: STATE.mode, unitMode: STATE.unitMode, glassMode: STATE.glassMode, sqftMode: STATE.sqftMode };
     const company = meta.companyName || "WindowCraft Pro";
     const jsPDFConstructor = window.jspdf ? window.jspdf.jsPDF : window.jsPDF;
     const doc = new jsPDFConstructor({ unit: 'pt', format: 'a4' });
@@ -3060,15 +2822,11 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
     else if (meta.glassMode === 'toughened_2inch') glassModeText = '2" Tuffen (+2" W&H)';
 
     function drawPdfHeader(doc, pageNum) {
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(14);
-      doc.setTextColor(0, 0, 0);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(0, 0, 0);
       doc.text(company.toUpperCase(), 297, 26, { align: 'center' });
       doc.setFontSize(9.5);
       doc.text('DETAILED COST ESTIMATION & BILLING QUOTATION', 297, 39, { align: 'center' });
-      doc.setLineWidth(1.2);
-      doc.setDrawColor(0, 0, 0);
-      doc.line(35, 45, 560, 45);
+      doc.setLineWidth(1.2); doc.setDrawColor(0, 0, 0); doc.line(35, 45, 560, 45);
       doc.setFontSize(8.5);
       doc.text(`Project Mode: ${meta.mode} (${meta.unitMode.toUpperCase()}) | Glass Mode: ${glassModeText}`, 35, 55);
       doc.text(`Date: ${dateStr}  |  Page ${pageNum}`, 560, 55, { align: 'right' });
@@ -3076,7 +2834,6 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
 
     drawPdfHeader(doc, 1);
     let currentY = 62;
-
     const tableBaseStyles = {
       theme: 'grid',
       styles: { fontSize: 8.2, cellPadding: 4.0, textColor: [0, 0, 0], lineColor: [0, 0, 0], lineWidth: 0.8, font: 'helvetica', fontStyle: 'bold', halign: 'left' },
@@ -3098,16 +2855,9 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
     ];
 
     doc.autoTable({
-      ...tableBaseStyles,
-      startY: currentY,
-      tableWidth: 255,
-      margin: { left: 35 },
-      head: [
-        [{ content: '1. Project Measurements & Quantities', colSpan: 2, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }],
-        ["Measurement / Material", "Quantity / Dimensions"]
-      ],
-      body: mRows,
-      columnStyles: { 0: { cellWidth: 140, halign: 'left' }, 1: { cellWidth: 115, halign: 'right' } }
+      ...tableBaseStyles, startY: currentY, tableWidth: 255, margin: { left: 35 },
+      head: [[{ content: '1. Project Measurements & Quantities', colSpan: 2, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }], ["Measurement / Material", "Quantity / Dimensions"]],
+      body: mRows, columnStyles: { 0: { cellWidth: 140, halign: 'left' }, 1: { cellWidth: 115, halign: 'right' } }
     });
     const finalY1 = doc.lastAutoTable.finalY;
 
@@ -3124,169 +2874,80 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
     if (parseFloat(t.trackStripTotalCost) > 0) eRows.push(["Track Strip Cost", `Rs. ${t.trackStripTotalCost}`]);
 
     doc.autoTable({
-      ...tableBaseStyles,
-      startY: currentY,
-      tableWidth: 255,
-      margin: { left: 305 },
-      head: [
-        [{ content: '2. Detailed Expense Breakdown (Rs.)', colSpan: 2, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }],
-        ["Expense Description", "Amount (Rs.)"]
-      ],
-      body: eRows,
-      columnStyles: { 0: { cellWidth: 160, halign: 'left' }, 1: { cellWidth: 95, halign: 'right' } }
+      ...tableBaseStyles, startY: currentY, tableWidth: 255, margin: { left: 305 },
+      head: [[{ content: '2. Detailed Expense Breakdown (Rs.)', colSpan: 2, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }], ["Expense Description", "Amount (Rs.)"]],
+      body: eRows, columnStyles: { 0: { cellWidth: 160, halign: 'left' }, 1: { cellWidth: 95, halign: 'right' } }
     });
     const finalY2 = doc.lastAutoTable.finalY;
 
     currentY = Math.max(finalY1, finalY2) + 10;
 
-    const qRows = [
-      ["GRAND TOTAL BILL", `Rs. ${t.grandTotal}`],
-      ["Average Rate per Sq.Ft", `Rs. ${t.avgRatePerSqFt} / Sq.Ft`]
-    ];
-
     doc.autoTable({
-      ...tableBaseStyles,
-      startY: currentY,
-      margin: { left: 35, right: 35 },
-      head: [
-        [{ content: '3. Final Quotation & Grand Total', colSpan: 2, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.5, fillColor: [200, 200, 200], textColor: [0, 0, 0] } }],
-        ["Quotation Summary", "Final Amount"]
-      ],
-      body: qRows,
+      ...tableBaseStyles, startY: currentY, margin: { left: 35, right: 35 },
+      head: [[{ content: '3. Final Quotation & Grand Total', colSpan: 2, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.5, fillColor: [200, 200, 200], textColor: [0, 0, 0] } }], ["Quotation Summary", "Final Amount"]],
+      body: [["GRAND TOTAL BILL", `Rs. ${t.grandTotal}`], ["Average Rate per Sq.Ft", `Rs. ${t.avgRatePerSqFt} / Sq.Ft`]],
       styles: { fontSize: 9.5, cellPadding: 4.8, fontStyle: 'bold', textColor: [0, 0, 0], lineWidth: 0.9 },
       columnStyles: { 0: { halign: 'left', fillColor: [245, 245, 245] }, 1: { halign: 'right', fillColor: [235, 235, 235] } }
     });
     currentY = doc.lastAutoTable.finalY + 10;
 
-    // 4. PROFILE BARS & WEIGHT SUMMARY (INCLUDING STOCK WT)
     const pdfBarRows = (dataToUse.barSummary?.rows || []).map(r => [r[0], r[1], r[2], r[3], r[4] || '0.000 kg', r[5], r[6], r[7]]);
     pdfBarRows.push([
-      "TOTAL SUMMARY",
-      `${dataToUse.barSummary?.grandBars} Bars`,
-      `${dataToUse.barSummary?.grandFullBarWeight} kg`,
-      `Rs. ${dataToUse.barSummary?.grandPurchaseCost}`,
-      `${dataToUse.barSummary?.grandStockWeight || '0.000'} kg`,
-      `${dataToUse.barSummary?.grandUsedWeight} kg`,
-      `${dataToUse.barSummary?.grandWeight} kg`,
-      `Rs. ${dataToUse.barSummary?.totalCost}`
+      "TOTAL SUMMARY", `${dataToUse.barSummary?.grandBars} Bars`, `${dataToUse.barSummary?.grandFullBarWeight} kg`,
+      `Rs. ${dataToUse.barSummary?.grandPurchaseCost}`, `${dataToUse.barSummary?.grandStockWeight || '0.000'} kg`,
+      `${dataToUse.barSummary?.grandUsedWeight} kg`, `${dataToUse.barSummary?.grandWeight} kg`, `Rs. ${dataToUse.barSummary?.totalCost}`
     ]);
 
-    if (currentY + 100 > pageHeight - 35) {
-      doc.addPage();
-      drawPdfHeader(doc, doc.internal.getNumberOfPages());
-      currentY = 65;
-    }
+    if (currentY + 100 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
 
     doc.autoTable({
-      ...tableBaseStyles,
-      startY: currentY,
-      styles: { ...tableBaseStyles.styles, fontSize: 7.6, cellPadding: 3.5 },
-      head: [
-        [{ content: '4. Profile Bars & Weight Summary', colSpan: 8, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }],
-        ["Profile / Bar", "Bars", "Full Bar Wt", "Purchase Cost", "Stock Wt", "Used Wt", "Billed Wt", "Billed Cost"]
-      ],
+      ...tableBaseStyles, startY: currentY, styles: { ...tableBaseStyles.styles, fontSize: 7.6, cellPadding: 3.5 },
+      head: [[{ content: '4. Profile Bars & Weight Summary', colSpan: 8, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }], ["Profile / Bar", "Bars", "Full Bar Wt", "Purchase Cost", "Stock Wt", "Used Wt", "Billed Wt", "Billed Cost"]],
       body: pdfBarRows,
       columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'right' }, 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right' }, 6: { halign: 'right' }, 7: { halign: 'right', fontStyle: 'bold' } },
-      didParseCell: (data) => {
-        if (data.section === 'body' && data.row.index === pdfBarRows.length - 1) {
-          data.cell.styles.fontStyle = 'bold';
-          data.cell.styles.fontSize = 8.0;
-          data.cell.styles.fillColor = [225, 225, 225];
-        }
-      }
+      didParseCell: (data) => { if (data.section === 'body' && data.row.index === pdfBarRows.length - 1) { data.cell.styles.fontStyle = 'bold'; data.cell.styles.fontSize = 8.0; data.cell.styles.fillColor = [225, 225, 225]; } }
     });
     currentY = doc.lastAutoTable.finalY + 10;
 
-    // 5. WINDOW-WISE COMPLETE COST BREAKDOWN TABLE
     const winBreakdowns = dataToUse.windowBreakdowns || [];
     if (winBreakdowns.length > 0) {
-      if (currentY + 110 > pageHeight - 35) {
-        doc.addPage();
-        drawPdfHeader(doc, doc.internal.getNumberOfPages());
-        currentY = 65;
-      }
-
+      if (currentY + 110 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
       let sumWinArea = 0, sumLabourCost = 0, sumGlassArea = 0, sumGlassCost = 0, sumOtherCost = 0, sumMetalWt = 0, sumMetalCost = 0, sumTotalWinCost = 0;
       const wbPdfRows = winBreakdowns.map(wb => {
         sumWinArea += safeNum(wb.winSqFt); sumLabourCost += safeNum(wb.labourCost);
         sumGlassArea += safeNum(wb.glassSqFt); sumGlassCost += safeNum(wb.glassCost);
         sumOtherCost += safeNum(wb.otherAccCost); sumMetalWt += safeNum(wb.metalWeight);
         sumMetalCost += safeNum(wb.metalCost); sumTotalWinCost += safeNum(wb.totalCost);
-
         const labourText = wb.isMinLabour ? `${wb.labourSqFt}* Sq\n(Rs. ${wb.labourCost})` : `${wb.labourSqFt} Sq\n(Rs. ${wb.labourCost})`;
-        return [
-          `W${wb.window}\n(${wb.mode})`, wb.sizeFmt, `${wb.winSqFt} Sq`, labourText,
-          `${wb.glassCutFmt}\n${wb.glassSqFt} Sq`, `Rs. ${wb.glassCost}`, `Rs. ${wb.otherAccCost}`,
-          `${wb.metalWeight} kg\n(Rs. ${wb.metalCost})`, `Rs. ${wb.totalCost}`
-        ];
+        return [ `W${wb.window}\n(${wb.mode})`, wb.sizeFmt, `${wb.winSqFt} Sq`, labourText, `${wb.glassCutFmt}\n${wb.glassSqFt} Sq`, `Rs. ${wb.glassCost}`, `Rs. ${wb.otherAccCost}`, `${wb.metalWeight} kg\n(Rs. ${wb.metalCost})`, `Rs. ${wb.totalCost}` ];
       });
-
-      wbPdfRows.push([
-        "TOTAL", `${winBreakdowns.length} Wins`, `${safeFix(sumWinArea)} Sq`, `Rs. ${safeFix(sumLabourCost)}`,
-        `${safeFix(sumGlassArea)} Sq`, `Rs. ${safeFix(sumGlassCost)}`, `Rs. ${safeFix(sumOtherCost)}`,
-        `${safeFix(sumMetalWt, 3)} kg\n(Rs. ${safeFix(sumMetalCost)})`, `Rs. ${safeFix(sumTotalWinCost)}`
-      ]);
+      wbPdfRows.push([ "TOTAL", `${winBreakdowns.length} Wins`, `${safeFix(sumWinArea)} Sq`, `Rs. ${safeFix(sumLabourCost)}`, `${safeFix(sumGlassArea)} Sq`, `Rs. ${safeFix(sumGlassCost)}`, `Rs. ${safeFix(sumOtherCost)}`, `${safeFix(sumMetalWt, 3)} kg\n(Rs. ${safeFix(sumMetalCost)})`, `Rs. ${safeFix(sumTotalWinCost)}` ]);
 
       doc.autoTable({
-        ...tableBaseStyles,
-        startY: currentY,
-        styles: { ...tableBaseStyles.styles, fontSize: 7.6, cellPadding: 3.5 },
-        head: [
-          [{ content: '5. Window-Wise Complete Cost Breakdown (Per-Window Specification)', colSpan: 9, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }],
-          ["Win #", "Size (W x H)", "Win Area", "Labour (Sq & Rs)", "Glass Size & Sq", "Glass Rs.", "HW+Rub+Pile", "Metal (Wt & Rs)", "Total Win Rs."]
-        ],
+        ...tableBaseStyles, startY: currentY, styles: { ...tableBaseStyles.styles, fontSize: 7.6, cellPadding: 3.5 },
+        head: [[{ content: '5. Window-Wise Complete Cost Breakdown (Per-Window Specification)', colSpan: 9, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }], ["Win #", "Size (W x H)", "Win Area", "Labour (Sq & Rs)", "Glass Size & Sq", "Glass Rs.", "HW+Rub+Pile", "Metal (Wt & Rs)", "Total Win Rs."]],
         body: wbPdfRows,
         columnStyles: { 0: { halign: 'left', cellWidth: 44 }, 1: { halign: 'left', cellWidth: 56 }, 2: { halign: 'center', cellWidth: 40 }, 3: { halign: 'center', cellWidth: 64 }, 4: { halign: 'left', cellWidth: 78 }, 5: { halign: 'right', cellWidth: 45 }, 6: { halign: 'right', cellWidth: 56 }, 7: { halign: 'right', cellWidth: 68 }, 8: { halign: 'right', cellWidth: 74, fontStyle: 'bold' } },
-        didParseCell: (data) => {
-          if (data.section === 'body' && data.row.index === wbPdfRows.length - 1) {
-            data.cell.styles.fontStyle = 'bold';
-            data.cell.styles.fontSize = 8.0;
-            data.cell.styles.fillColor = [225, 225, 225];
-          }
-        }
+        didParseCell: (data) => { if (data.section === 'body' && data.row.index === wbPdfRows.length - 1) { data.cell.styles.fontStyle = 'bold'; data.cell.styles.fontSize = 8.0; data.cell.styles.fillColor = [225, 225, 225]; } }
       });
       currentY = doc.lastAutoTable.finalY + 8;
     }
 
-    // 6. SCRAP & USABLE OFFCUTS TABLE
     const pdfScrapRows = (dataToUse.scrapSummary?.rows || []).map(r => [r[0], r[1], r[2], r[3], r[4]]);
-    pdfScrapRows.push([
-      "TOTAL SUMMARY",
-      "—",
-      `${dataToUse.scrapSummary?.grandUsefulWeight} kg`,
-      "—",
-      `${dataToUse.scrapSummary?.grandScrapWeight} kg`
-    ]);
+    pdfScrapRows.push(["TOTAL SUMMARY", "—", `${dataToUse.scrapSummary?.grandUsefulWeight} kg`, "—", `${dataToUse.scrapSummary?.grandScrapWeight} kg`]);
 
-    if (currentY + 90 > pageHeight - 35) {
-      doc.addPage();
-      drawPdfHeader(doc, doc.internal.getNumberOfPages());
-      currentY = 65;
-    }
+    if (currentY + 90 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
 
     doc.autoTable({
-      ...tableBaseStyles,
-      startY: currentY,
-      head: [
-        [{ content: '6. Scrap & Usable Offcuts Analysis', colSpan: 5, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }],
-        ["Profile / Bar", "Useful Pcs (>=24\")", "Useful Wt", "Scrap Pcs (<24\")", "Scrap Wt"]
-      ],
+      ...tableBaseStyles, startY: currentY,
+      head: [[{ content: '6. Scrap & Usable Offcuts Analysis', colSpan: 5, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }], ["Profile / Bar", "Useful Pcs (>=24\")", "Useful Wt", "Scrap Pcs (<24\")", "Scrap Wt"]],
       body: pdfScrapRows,
       columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'right' }, 3: { halign: 'left' }, 4: { halign: 'right' } },
-      didParseCell: (data) => {
-        if (data.section === 'body' && data.row.index === pdfScrapRows.length - 1) {
-          data.cell.styles.fontStyle = 'bold';
-          data.cell.styles.fontSize = 8.5;
-          data.cell.styles.fillColor = [225, 225, 225];
-        }
-      }
+      didParseCell: (data) => { if (data.section === 'body' && data.row.index === pdfScrapRows.length - 1) { data.cell.styles.fontStyle = 'bold'; data.cell.styles.fontSize = 8.5; data.cell.styles.fillColor = [225, 225, 225]; } }
     });
 
     const totalPages = doc.internal.getNumberOfPages();
-    for (let p = 1; p <= totalPages; p++) {
-      doc.setPage(p);
-      drawPdfHeader(doc, p);
-    }
+    for (let p = 1; p <= totalPages; p++) { doc.setPage(p); drawPdfHeader(doc, p); }
     saveOrDownloadPdf(doc, fileName);
     setStatus('PDF Downloaded');
   } catch (e) { alert("PDF Error: " + e.message); }
@@ -3295,17 +2956,8 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
 function generateFabricationPDF(fileName, customData = null, customMeta = null) {
   try {
     const dataToUse = customData || STATE.serverData;
-    if (!dataToUse) {
-      alert("⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!");
-      return;
-    }
-    const meta = customMeta || {
-      companyName: STATE.companyName,
-      mode: STATE.mode,
-      unitMode: STATE.unitMode,
-      glassMode: STATE.glassMode,
-      sqftMode: STATE.sqftMode
-    };
+    if (!dataToUse) { alert("⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!"); return; }
+    const meta = customMeta || { companyName: STATE.companyName, mode: STATE.mode, unitMode: STATE.unitMode, glassMode: STATE.glassMode, sqftMode: STATE.sqftMode };
     const company = meta.companyName || "WindowCraft Pro";
     const jsPDFConstructor = window.jspdf ? window.jspdf.jsPDF : window.jsPDF;
     const doc = new jsPDFConstructor({ unit: 'pt', format: 'a4' });
@@ -3317,15 +2969,11 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
     else if (meta.glassMode === 'toughened_2inch') glassModeText = '2" Tuffen (+2" W&H)';
 
     function drawPdfHeader(doc, pageNum) {
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(14);
-      doc.setTextColor(0, 0, 0);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(0, 0, 0);
       doc.text(company.toUpperCase(), 297, 26, { align: 'center' });
       doc.setFontSize(9.5);
       doc.text('FABRICATION & CUTTING REPORT', 297, 39, { align: 'center' });
-      doc.setLineWidth(1.2);
-      doc.setDrawColor(0, 0, 0);
-      doc.line(35, 45, 560, 45);
+      doc.setLineWidth(1.2); doc.setDrawColor(0, 0, 0); doc.line(35, 45, 560, 45);
       doc.setFontSize(8.5);
       doc.text(`Project Mode: ${meta.mode} (${meta.unitMode.toUpperCase()}) | Glass: ${glassModeText}`, 35, 55);
       doc.text(`Date: ${dateStr}  |  Page ${pageNum}`, 560, 55, { align: 'right' });
@@ -3333,7 +2981,6 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
 
     drawPdfHeader(doc, 1);
     let currentY = 62;
-
     const tableBaseStyles = {
       theme: 'grid',
       styles: { fontSize: 8.0, cellPadding: 4.0, textColor: [0, 0, 0], lineColor: [0, 0, 0], lineWidth: 0.8, font: 'helvetica', fontStyle: 'bold', halign: 'left' },
@@ -3341,30 +2988,19 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
       margin: { left: 35, right: 35, top: 65, bottom: 35 }
     };
 
-    const wsRows = (dataToUse.sizes || []).map(g => [
-      `W${g.window} (${g.mode})`, g.sizeFmt, g.winSqFt, `${g.widthFmt} x ${g.heightFmt}`, String(g.qty), g.totalGlassSq
-    ]);
-
+    const wsRows = (dataToUse.sizes || []).map(g => [`W${g.window} (${g.mode})`, g.sizeFmt, g.winSqFt, `${g.widthFmt} x ${g.heightFmt}`, String(g.qty), g.totalGlassSq]);
     doc.autoTable({
-      ...tableBaseStyles,
-      startY: currentY,
-      head: [
-        [{ content: '1. Window Sizes & Glass', colSpan: 6, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }],
-        ["Win # (Mode)", "Size", "Sq.Ft", "Glass Size", "Qty", `Total Glass Sq.Ft`]
-      ],
-      body: wsRows,
-      columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'right' }, 3: { halign: 'left' }, 4: { halign: 'center' }, 5: { halign: 'right' } }
+      ...tableBaseStyles, startY: currentY,
+      head: [[{ content: '1. Window Sizes & Glass', colSpan: 6, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }], ["Win # (Mode)", "Size", "Sq.Ft", "Glass Size", "Qty", `Total Glass Sq.Ft`]],
+      body: wsRows, columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'right' }, 3: { halign: 'left' }, 4: { halign: 'center' }, 5: { halign: 'right' } }
     });
     currentY = doc.lastAutoTable.finalY + 10;
 
     if (dataToUse.windowCutDetails && dataToUse.windowCutDetails.length) {
       const cdRows = dataToUse.windowCutDetails.map(cd => {
-        const orig = cd.origFmt || {};
-        const qm = cd.qtyMap || {};
+        const orig = cd.origFmt || {}; const qm = cd.qtyMap || {};
         const fmtQty = (val, key) => val ? (qm[key] ? `${val} (x${qm[key]})` : val) : null;
-
-        let trackW = '-';
-        let trackH = '-';
+        let trackW = '-', trackH = '-';
         if (typeof orig.Track === 'string' && orig.Track.includes(',')) {
           const parts = orig.Track.split(',').map(s => s.trim());
           trackW = `${parts[0]}, ${parts[1] || parts[0]}`;
@@ -3373,37 +3009,21 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
           const topParts = typeof orig.TopTrack === 'string' ? orig.TopTrack.split(',').map(s => s.trim()) : [];
           trackW = `Top:${topParts[0] || '-'}, Btm:${orig.BottomTrack || '-'}`;
           trackH = topParts.slice(1).join(', ') || '-';
-        } else {
-          trackW = orig.Track || orig.TopBottomTrack || '-';
-          trackH = orig.SideTrack || orig.Track || '-';
-        }
+        } else { trackW = orig.Track || orig.TopBottomTrack || '-'; trackH = orig.SideTrack || orig.Track || '-'; }
 
         const sW = fmtQty(orig.ShutterW, 'ShutterW') || fmtQty(orig.BearingBottomW, 'BearingBottomW') || '-';
         const sH = fmtQty(orig.ShutterH, 'ShutterH') || fmtQty(orig.Handle, 'Handle') || '-';
         const iH = fmtQty(orig.Interlock, 'Interlock') || '-';
-
-        const clipWStr = fmtQty(orig.ClipW, 'ClipW');
-        const clipHStr = fmtQty(orig.ClipH, 'ClipH');
-        const clipStr = (clipWStr || clipHStr)
-          ? `W:${clipWStr || '-'}, H:${clipHStr || '-'}`
-          : (fmtQty(orig.TrackStrip, 'TrackStrip') || '-');
-
+        const clipWStr = fmtQty(orig.ClipW, 'ClipW'), clipHStr = fmtQty(orig.ClipH, 'ClipH');
+        const clipStr = (clipWStr || clipHStr) ? `W:${clipWStr || '-'}, H:${clipHStr || '-'}` : (fmtQty(orig.TrackStrip, 'TrackStrip') || '-');
         return [cd.id, trackW, trackH, sW, sH, iH, clipStr];
       });
 
-      if (currentY + 80 > pageHeight - 35) {
-        doc.addPage();
-        drawPdfHeader(doc, doc.internal.getNumberOfPages());
-        currentY = 65;
-      }
+      if (currentY + 80 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
 
       doc.autoTable({
-        ...tableBaseStyles,
-        startY: currentY,
-        head: [
-          [{ content: '2. Profile Cut Lengths', colSpan: 7, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }],
-          ["Win #", "Track (W)", "Track (H)", "Shutter (W)", "Shutter (H)", "Interlock (H)", "Strip / Clip"]
-        ],
+        ...tableBaseStyles, startY: currentY,
+        head: [[{ content: '2. Profile Cut Lengths', colSpan: 7, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }], ["Win #", "Track (W)", "Track (H)", "Shutter (W)", "Shutter (H)", "Interlock (H)", "Strip / Clip"]],
         body: cdRows,
         columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'left' }, 3: { halign: 'left' }, 4: { halign: 'left' }, 5: { halign: 'left' }, 6: { halign: 'left' } }
       });
@@ -3418,55 +3038,29 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
 
       if (hasStock) {
         const stockRows = plan.usedFromStock.map(u => [u.origFmt, u.cutsStr, u.leftFmt]);
-        if (currentY + 70 > pageHeight - 35) {
-          doc.addPage();
-          drawPdfHeader(doc, doc.internal.getNumberOfPages());
-          currentY = 65;
-        }
+        if (currentY + 70 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
         doc.autoTable({
-          ...tableBaseStyles,
-          styles: { ...tableBaseStyles.styles, cellPadding: 4.0, fontSize: 7.8 },
-          startY: currentY,
-          head: [
-            [{ content: `${planIndex++}. Stock Cutting Plan - ${type} (Available Stock Used)`, colSpan: 3, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 232, 250] } }],
-            ["Stock Piece", "Pieces (ID)", "Leftover"]
-          ],
-          body: stockRows,
-          columnStyles: { 0: { halign: 'left', cellWidth: 70 }, 1: { halign: 'left' }, 2: { halign: 'center', cellWidth: 65 } }
+          ...tableBaseStyles, styles: { ...tableBaseStyles.styles, cellPadding: 4.0, fontSize: 7.8 }, startY: currentY,
+          head: [[{ content: `${planIndex++}. Stock Cutting Plan - ${type} (Available Stock Used)`, colSpan: 3, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 232, 250] } }], ["Stock Piece", "Pieces (ID)", "Leftover"]],
+          body: stockRows, columnStyles: { 0: { halign: 'left', cellWidth: 70 }, 1: { halign: 'left' }, 2: { halign: 'center', cellWidth: 65 } }
         });
         currentY = doc.lastAutoTable.finalY + 8;
       }
 
       if (hasBins) {
         const binRows = plan.bins.map((b, i) => [`Bar ${i + 1}`, b.cutsStr, b.usedFmt, b.wasteFmt]);
-
-        if (currentY + 70 > pageHeight - 35) {
-          doc.addPage();
-          drawPdfHeader(doc, doc.internal.getNumberOfPages());
-          currentY = 65;
-        }
-
+        if (currentY + 70 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
         doc.autoTable({
-          ...tableBaseStyles,
-          styles: { ...tableBaseStyles.styles, cellPadding: 4.0, fontSize: 7.8 },
-          startY: currentY,
-          head: [
-            [{ content: `${planIndex++}. Cutting Plan - ${type} (Stock: ${plan.stockLenFmt})`, colSpan: 4, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }],
-            ["Bar #", "Pieces (ID)", "Used", "Leftover"]
-          ],
-          body: binRows,
-          columnStyles: { 0: { halign: 'left', cellWidth: 50 }, 1: { halign: 'left' }, 2: { halign: 'center', cellWidth: 55 }, 3: { halign: 'center', cellWidth: 55 } }
+          ...tableBaseStyles, styles: { ...tableBaseStyles.styles, cellPadding: 4.0, fontSize: 7.8 }, startY: currentY,
+          head: [[{ content: `${planIndex++}. Cutting Plan - ${type} (Stock: ${plan.stockLenFmt})`, colSpan: 4, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }], ["Bar #", "Pieces (ID)", "Used", "Leftover"]],
+          body: binRows, columnStyles: { 0: { halign: 'left', cellWidth: 50 }, 1: { halign: 'left' }, 2: { halign: 'center', cellWidth: 55 }, 3: { halign: 'center', cellWidth: 55 } }
         });
         currentY = doc.lastAutoTable.finalY + 10;
       }
     });
 
     const totalPages = doc.internal.getNumberOfPages();
-    for (let p = 1; p <= totalPages; p++) {
-      doc.setPage(p);
-      drawPdfHeader(doc, p);
-    }
-
+    for (let p = 1; p <= totalPages; p++) { doc.setPage(p); drawPdfHeader(doc, p); }
     saveOrDownloadPdf(doc, fileName);
     setStatus('PDF Downloaded');
   } catch (e) { alert("PDF Error: " + e.message); }
@@ -3476,19 +3070,17 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
 // 5. EVENT BINDINGS & INIT
 // ==========================================
 function bindEvents(){
-  // ONLY CALCULATE BUTTON TRIGGERS CALCULATION
-  $('#calculateBtn').onclick = () => {
-    AdMobBridge.showInterstitial(() => {
-      hydrateView();
-    });
-  };
+  $('#calculateBtn').onclick = () => { AdMobBridge.showInterstitial(() => { hydrateView(); }); };
 
-  // SAVE PROJECT TO HISTORY
+  $('#updateActiveProjectBtn').onclick = () => { saveActiveProjectToHistory(true); };
+  $('#exitProjectEditBtn').onclick = () => { exitProjectEditMode(false); };
+
   $('#saveProjectBtn').onclick = () => {
-    if (!STATE.serverData) {
-      alert("⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाकर हिसाब निकालें!");
+    if (STATE.activeProjectId !== null) {
+      saveActiveProjectToHistory(true);
       return;
     }
+    if (!STATE.serverData) { alert("⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाकर हिसाब निकालें!"); return; }
     $('#partyNameInput').value = '';
     $('#saveProjectModal').classList.add('open');
     setTimeout(() => { if ($('#partyNameInput')) $('#partyNameInput').focus(); }, 100);
@@ -3496,22 +3088,15 @@ function bindEvents(){
 
   $('#saveProjectConfirmBtn').onclick = () => {
     const partyName = $('#partyNameInput').value.trim();
-    if (!partyName) {
-      alert("⚠️ कृपया पार्टी का नाम लिखें!");
-      return;
-    }
+    if (!partyName) { alert("⚠️ कृपया पार्टी का नाम लिखें!"); return; }
     const list = LS.getHistory();
     const record = {
-      id: Date.now(),
-      partyName,
+      id: Date.now(), partyName,
       dateStr: new Date().toLocaleString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }),
-      mode: STATE.mode,
-      unitMode: STATE.unitMode,
-      companyName: STATE.companyName,
-      glassMode: STATE.glassMode,
-      sqftMode: STATE.sqftMode,
-      weightMode: STATE.weightMode,
-      serverData: STATE.serverData
+      mode: STATE.mode, unitMode: STATE.unitMode, companyName: STATE.companyName,
+      glassMode: STATE.glassMode, sqftMode: STATE.sqftMode, weightMode: STATE.weightMode,
+      serverData: deepClone(STATE.serverData),
+      workspace: captureCurrentWorkspaceState()
     };
     list.unshift(record);
     LS.setHistory(list);
@@ -3522,51 +3107,34 @@ function bindEvents(){
 
   $('#saveProjectCancelBtn').onclick = () => { $('#saveProjectModal').classList.remove('open'); };
 
-  // THREE-LINE HISTORY MENU BUTTON
-  $('#historyMenuBtn').onclick = () => {
-    renderHistoryList();
-    $('#historyModal').classList.add('open');
-  };
+  $('#historyMenuBtn').onclick = () => { renderHistoryList(); $('#historyModal').classList.add('open'); };
   $('#historyCloseBtn').onclick = () => { $('#historyModal').classList.remove('open'); };
 
-  // 🗑️ 2-STEP SAFE CLEAR ALL WITH 4-SECOND TIMEOUT
   let clearAllTimer = null;
   $('#clearAllBtn').onclick = () => {
     const btn = $('#clearAllBtn');
-    const isConfirming = btn.dataset.confirming === 'true';
-
-    if (isConfirming) {
+    if (btn.dataset.confirming === 'true') {
       clearTimeout(clearAllTimer);
       btn.dataset.confirming = 'false';
-      btn.style.backgroundColor = 'var(--danger)';
-      btn.style.boxShadow = '';
+      btn.style.backgroundColor = 'var(--danger)'; btn.style.boxShadow = '';
       applyLanguageUI();
-
       $('#sizesInput').value = '';
-      STATE.serverData = null;
-      STATE.stockDeducted = false;
-      saveInputs();
-      clearReportView();
+      STATE.serverData = null; STATE.stockDeducted = false;
+      saveInputs(); clearReportView();
+      if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
       setStatus('All data cleared');
     } else {
       btn.dataset.confirming = 'true';
-      btn.textContent = STATE.lang === 'hi' 
-        ? '⚠️ सच में डिलीट करें? (दोबारा दबाएं)' 
-        : (STATE.lang === 'en' ? '⚠️ Confirm Delete? (Click Again)' : '⚠️ सच में डिलीट करें? (दोबारा दबाएं)');
-      btn.style.backgroundColor = '#991b1b';
-      btn.style.boxShadow = '0 0 8px rgba(220, 38, 38, 0.8)';
-
+      btn.textContent = STATE.lang === 'hi' ? '⚠️ सच में डिलीट करें? (दोबारा दबाएं)' : (STATE.lang === 'en' ? '⚠️ Confirm Delete? (Click Again)' : '⚠️ सच में डिलीट करें? (दोबारा दबाएं)');
+      btn.style.backgroundColor = '#991b1b'; btn.style.boxShadow = '0 0 8px rgba(220, 38, 38, 0.8)';
       clearAllTimer = setTimeout(() => {
-        btn.dataset.confirming = 'false';
-        btn.style.backgroundColor = 'var(--danger)';
-        btn.style.boxShadow = '';
+        btn.dataset.confirming = 'false'; btn.style.backgroundColor = 'var(--danger)'; btn.style.boxShadow = '';
         applyLanguageUI();
       }, 4000);
     }
   };
 
   $('#unitModeBtn').onclick = () => { convertUnitModeToggle(); };
-
   $('#zoomSlider').oninput = (e) => { applyScreenZoom(parseInt(e.target.value, 10)); };
   $('#zoomInBtn').onclick = () => { applyScreenZoom(Math.min(140, (STATE.zoom || 100) + 5)); };
   $('#zoomOutBtn').onclick = () => { applyScreenZoom(Math.max(60, (STATE.zoom || 100) - 5)); };
@@ -3576,61 +3144,38 @@ function bindEvents(){
   $('#weightInfoBtn').onclick = () => { showInfoModal('weight'); };
   $('#infoModalCloseBtn').onclick = () => { $('#infoModal').classList.remove('open'); };
 
-  // 🆕 UPDATE MODAL EVENTS
   $('#topUpdateBanner').onclick = () => { $('#updateNoticeModal').classList.add('open'); };
   $('#headerUpdateBtn').onclick = () => { $('#updateNoticeModal').classList.add('open'); };
   $('#dismissUpdateNoticeBtn').onclick = () => { dismissUpdateNotice(); };
 
-  // DIRECT STOCK BUTTON NEXT TO STOCK LENGTH
-  $('#directStockBtn').onclick = () => {
-    loadDynamicStockModal();
-    $('#stockModal').classList.add('open');
-  };
+  $('#directStockBtn').onclick = () => { loadDynamicStockModal(); $('#stockModal').classList.add('open'); };
 
-  // LANGUAGE SELECTOR (NO RE-CALCULATION)
   $('#languageSelect').onchange = (e) => {
-    STATE.lang = e.target.value;
-    LS.setLang(STATE.lang);
-    saveInputs();
-    applyLanguageUI();
+    STATE.lang = e.target.value; LS.setLang(STATE.lang); saveInputs(); applyLanguageUI();
     if (STATE.serverData) renderReportTables(STATE.serverData);
   };
 
   const modeBtn = $('#modeBtn');
-  if (modeBtn) {
-    modeBtn.onclick = (e) => {
-      e.stopPropagation();
-      $('#modeDropdown').classList.toggle('open');
-    };
-  }
+  if (modeBtn) modeBtn.onclick = (e) => { e.stopPropagation(); $('#modeDropdown').classList.toggle('open'); };
 
   document.addEventListener('click', (e) => {
-    const dropdown = $('#modeDropdown');
-    const mBtn = $('#modeBtn');
-    if (dropdown && dropdown.classList.contains('open')) {
-      if (!dropdown.contains(e.target) && e.target !== mBtn) dropdown.classList.remove('open');
-    }
-    if (!e.target.closest('.hist-dots-btn')) {
-      $$('.hist-dots-menu.open').forEach(m => m.classList.remove('open'));
-    }
+    const dropdown = $('#modeDropdown'), mBtn = $('#modeBtn');
+    if (dropdown && dropdown.classList.contains('open') && !dropdown.contains(e.target) && e.target !== mBtn) dropdown.classList.remove('open');
+    if (!e.target.closest('.hist-dots-btn')) $$('.hist-dots-menu.open').forEach(m => m.classList.remove('open'));
   });
   
-  // 🪟 3-MODE GLASS TOGGLE CLICK (NO AUTO CALC)
+  // MODE SWITCHES TRIGGER INTERSTITIAL AD + RE-CALCULATION
   $('#glassModeBtn').onclick = () => {
     if (STATE.glassMode === 'normal_6step') STATE.glassMode = 'toughened_1inch';
     else if (STATE.glassMode === 'toughened_1inch') STATE.glassMode = 'toughened_2inch';
     else STATE.glassMode = 'normal_6step';
-    LS.setGlassMode(STATE.glassMode);
-    updateGlassModeButtonLabel();
-    saveInputs();
-    setStatus('Glass mode changed — Press Calculate');
+    LS.setGlassMode(STATE.glassMode); updateGlassModeButtonLabel(); saveInputs();
+    AdMobBridge.showInterstitial(() => { hydrateView(); });
   };
 
   $('#glassModeSelect').onchange = (e) => {
-    STATE.glassMode = e.target.value;
-    LS.setGlassMode(STATE.glassMode);
-    updateGlassModeButtonLabel();
-    saveInputs();
+    STATE.glassMode = e.target.value; LS.setGlassMode(STATE.glassMode); updateGlassModeButtonLabel(); saveInputs();
+    if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
     setStatus('Glass mode changed — Press Calculate');
   };
 
@@ -3638,42 +3183,27 @@ function bindEvents(){
     if (STATE.sqftMode === '6step') STATE.sqftMode = '3step';
     else if (STATE.sqftMode === '3step') STATE.sqftMode = 'inch';
     else STATE.sqftMode = '6step';
-    updateSqftButtonLabel();
-    saveInputs();
-    setStatus('Sq.Ft mode changed — Press Calculate');
+    updateSqftButtonLabel(); saveInputs();
+    AdMobBridge.showInterstitial(() => { hydrateView(); });
   };
 
   $('#weightModeBtn').onclick = () => {
     if (STATE.weightMode === '4ft_step') STATE.weightMode = 'inch_weight';
     else if (STATE.weightMode === 'inch_weight') STATE.weightMode = 'full_bar';
     else STATE.weightMode = '4ft_step';
-    updateWeightButtonLabel();
-    saveInputs();
-    setStatus('Weight mode changed — Press Calculate');
+    updateWeightButtonLabel(); saveInputs();
+    AdMobBridge.showInterstitial(() => { hydrateView(); });
   };
 
   $('#settingsBtn').onclick = () => $('#settingsModal').classList.add('open');
   $('#settingsClose').onclick = () => {
-    $('#settingsModal').classList.remove('open');
-    saveInputs();
-    updateHeaderCompany();
-    render48DemoBox();
+    $('#settingsModal').classList.remove('open'); saveInputs(); updateHeaderCompany();
+    if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
     setStatus('Settings saved — Press Calculate');
   };
 
-  $('#modalRulesBtn').onclick = () => {
-    STATE.currentRulesTab = STATE.mode;
-    updateModeDropdownsAndTabs();
-    buildRulesUI(STATE.currentRulesTab);
-    $('#rulesModal').classList.add('open');
-  };
-
-  $('#modalWeightBtn').onclick = () => {
-    STATE.currentWeightTab = STATE.mode;
-    updateModeDropdownsAndTabs();
-    buildWeightUI(STATE.currentWeightTab);
-    $('#weightModal').classList.add('open');
-  };
+  $('#modalRulesBtn').onclick = () => { STATE.currentRulesTab = STATE.mode; updateModeDropdownsAndTabs(); buildRulesUI(STATE.currentRulesTab); $('#rulesModal').classList.add('open'); };
+  $('#modalWeightBtn').onclick = () => { STATE.currentWeightTab = STATE.mode; updateModeDropdownsAndTabs(); buildWeightUI(STATE.currentWeightTab); $('#weightModal').classList.add('open'); };
 
   $('#stockClose').onclick = () => $('#stockModal').classList.remove('open');
   $('#stockSave').onclick = saveStockModal;
@@ -3690,26 +3220,11 @@ function bindEvents(){
     const selectedProfiles = $$('#customProfilesChecklist input:checked').map(c => c.value);
     const hasJali = $('#customIncludeJali').checked;
 
-    if (!STATE.customModes.includes(name)) {
-      STATE.customModes.push(name);
-      LS.setCustomModes(STATE.customModes);
-    }
-
+    if (!STATE.customModes.includes(name)) { STATE.customModes.push(name); LS.setCustomModes(STATE.customModes); }
     const actualProfiles = [];
-    selectedProfiles.forEach(p => {
-      if (p === 'Clip') {
-        actualProfiles.push('ClipW', 'ClipH');
-      } else {
-        actualProfiles.push(p);
-      }
-    });
+    selectedProfiles.forEach(p => { if (p === 'Clip') actualProfiles.push('ClipW', 'ClipH'); else actualProfiles.push(p); });
 
-    const newRules = {
-      trackType: trackArch, includedProfiles: actualProfiles, hasJali: hasJali,
-      glassQty: 2, glassW_offset: -4.1, glassH_offset: -4.1, arw: 500, lr: 100,
-      jaliRate: hasJali ? 30 : 0, rubberWtFt: 0.025, rubberRate: 160
-    };
-
+    const newRules = { trackType: trackArch, includedProfiles: actualProfiles, hasJali, glassQty: 2, glassW_offset: -4.1, glassH_offset: -4.1, arw: 500, lr: 100, jaliRate: hasJali ? 30 : 0, rubberWtFt: 0.025, rubberRate: 160 };
     actualProfiles.forEach(prof => {
       if (prof === 'ShutterW') newRules.ShutterW = { formula: 'W / 2', qty: 4, divisor: 2, base: 'W' };
       else if (prof === 'ShutterH') newRules.ShutterH = { formula: 'H - 2.5', qty: 4, divisor: 0, base: 'H' };
@@ -3721,51 +3236,40 @@ function bindEvents(){
       else if (prof === 'TrackStrip') newRules.TrackStrip = { formula: 'W - 3.5', qty: 2, divisor: 0, base: 'W', stockLen: 192, rate: 800 };
     });
 
-    STATE.customRules[name] = newRules;
-    LS.setRules(STATE.customRules);
-
+    STATE.customRules[name] = newRules; LS.setRules(STATE.customRules);
     const weightsAll = LS.getWeights();
-    weightsAll[name] = weightsAll[name] || {
-      Track: 6.0, Shutter: 3.2, Clip: 1.5, Interlock: 1.8, TopTrack: 2.8, BottomTrack: 2.5, TopBottomTrack: 5.5, SideTrack: 2.5, BearingBottom: 1.5, Handle: 1.5, TrackStrip: 1.5
-    };
+    weightsAll[name] = weightsAll[name] || { Track: 6.0, Shutter: 3.2, Clip: 1.5, Interlock: 1.8, TopTrack: 2.8, BottomTrack: 2.5, TopBottomTrack: 5.5, SideTrack: 2.5, BearingBottom: 1.5, Handle: 1.5, TrackStrip: 1.5 };
     LS.setWeights(weightsAll);
 
     $('#addCustomModal').classList.remove('open');
     STATE.mode = name; STATE.currentRulesTab = name; STATE.currentWeightTab = name;
-    $('#modePill').textContent = `Mode: ${name}`;
-    $('#modeBtn').textContent = `${name} Mode (मोड बदलें / Switch Mode)`;
-    updateModeDropdownsAndTabs(); saveInputs(); render48DemoBox();
+    $('#modePill').textContent = `Mode: ${name}`; $('#modeBtn').textContent = `${name} Mode (मोड बदलें / Switch Mode)`;
+    updateModeDropdownsAndTabs(); saveInputs();
+    if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
     setStatus('Custom window added — Press Calculate');
   };
 
   $('#deleteCustomModeBtn').onclick = () => {
     const active = STATE.currentRulesTab;
     if (confirm(`Delete custom window "${active}"?`)) {
-      STATE.customModes = STATE.customModes.filter(m => m !== active);
-      LS.setCustomModes(STATE.customModes);
-      delete STATE.customRules[active];
-      LS.setRules(STATE.customRules);
+      STATE.customModes = STATE.customModes.filter(m => m !== active); LS.setCustomModes(STATE.customModes);
+      delete STATE.customRules[active]; LS.setRules(STATE.customRules);
       STATE.mode = 'D3'; STATE.currentRulesTab = 'D3'; STATE.currentWeightTab = 'D3';
-      $('#modePill').textContent = `Mode: D3`;
-      $('#modeBtn').textContent = `D3 Mode (मोड बदलें / Switch Mode)`;
-      updateModeDropdownsAndTabs(); buildRulesUI('D3'); saveInputs(); render48DemoBox();
+      $('#modePill').textContent = `Mode: D3`; $('#modeBtn').textContent = `D3 Mode (मोड बदलें / Switch Mode)`;
+      updateModeDropdownsAndTabs(); buildRulesUI('D3'); saveInputs();
+      if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
       setStatus('Custom window deleted — Press Calculate');
     }
   };
 
-  // RULES SAVE (WITH HALF-SUT .5 / ½ SUPPORT FOR TRACKSTRIP & OFFSETS + EXACT QTY 0 SUPPORT)
   $('#rulesSave').onclick = () => {
     const active = STATE.currentRulesTab || STATE.mode;
     const currentRules = STATE.customRules[active] || {};
-
     $$('#rulesBody .wc-field').forEach(inp => {
       const type = inp.dataset.type;
-      if (type === 'glassW_offset' || type === 'glassH_offset') {
-        let val = inp.value;
-        currentRules[type] = (STATE.unitMode === 'mm') ? (parseFloat(val) || 0) / 25.4 : parseSutOffset(val);
-      } else {
-        currentRules[type] = inp.value;
-      }
+      currentRules[type] = (type === 'glassW_offset' || type === 'glassH_offset')
+        ? ((STATE.unitMode === 'mm') ? (parseFloat(inp.value) || 0) / 25.4 : parseSutOffset(inp.value))
+        : inp.value;
     });
 
     const profs = {};
@@ -3777,89 +3281,61 @@ function bindEvents(){
     for (const type in profs) {
       const p = profs[type];
       const base = p.base || (type.toLowerCase().includes('w') || type === 'TrackStrip' ? 'W' : 'H');
-      let parsedOffset = (STATE.unitMode === 'mm') ? (parseFloat(p.offset) || 0) / 25.4 : parseSutOffset(p.offset);
-      let stockLenInches = p.stockLen ? (STATE.unitMode === 'mm' ? (parseFloat(p.stockLen)||0)/25.4 : parseFloat(p.stockLen)||192) : undefined;
-      
-      const divisorToUse = (p.divisor !== undefined && p.divisor !== null && String(p.divisor).trim() !== '')
-        ? safeNum(p.divisor)
-        : 0;
-
-      const qtyToUse = (p.qty !== undefined && p.qty !== null && String(p.qty).trim() !== '')
-        ? safeNum(p.qty)
-        : 2;
-        
-      const formula = buildFormulaFromParts(base, parsedOffset, divisorToUse);
-      currentRules[type] = {
-        formula,
-        base,
-        offset: parsedOffset,
-        divisor: divisorToUse,
-        qty: qtyToUse,
-        stockLen: stockLenInches,
-        rate: p.rate ? safeNum(p.rate) : undefined
-      };
+      const parsedOffset = (STATE.unitMode === 'mm') ? (parseFloat(p.offset) || 0) / 25.4 : parseSutOffset(p.offset);
+      const stockLenInches = p.stockLen ? (STATE.unitMode === 'mm' ? (parseFloat(p.stockLen)||0)/25.4 : parseFloat(p.stockLen)||192) : undefined;
+      const divisorToUse = (p.divisor !== undefined && p.divisor !== null && String(p.divisor).trim() !== '') ? safeNum(p.divisor) : 0;
+      const qtyToUse = (p.qty !== undefined && p.qty !== null && String(p.qty).trim() !== '') ? safeNum(p.qty) : 2;
+      currentRules[type] = { formula: buildFormulaFromParts(base, parsedOffset, divisorToUse), base, offset: parsedOffset, divisor: divisorToUse, qty: qtyToUse, stockLen: stockLenInches, rate: p.rate ? safeNum(p.rate) : undefined };
     }
 
     STATE.customRules[active] = currentRules;
     LS.setRules(STATE.customRules);
-    
     FORMULA_CACHE.clear();
-    
+    if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
     $('#rulesModal').classList.remove('open');
-    render48DemoBox();
     setStatus('Rules saved for ' + active + ' — Press Calculate');
   };
 
   $('#weightSave').onclick = () => {
     const active = STATE.currentWeightTab || STATE.mode;
-    const all = LS.getWeights();
-    all[active] = all[active] || {};
+    const all = LS.getWeights(); all[active] = all[active] || {};
     $$('#wcBody .wc-field').forEach(inp => {
-      const type = inp.dataset.type;
       const val = inp.value.trim();
-      all[active][type] = (val === '') ? 0 : safeNum(val);
+      all[active][inp.dataset.type] = (val === '') ? 0 : safeNum(val);
     });
     LS.setWeights(all);
+    if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
     $('#weightModal').classList.remove('open');
     setStatus('Weights saved for ' + active + ' — Press Calculate');
   };
 
   $('#pdfCutBtn').onclick = () => {
     if (!STATE.serverData) { alert("⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!"); return; }
-    STATE.pendingPdfType = 'cut';
-    STATE.pendingPdfSnapshot = null;
+    STATE.pendingPdfType = 'cut'; STATE.pendingPdfSnapshot = null;
     $('#pdfCustomNameInput').value = `${STATE.companyName}_CutReport.pdf`;
     $('#pdfNameModal').classList.add('open');
   };
 
   $('#pdfBillBtn').onclick = () => {
     if (!STATE.serverData) { alert("⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!"); return; }
-    STATE.pendingPdfType = 'bill';
-    STATE.pendingPdfSnapshot = null;
+    STATE.pendingPdfType = 'bill'; STATE.pendingPdfSnapshot = null;
     $('#pdfCustomNameInput').value = `${STATE.companyName}_Quotation.pdf`;
     $('#pdfNameModal').classList.add('open');
   };
 
   $('#pdfConfirmBtn').onclick = () => {
     const val = $('#pdfCustomNameInput').value.trim() || "WindowCraft_Report.pdf";
-    const snap = STATE.pendingPdfSnapshot;
-    const pdfType = STATE.pendingPdfType;
+    const snap = STATE.pendingPdfSnapshot, pdfType = STATE.pendingPdfType;
     $('#pdfNameModal').classList.remove('open');
-    
     AdMobBridge.showRewarded(() => {
       setTimeout(() => {
         if (pdfType === 'cut') generateFabricationPDF(val, snap?.data || null, snap?.meta || null);
         else generateBillPDF(val, snap?.data || null, snap?.meta || null);
       }, 350);
-    }, () => {
-      alert("⚠️ पूरा विज्ञापन (Full Ad) देखने के बाद ही PDF डाउनलोड होगा!");
-    });
+    }, () => { alert("⚠️ पूरा विज्ञापन (Full Ad) देखने के बाद ही PDF डाउनलोड होगा!"); });
   };
 
-  $('#pdfCancelBtn').onclick = () => {
-    STATE.pendingPdfSnapshot = null;
-    $('#pdfNameModal').classList.remove('open');
-  };
+  $('#pdfCancelBtn').onclick = () => { STATE.pendingPdfSnapshot = null; $('#pdfNameModal').classList.remove('open'); };
 }
 
 window.onload = () => {
@@ -3873,13 +3349,28 @@ window.onload = () => {
     updateWeightButtonLabel();
     updateGlassModeButtonLabel();
     updateSqftButtonLabel();
-    render48DemoBox();
+
+    const activeId = LS.getActiveProjectId();
+    if (activeId) {
+      const list = LS.getHistory();
+      const found = list.find(x => String(x.id) === String(activeId));
+      if (found) {
+        STATE.homeBackup = LS.getHomeBackup();
+        STATE.activeProjectId = found.id;
+        STATE.activeProjectName = found.partyName || 'Party Project';
+        if (found.workspace) applyWorkspaceState(found.workspace);
+        updateActiveProjectBannerUI();
+      } else {
+        LS.setActiveProjectId('');
+      }
+    }
+
     $('#modePill').textContent = `Mode: ${STATE.mode}`;
     $('#modeBtn').textContent = `${STATE.mode} Mode (मोड बदलें / Switch Mode)`;
     checkAndUpdateVersionNotice();
     AdMobBridge.showAppOpen();
     AdMobBridge.showBanner();
-    setStatus('Ready — Press Calculate');
+    setStatus(STATE.activeProjectId ? `Editing: ${STATE.activeProjectName}` : 'Ready — Press Calculate');
   } catch (err) {
     console.error("Initialization error:", err);
   }
