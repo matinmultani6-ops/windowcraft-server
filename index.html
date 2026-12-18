@@ -96,7 +96,6 @@ header.top{
 }
 h2{margin:0 0 10px;font-size:1.00rem;font-weight:700;color:#0f172a;border-bottom:1px solid #f1f5f9;padding-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; letter-spacing:-0.01em;}
 h3{margin:10px 0 4px;font-size:0.86rem;font-weight:700;color:#1e293b;padding-bottom:4px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;}
-.sub-table-title { font-size:0.80rem; font-weight:700; color:#0f172a; margin:4px 0 4px 0; display:flex; align-items:center; gap:5px; }
 .muted{color:var(--muted);font-size:0.73rem}
 
 .active-project-banner {
@@ -177,6 +176,19 @@ h3{margin:10px 0 4px;font-size:0.86rem;font-weight:700;color:#1e293b;padding-bot
   justify-content:center; align-items:center; color:#ffffff; text-align:center; padding:20px;
 }
 .ad-strict-overlay.open { display:flex; }
+
+/* AD BLOCKER HARD LOCK WALL */
+.adblocker-wall {
+  position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15, 23, 42, 0.96);
+  backdrop-filter:blur(8px); z-index:100000; display:none; flex-direction:column;
+  justify-content:center; align-items:center; padding:18px;
+}
+.adblocker-wall.open { display:flex; }
+.adblocker-card {
+  background:#ffffff; color:#0f172a; border-radius:20px; max-width:420px; width:100%;
+  padding:22px 18px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.45);
+  border:2px solid #ef4444;
+}
 
 .row{display:grid;grid-template-columns:1fr; gap:8px; margin-bottom:8px; width:100%;}
 .lbl { display:block; margin-bottom:2px; font-size:0.76rem; font-weight:700; color:#1e293b; }
@@ -268,6 +280,9 @@ tr:nth-child(even) td{ background:#f8fafc; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
 </head>
 <body>
+
+<!-- AD BLOCKER BAIT ELEMENT -->
+<div id="ad-bait-sensor" class="adsbox ad-banner ad-unit pub_300x250" style="width:1px;height:1px;position:absolute;left:-9999px;top:-9999px;pointer-events:none;">&nbsp;</div>
 
 <header class="top">
   <div class="header-container">
@@ -414,7 +429,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
       <h2 id="reportSectionTitle">2. 📊 प्रोजेक्ट रिपोर्ट एवं कटिंग विवरण (Project Report)</h2>
       <div class="tables">
 
-        <!-- 1. DETAILED EXPENSE BREAKDOWN (KEPT ON HOME PAGE) -->
+        <!-- 1. DETAILED EXPENSE BREAKDOWN -->
         <div style="margin-bottom:10px;">
           <h3 id="secExpenseTitle">1. अलग-अलग खर्चों का विवरण (Detailed Expense Breakdown ₹)</h3>
           <div class="section-guide" id="secExpenseGuide">💡 मेटल, कांच, हार्डवेयर, वूलपाइल, रबर, मजदूरी व अन्य खर्चों का विवरण</div>
@@ -465,6 +480,25 @@ tr:nth-child(even) td{ background:#f8fafc; }
     </section>
   </div>
 </main>
+
+<!-- AD BLOCKER HARD LOCK WALL -->
+<div id="adBlockerWall" class="adblocker-wall">
+  <div class="adblocker-card">
+    <div style="font-size:2.4rem; margin-bottom:6px;">🚫</div>
+    <h3 style="justify-content:center; color:#dc2626; font-size:1.15rem; margin:0 0 8px; border:none;">⚠️ Disable Ad Blocker!</h3>
+    <div style="font-size:0.84rem; font-weight:700; color:#1e293b; margin-bottom:8px;">
+      कृपया पहले अपने फ़ोन का Ad Blocker बंद करें!
+    </div>
+    <div style="font-size:0.76rem; color:#475569; line-height:1.5; margin-bottom:12px; background:#fef2f2; border:1px solid #fecaca; padding:10px; border-radius:10px;">
+      आपके फ़ोन में <strong>Ad Blocker / Private DNS / AdGuard</strong> चालू है। यह एक मुफ़्त ऐप है जो विज्ञापनों (Ads) से चलता है।<br><br>
+      <strong>कैसे बंद करें:</strong><br>
+      Phone Settings → Network / Connections → <strong>Private DNS → Off (बंद करें)</strong> या अपना Ad Blocker / VPN बंद करें।
+    </div>
+    <button id="recheckAdBlockerBtn" class="btn b-danger" type="button" style="font-size:0.86rem; padding:10px;">
+      🔄 मैंने बंद कर दिया — दोबारा जाँचें (Recheck)
+    </button>
+  </div>
+</div>
 
 <!-- STRICT AD LOCK OVERLAY -->
 <div id="adStrictOverlay" class="ad-strict-overlay">
@@ -733,6 +767,74 @@ const ADMOB_CONFIG = {
   rewarded: "ca-app-pub-7546176089076400/3275677784"
 };
 
+// ==========================================
+// AD BLOCKER SENSOR (DOM + NETWORK/DNS CHECK)
+// ==========================================
+window.__adBlockerDetected = false;
+
+async function probeUrlNoCors(url, timeoutMs = 4000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
+    clearTimeout(timer);
+    return true;
+  } catch (e) {
+    clearTimeout(timer);
+    return false;
+  }
+}
+
+async function runAdBlockerSensor() {
+  let blocked = false;
+  try {
+    // 1. Native AndroidBridge check (if supported)
+    if (window.AndroidBridge && typeof window.AndroidBridge.isAdBlockerActive === 'function') {
+      if (window.AndroidBridge.isAdBlockerActive()) blocked = true;
+    }
+
+    // 2. DOM Bait Element Check (catches browser AdBlock extensions & cosmetic WebView filters)
+    const bait = document.getElementById('ad-bait-sensor');
+    if (bait) {
+      const style = window.getComputedStyle(bait);
+      if (style.display === 'none' || style.visibility === 'hidden' || bait.offsetParent === null && style.position !== 'fixed' && bait.offsetHeight === 0) {
+        if (bait.offsetHeight === 0 || style.display === 'none' || style.visibility === 'hidden') {
+          blocked = true;
+        }
+      }
+    }
+
+    // 3. Network / Private DNS Ad-Domain Probe (only when online)
+    if (!blocked && navigator.onLine) {
+      const cb = Date.now();
+      const [okGeneral1, okGeneral2] = await Promise.all([
+        probeUrlNoCors('https://www.gstatic.com/generate_204?cb=' + cb, 4000),
+        probeUrlNoCors('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js?cb=' + cb, 4000)
+      ]);
+      const internetIsWorking = okGeneral1 || okGeneral2;
+
+      if (internetIsWorking) {
+        const [okAd1, okAd2] = await Promise.all([
+          probeUrlNoCors('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?cb=' + cb, 4000),
+          probeUrlNoCors('https://googleads.g.doubleclick.net/pagead/id?cb=' + cb, 4000)
+        ]);
+        if (!okAd1 && !okAd2) {
+          blocked = true;
+        }
+      }
+    }
+  } catch (e) {}
+
+  window.__adBlockerDetected = blocked;
+  const wall = document.getElementById('adBlockerWall');
+  if (wall) wall.classList.toggle('open', blocked);
+  return blocked;
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) runAdBlockerSensor();
+});
+
 window.__isAdShowing = false;
 window.addEventListener('popstate', () => {
   if (window.__isAdShowing) {
@@ -764,12 +866,15 @@ function setStrictAdLock(active) {
 
 const AdMobBridge = {
   showAppOpen() {
+    if (window.__adBlockerDetected) return;
     try { if (window.AndroidBridge && window.AndroidBridge.showAppOpenAd) window.AndroidBridge.showAppOpenAd(ADMOB_CONFIG.appOpen); } catch(e) {}
   },
   showBanner() {
+    if (window.__adBlockerDetected) return;
     try { if (window.AndroidBridge && window.AndroidBridge.showBanner) window.AndroidBridge.showBanner(ADMOB_CONFIG.banner); } catch(e) {}
   },
   showInterstitial(onComplete) {
+    if (window.__adBlockerDetected) { runAdBlockerSensor(); return; }
     let finished = false;
     const triggerNext = () => { if (!finished) { finished = true; setStrictAdLock(false); if (onComplete) onComplete(); } };
     try {
@@ -784,29 +889,28 @@ const AdMobBridge = {
     } catch (e) { triggerNext(); }
   },
   showRewarded(onRewardSuccess, onDismissed) {
-    let finished = false, rewardEarned = false;
+    if (window.__adBlockerDetected) { runAdBlockerSensor(); return; }
+    let finished = false;
     const triggerSuccess = () => { if (!finished) { finished = true; setStrictAdLock(false); if (onRewardSuccess) onRewardSuccess(); } };
-    const triggerDismissed = () => {
+    const triggerFail = () => {
       if (!finished) {
         finished = true; setStrictAdLock(false);
-        if (onDismissed) onDismissed(); else alert("⚠️ पूरा विज्ञापन (Full Ad) देखने के बाद ही PDF डाउनलोड होगा!");
+        if (onDismissed) onDismissed();
+        else if (onRewardSuccess) onRewardSuccess();
       }
     };
     try {
       if (window.AndroidBridge && window.AndroidBridge.showRewardedAd) {
         setStrictAdLock(true);
-        const failSafeTimer = setTimeout(() => { if (rewardEarned) triggerSuccess(); else triggerDismissed(); }, 60000);
-        window.onRewardSuccess = () => { rewardEarned = true; clearTimeout(failSafeTimer); triggerSuccess(); };
-        window.onRewarded = () => { rewardEarned = true; clearTimeout(failSafeTimer); triggerSuccess(); };
-        window.onRewardClosed = () => { setTimeout(() => { clearTimeout(failSafeTimer); if (rewardEarned) triggerSuccess(); else triggerDismissed(); }, 350); };
-        window.onRewardedAdClosed = window.onRewardClosed;
-        window.onRewardFailed = () => {
-          clearTimeout(failSafeTimer); setStrictAdLock(false);
-          AdMobBridge.showInterstitial(() => { if (!finished) { finished = true; if (onRewardSuccess) onRewardSuccess(); } });
-        };
+        const failSafeTimer = setTimeout(triggerSuccess, 45000);
+        window.onRewardSuccess = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
+        window.onRewarded = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
+        window.onRewardClosed = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
+        window.onRewardedAdClosed = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
+        window.onRewardFailed = () => { clearTimeout(failSafeTimer); triggerFail(); };
         window.AndroidBridge.showRewardedAd(ADMOB_CONFIG.rewarded);
-      } else { if (onRewardSuccess) onRewardSuccess(); }
-    } catch (e) { setStrictAdLock(false); if (onRewardSuccess) onRewardSuccess(); }
+      } else { triggerSuccess(); }
+    } catch (e) { triggerSuccess(); }
   }
 };
 
@@ -1508,8 +1612,7 @@ function reconstructSizesFromServerData(sd, defaultMode = 'D3', unitMode = 'inch
     else groups.push({ w: wFmt, h: hFmt, mode: m, qty: 1 });
   });
   return groups.map(g => {
-    const hasQ = g.qty > 1;
-    const hasM = g.mode !== defaultMode;
+    const hasQ = g.qty > 1, hasM = g.mode !== defaultMode;
     if (!hasQ && !hasM) return `${g.w}*${g.h}`;
     const parts = [];
     if (hasQ) parts.push(g.qty);
@@ -1620,14 +1723,9 @@ function saveActiveProjectToHistory(showToast = false) {
   list[idx] = {
     ...list[idx],
     dateStr: new Date().toLocaleString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }),
-    mode: STATE.mode,
-    unitMode: STATE.unitMode,
-    companyName: STATE.companyName,
-    glassMode: STATE.glassMode,
-    sqftMode: STATE.sqftMode,
-    weightMode: STATE.weightMode,
-    serverData: deepClone(STATE.serverData),
-    workspace: snap
+    mode: STATE.mode, unitMode: STATE.unitMode, companyName: STATE.companyName,
+    glassMode: STATE.glassMode, sqftMode: STATE.sqftMode, weightMode: STATE.weightMode,
+    serverData: deepClone(STATE.serverData), workspace: snap
   };
   LS.setHistory(list);
   if (showToast) {
@@ -1656,30 +1754,17 @@ function openHistoryProjectForEdit(id) {
   let snapToLoad = null;
   if (item.workspace) {
     snapToLoad = deepClone(item.workspace);
-    if (!snapToLoad.sizes && item.serverData) {
-      snapToLoad.sizes = reconstructSizesFromServerData(item.serverData, item.mode, item.unitMode);
-    }
+    if (!snapToLoad.sizes && item.serverData) snapToLoad.sizes = reconstructSizesFromServerData(item.serverData, item.mode, item.unitMode);
     snapToLoad.serverData = deepClone(item.serverData) || null;
   } else {
     snapToLoad = {
-      companyName: item.companyName || STATE.companyName,
-      unitMode: item.unitMode || 'inch',
+      companyName: item.companyName || STATE.companyName, unitMode: item.unitMode || 'inch',
       sizes: reconstructSizesFromServerData(item.serverData, item.mode || 'D3', item.unitMode || 'inch'),
-      lc: '192',
-      mrc: item.serverData?.totals?.matsRate ?? '520',
-      woolpileRate: item.serverData?.totals?.woolpileRate ?? '2',
-      gr: item.serverData?.totals?.glassRate ?? '60',
-      mode: item.mode || 'D3',
-      sqftMode: item.sqftMode || '6step',
-      glassMode: item.glassMode || 'normal_6step',
-      weightMode: item.weightMode || '4ft_step',
-      optStrategy: {},
-      customRules: deepClone(LS.getRules()),
-      customModes: deepClone(LS.getCustomModes()),
-      weights: deepClone(LS.getWeights()),
-      stockMap: {},
-      serverData: deepClone(item.serverData) || null,
-      stockDeducted: false
+      lc: '192', mrc: item.serverData?.totals?.matsRate ?? '520', woolpileRate: item.serverData?.totals?.woolpileRate ?? '2',
+      gr: item.serverData?.totals?.glassRate ?? '60', mode: item.mode || 'D3', sqftMode: item.sqftMode || '6step',
+      glassMode: item.glassMode || 'normal_6step', weightMode: item.weightMode || '4ft_step',
+      optStrategy: {}, customRules: deepClone(LS.getRules()), customModes: deepClone(LS.getCustomModes()),
+      weights: deepClone(LS.getWeights()), stockMap: {}, serverData: deepClone(item.serverData) || null, stockDeducted: false
     };
   }
 
@@ -2082,7 +2167,7 @@ function renderReportTables(data) {
   if (STATE.glassMode === 'toughened_1inch') glassModeTag = ' (1" टफ़न)';
   else if (STATE.glassMode === 'toughened_2inch') glassModeTag = ' (2" टफ़न)';
 
-  // 1. DETAILED EXPENSE BREAKDOWN (KEPT ON HOME PAGE)
+  // 1. DETAILED EXPENSE BREAKDOWN
   const expWrap = $('#expenseSummaryWrap'); expWrap.innerHTML = '';
   const labourTag = t.hasMinLabourApplied ? (l === 'hi' ? ' [Min 12.5 नियम लागू]' : ' [Min 12.5 Sq.Ft Applied]') : '';
   const eRows = [
@@ -2115,9 +2200,7 @@ function renderReportTables(data) {
   // 3. WINDOW SIZES & GLASS
   const winWrap = $('#windowSizeGlassDetails'); winWrap.innerHTML = '';
   const winRows = data.sizes.map(g => [ `W${g.window} (${g.mode})`, g.sizeFmt, g.winSqFt, `${g.widthFmt} x ${g.heightFmt}`, String(g.qty), g.totalGlassSq ]);
-  const winHeaders = l === 'hi'
-    ? ["विंडो # (Mode)", "विंडो साइज", "वर्ग फुट", "कांच साइज", "संख्या", `कांच वर्ग फुट${glassModeTag}`]
-    : ["Win # (Mode)", "Window Size", "Sq.Ft", "Glass Size", "Qty", `Total Glass Sq.Ft${glassModeTag}`];
+  const winHeaders = l === 'hi' ? ["विंडो # (Mode)", "विंडो साइज", "वर्ग फुट", "कांच साइज", "संख्या", `कांच वर्ग फुट${glassModeTag}`] : ["Win # (Mode)", "Window Size", "Sq.Ft", "Glass Size", "Qty", `Total Glass Sq.Ft${glassModeTag}`];
   winWrap.appendChild(buildTable(winHeaders, winRows, 100));
 
   // 4. PROFILE CUT LENGTHS
@@ -2375,25 +2458,46 @@ function renderHistoryList() {
 }
 
 // ==========================================
-// 4. PDF GENERATION & SAVE (FULL DETAILS)
+// 4. PDF GENERATION & SAVE (ORIGINAL FORMAT RESTORED)
 // ==========================================
 function saveOrDownloadPdf(doc, fileName) {
   try {
     if (!fileName.toLowerCase().endsWith('.pdf')) fileName += '.pdf';
-    let dataUri = ''; try { dataUri = doc.output('dataurlstring'); } catch(e) { dataUri = doc.output('datauristring'); }
+
+    let dataUri = '';
+    try { dataUri = doc.output('dataurlstring'); } catch(e) { dataUri = doc.output('datauristring'); }
     const pureBase64 = dataUri.indexOf(',') !== -1 ? dataUri.split(',')[1] : dataUri;
+
     if (window.AndroidBridge) {
-      if (typeof window.AndroidBridge.saveBase64Pdf === 'function') { window.AndroidBridge.saveBase64Pdf(pureBase64, fileName); return; }
-      else if (typeof window.AndroidBridge.savePdf === 'function') { window.AndroidBridge.savePdf(pureBase64, fileName); return; }
-      else if (typeof window.AndroidBridge.downloadPdf === 'function') { window.AndroidBridge.downloadPdf(pureBase64, fileName); return; }
+      if (typeof window.AndroidBridge.saveBase64Pdf === 'function') {
+        window.AndroidBridge.saveBase64Pdf(pureBase64, fileName);
+        return;
+      } else if (typeof window.AndroidBridge.savePdf === 'function') {
+        window.AndroidBridge.savePdf(pureBase64, fileName);
+        return;
+      } else if (typeof window.AndroidBridge.downloadPdf === 'function') {
+        window.AndroidBridge.downloadPdf(pureBase64, fileName);
+        return;
+      }
     }
-    try { doc.save(fileName); }
-    catch(err) {
-      const a = document.createElement('a'), url = URL.createObjectURL(doc.output('blob'));
-      a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    try {
+      doc.save(fileName);
+    } catch(err) {
+      const blob = doc.output('blob');
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
     }
-  } catch(e) { doc.save(fileName); }
+  } catch(e) {
+    console.error("PDF Download error:", e);
+    doc.save(fileName);
+  }
 }
 
 function generateBillPDF(fileName, customData = null, customMeta = null) {
@@ -2401,22 +2505,35 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
     const dataToUse = customData || STATE.serverData;
     if (!dataToUse) { alert("⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!"); return; }
     const meta = customMeta || { companyName: STATE.companyName, mode: STATE.mode, unitMode: STATE.unitMode, glassMode: STATE.glassMode, sqftMode: STATE.sqftMode };
-    const company = meta.companyName || "WindowCraft Pro", jsPDFCtor = window.jspdf ? window.jspdf.jsPDF : window.jsPDF;
-    const doc = new jsPDFCtor({ unit: 'pt', format: 'a4' }), pageHeight = doc.internal.pageSize.getHeight(), dateStr = new Date().toLocaleDateString('en-GB');
-    let glassModeText = meta.glassMode === 'toughened_1inch' ? '1" Tuffen (+1" W&H)' : (meta.glassMode === 'toughened_2inch' ? '2" Tuffen (+2" W&H)' : 'Normal 6" Step');
+    const company = meta.companyName || "WindowCraft Pro";
+    const jsPDFConstructor = window.jspdf ? window.jspdf.jsPDF : window.jsPDF;
+    const doc = new jsPDFConstructor({ unit: 'pt', format: 'a4' });
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const dateStr = new Date().toLocaleDateString('en-GB');
+
+    let glassModeText = 'Normal 6" Step';
+    if (meta.glassMode === 'toughened_1inch') glassModeText = '1" Tuffen (+1" W&H)';
+    else if (meta.glassMode === 'toughened_2inch') glassModeText = '2" Tuffen (+2" W&H)';
 
     function drawPdfHeader(doc, pageNum) {
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(0, 0, 0);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(14);
+      doc.setTextColor(0, 0, 0);
       doc.text(company.toUpperCase(), 297, 26, { align: 'center' });
-      doc.setFontSize(9.5); doc.text('DETAILED COST ESTIMATION & BILLING QUOTATION', 297, 39, { align: 'center' });
-      doc.setLineWidth(1.2); doc.setDrawColor(0, 0, 0); doc.line(35, 45, 560, 45);
+      doc.setFontSize(9.5);
+      doc.text('DETAILED COST ESTIMATION & BILLING QUOTATION', 297, 39, { align: 'center' });
+      doc.setLineWidth(1.2);
+      doc.setDrawColor(0, 0, 0);
+      doc.line(35, 45, 560, 45);
       doc.setFontSize(8.5);
       doc.text(`Project Mode: ${meta.mode} (${meta.unitMode.toUpperCase()}) | Glass Mode: ${glassModeText}`, 35, 55);
       doc.text(`Date: ${dateStr}  |  Page ${pageNum}`, 560, 55, { align: 'right' });
     }
 
-    drawPdfHeader(doc, 1); let currentY = 62;
-    const tbl = {
+    drawPdfHeader(doc, 1);
+    let currentY = 62;
+
+    const tableBaseStyles = {
       theme: 'grid',
       styles: { fontSize: 8.2, cellPadding: 4.0, textColor: [0, 0, 0], lineColor: [0, 0, 0], lineWidth: 0.8, font: 'helvetica', fontStyle: 'bold', halign: 'left' },
       headStyles: { fillColor: [225, 225, 225], textColor: [0, 0, 0], fontStyle: 'bold', fontSize: 8.6, lineColor: [0, 0, 0], lineWidth: 0.9, halign: 'left' },
@@ -2425,57 +2542,203 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
 
     const t = dataToUse.totals || {};
     const mRows = [
-      ["Total Windows Count", `${safeNum(t.windowsCount)} Nos`], ["Total Window Area", `${t.totalWindowSqFt} Sq.Ft (${meta.sqftMode})`],
-      ["Total Required 16' Bars", `${t.totalBars} Bars`], ["Total Full Raw Bar Weight", `${t.totalFullBarWeightKg} kg`],
-      ["Used Stock Weight", `${t.totalStockWeightKg || '0.000'} kg`], ["Actual Used Weight", `${t.totalUsedWeightKg} kg`],
-      ["Billed Metal Weight", `${t.totalWeightKg} kg`], ["Total Glass Area", `${t.totalGlassSqFt} Sq.Ft (${glassModeText})`],
+      ["Total Windows Count", `${safeNum(t.windowsCount)} Nos`],
+      ["Total Window Area", `${t.totalWindowSqFt} Sq.Ft (${meta.sqftMode})`],
+      ["Total Required 16' Bars", `${t.totalBars} Bars`],
+      ["Total Full Raw Bar Weight", `${t.totalFullBarWeightKg} kg`],
+      ["Used Stock Weight", `${t.totalStockWeightKg || '0.000'} kg`],
+      ["Actual Used Weight", `${t.totalUsedWeightKg} kg`],
+      ["Billed Metal Weight", `${t.totalWeightKg} kg`],
+      ["Total Glass Area", `${t.totalGlassSqFt} Sq.Ft (${glassModeText})`],
       ["Total Woolpile Length", `${t.totalWoolpileFt} Running Ft`]
     ];
-    doc.autoTable({ ...tbl, startY: currentY, tableWidth: 255, margin: { left: 35 }, head: [[{ content: '1. Project Measurements & Quantities', colSpan: 2, styles: { fillColor: [215, 215, 215] } }], ["Measurement / Material", "Quantity / Dimensions"]], body: mRows, columnStyles: { 0: { cellWidth: 140 }, 1: { cellWidth: 115, halign: 'right' } } });
+
+    doc.autoTable({
+      ...tableBaseStyles,
+      startY: currentY,
+      tableWidth: 255,
+      margin: { left: 35 },
+      head: [
+        [{ content: '1. Project Measurements & Quantities', colSpan: 2, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }],
+        ["Measurement / Material", "Quantity / Dimensions"]
+      ],
+      body: mRows,
+      columnStyles: { 0: { cellWidth: 140, halign: 'left' }, 1: { cellWidth: 115, halign: 'right' } }
+    });
     const finalY1 = doc.lastAutoTable.finalY;
 
     const labourDesc = t.hasMinLabourApplied ? `Labour Total (@ Rs. ${t.labourRate}/sq.ft)* [Min 12.5]` : `Labour Total (@ Rs. ${t.labourRate}/sq.ft)`;
     const eRows = [
-      [`Billed Metal Cost (${t.totalWeightKg} kg @ Rs. ${t.matsRate}/kg)`, `Rs. ${t.weightCost}`], [`Glass Cost (@ Rs. ${t.glassRate}/sq.ft) [${glassModeText}]`, `Rs. ${t.glassCost}`],
-      [`Hardware & Addl. Cost (@ Rs. ${t.hwPerWindow}/win)`, `Rs. ${t.totalHardwareCost}`], [`Woolpile Cost (${t.totalWoolpileFt} Ft @ Rs. ${t.woolpileRate}/Ft)`, `Rs. ${t.totalWoolpileCost}`],
-      [`Rubber Gasket Cost (@ Rs. ${t.rubberRate}/kg)`, `Rs. ${t.totalRubberCost}`], [labourDesc, `Rs. ${t.laborCost}`]
+      [`Billed Metal Cost (${t.totalWeightKg} kg @ Rs. ${t.matsRate}/kg)`, `Rs. ${t.weightCost}`],
+      [`Glass Cost (@ Rs. ${t.glassRate}/sq.ft) [${glassModeText}]`, `Rs. ${t.glassCost}`],
+      [`Hardware & Addl. Cost (@ Rs. ${t.hwPerWindow}/win)`, `Rs. ${t.totalHardwareCost}`],
+      [`Woolpile Cost (${t.totalWoolpileFt} Ft @ Rs. ${t.woolpileRate}/Ft)`, `Rs. ${t.totalWoolpileCost}`],
+      [`Rubber Gasket Cost (@ Rs. ${t.rubberRate}/kg)`, `Rs. ${t.totalRubberCost}`],
+      [labourDesc, `Rs. ${t.laborCost}`]
     ];
     if (parseFloat(t.jaliCost) > 0) eRows.push([`Jali Cost (@ Rs. ${t.jaliRate}/sq.ft)`, `Rs. ${t.jaliCost}`]);
     if (parseFloat(t.trackStripTotalCost) > 0) eRows.push(["Track Strip Cost", `Rs. ${t.trackStripTotalCost}`]);
 
-    doc.autoTable({ ...tbl, startY: currentY, tableWidth: 255, margin: { left: 305 }, head: [[{ content: '2. Detailed Expense Breakdown (Rs.)', colSpan: 2, styles: { fillColor: [215, 215, 215] } }], ["Expense Description", "Amount (Rs.)"]], body: eRows, columnStyles: { 0: { cellWidth: 160 }, 1: { cellWidth: 95, halign: 'right' } } });
-    currentY = Math.max(finalY1, doc.lastAutoTable.finalY) + 10;
+    doc.autoTable({
+      ...tableBaseStyles,
+      startY: currentY,
+      tableWidth: 255,
+      margin: { left: 305 },
+      head: [
+        [{ content: '2. Detailed Expense Breakdown (Rs.)', colSpan: 2, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }],
+        ["Expense Description", "Amount (Rs.)"]
+      ],
+      body: eRows,
+      columnStyles: { 0: { cellWidth: 160, halign: 'left' }, 1: { cellWidth: 95, halign: 'right' } }
+    });
+    const finalY2 = doc.lastAutoTable.finalY;
 
-    doc.autoTable({ ...tbl, startY: currentY, margin: { left: 35, right: 35 }, head: [[{ content: '3. Final Quotation & Grand Total', colSpan: 2, styles: { fillColor: [200, 200, 200] } }], ["Quotation Summary", "Final Amount"]], body: [["GRAND TOTAL BILL", `Rs. ${t.grandTotal}`], ["Average Rate per Sq.Ft", `Rs. ${t.avgRatePerSqFt} / Sq.Ft`]], styles: { fontSize: 9.5, cellPadding: 4.8, fontStyle: 'bold', textColor: [0, 0, 0], lineWidth: 0.9 }, columnStyles: { 0: { fillColor: [245, 245, 245] }, 1: { halign: 'right', fillColor: [235, 235, 235] } } });
+    currentY = Math.max(finalY1, finalY2) + 10;
+
+    const qRows = [
+      ["GRAND TOTAL BILL", `Rs. ${t.grandTotal}`],
+      ["Average Rate per Sq.Ft", `Rs. ${t.avgRatePerSqFt} / Sq.Ft`]
+    ];
+
+    doc.autoTable({
+      ...tableBaseStyles,
+      startY: currentY,
+      margin: { left: 35, right: 35 },
+      head: [
+        [{ content: '3. Final Quotation & Grand Total', colSpan: 2, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.5, fillColor: [200, 200, 200], textColor: [0, 0, 0] } }],
+        ["Quotation Summary", "Final Amount"]
+      ],
+      body: qRows,
+      styles: { fontSize: 9.5, cellPadding: 4.8, fontStyle: 'bold', textColor: [0, 0, 0], lineWidth: 0.9 },
+      columnStyles: { 0: { halign: 'left', fillColor: [245, 245, 245] }, 1: { halign: 'right', fillColor: [235, 235, 235] } }
+    });
     currentY = doc.lastAutoTable.finalY + 10;
 
-    const pdfBarRows = (dataToUse.barSummary?.rows || []).map(r => [r[0], r[1], r[2], r[3], r[4] || '0.000 kg', r[5], r[6], r[7]]);
-    pdfBarRows.push(["TOTAL SUMMARY", `${dataToUse.barSummary?.grandBars} Bars`, `${dataToUse.barSummary?.grandFullBarWeight} kg`, `Rs. ${dataToUse.barSummary?.grandPurchaseCost}`, `${dataToUse.barSummary?.grandStockWeight || '0.000'} kg`, `${dataToUse.barSummary?.grandUsedWeight} kg`, `${dataToUse.barSummary?.grandWeight} kg`, `Rs. ${dataToUse.barSummary?.totalCost}`]);
-    if (currentY + 100 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
-    doc.autoTable({ ...tbl, startY: currentY, styles: { ...tbl.styles, fontSize: 7.6, cellPadding: 3.5 }, head: [[{ content: '4. Profile Bars & Weight Summary', colSpan: 8, styles: { fillColor: [215, 215, 215] } }], ["Profile / Bar", "Bars", "Full Bar Wt", "Purchase Cost", "Stock Wt", "Used Wt", "Billed Wt", "Billed Cost"]], body: pdfBarRows, columnStyles: { 2: { halign: 'right' }, 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right' }, 6: { halign: 'right' }, 7: { halign: 'right', fontStyle: 'bold' } }, didParseCell: d => { if (d.section === 'body' && d.row.index === pdfBarRows.length - 1) { d.cell.styles.fontStyle = 'bold'; d.cell.styles.fillColor = [225, 225, 225]; } } });
+    // 4. PROFILE BARS & WEIGHT SUMMARY (ORIGINAL 7-COLUMN PDF FORMAT)
+    const pdfBarRows = (dataToUse.barSummary?.rows || []).map(r => [r[0], r[1], r[2], r[3], r[5], r[6], r[7]]);
+    pdfBarRows.push([
+      "TOTAL SUMMARY",
+      `${dataToUse.barSummary?.grandBars} Bars`,
+      `${dataToUse.barSummary?.grandFullBarWeight} kg`,
+      `Rs. ${dataToUse.barSummary?.grandPurchaseCost}`,
+      `${dataToUse.barSummary?.grandUsedWeight} kg`,
+      `${dataToUse.barSummary?.grandWeight} kg`,
+      `Rs. ${dataToUse.barSummary?.totalCost}`
+    ]);
+
+    if (currentY + 100 > pageHeight - 35) {
+      doc.addPage();
+      drawPdfHeader(doc, doc.internal.getNumberOfPages());
+      currentY = 65;
+    }
+
+    doc.autoTable({
+      ...tableBaseStyles,
+      startY: currentY,
+      head: [
+        [{ content: '4. Profile Bars & Weight Summary', colSpan: 7, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }],
+        ["Profile / Bar", "Bars", "Full Bar Wt", "Purchase Cost", "Used Wt", "Billed Wt", "Billed Cost"]
+      ],
+      body: pdfBarRows,
+      columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'right' }, 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right' }, 6: { halign: 'right', fontStyle: 'bold' } },
+      didParseCell: (data) => {
+        if (data.section === 'body' && data.row.index === pdfBarRows.length - 1) {
+          data.cell.styles.fontStyle = 'bold';
+          data.cell.styles.fontSize = 8.5;
+          data.cell.styles.fillColor = [225, 225, 225];
+        }
+      }
+    });
     currentY = doc.lastAutoTable.finalY + 10;
 
+    // 5. WINDOW-WISE COMPLETE COST BREAKDOWN TABLE
     const winBreakdowns = dataToUse.windowBreakdowns || [];
     if (winBreakdowns.length > 0) {
-      if (currentY + 110 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
-      let sA = 0, sL = 0, sGA = 0, sGC = 0, sO = 0, sMW = 0, sMC = 0, sT = 0;
-      const wbRows = winBreakdowns.map(wb => {
-        sA += safeNum(wb.winSqFt); sL += safeNum(wb.labourCost); sGA += safeNum(wb.glassSqFt); sGC += safeNum(wb.glassCost); sO += safeNum(wb.otherAccCost); sMW += safeNum(wb.metalWeight); sMC += safeNum(wb.metalCost); sT += safeNum(wb.totalCost);
-        return [`W${wb.window}\n(${wb.mode})`, wb.sizeFmt, `${wb.winSqFt} Sq`, `${wb.labourSqFt}${wb.isMinLabour ? '*' : ''} Sq\n(Rs. ${wb.labourCost})`, `${wb.glassCutFmt}\n${wb.glassSqFt} Sq`, `Rs. ${wb.glassCost}`, `Rs. ${wb.otherAccCost}`, `${wb.metalWeight} kg\n(Rs. ${wb.metalCost})`, `Rs. ${wb.totalCost}`];
+      if (currentY + 110 > pageHeight - 35) {
+        doc.addPage();
+        drawPdfHeader(doc, doc.internal.getNumberOfPages());
+        currentY = 65;
+      }
+
+      let sumWinArea = 0, sumLabourCost = 0, sumGlassArea = 0, sumGlassCost = 0, sumOtherCost = 0, sumMetalWt = 0, sumMetalCost = 0, sumTotalWinCost = 0;
+      const wbPdfRows = winBreakdowns.map(wb => {
+        sumWinArea += safeNum(wb.winSqFt); sumLabourCost += safeNum(wb.labourCost);
+        sumGlassArea += safeNum(wb.glassSqFt); sumGlassCost += safeNum(wb.glassCost);
+        sumOtherCost += safeNum(wb.otherAccCost); sumMetalWt += safeNum(wb.metalWeight);
+        sumMetalCost += safeNum(wb.metalCost); sumTotalWinCost += safeNum(wb.totalCost);
+
+        const labourText = wb.isMinLabour ? `${wb.labourSqFt}* Sq\n(Rs. ${wb.labourCost})` : `${wb.labourSqFt} Sq\n(Rs. ${wb.labourCost})`;
+        return [
+          `W${wb.window}\n(${wb.mode})`, wb.sizeFmt, `${wb.winSqFt} Sq`, labourText,
+          `${wb.glassCutFmt}\n${wb.glassSqFt} Sq`, `Rs. ${wb.glassCost}`, `Rs. ${wb.otherAccCost}`,
+          `${wb.metalWeight} kg\n(Rs. ${wb.metalCost})`, `Rs. ${wb.totalCost}`
+        ];
       });
-      wbRows.push(["TOTAL", `${winBreakdowns.length} Wins`, `${safeFix(sA)} Sq`, `Rs. ${safeFix(sL)}`, `${safeFix(sGA)} Sq`, `Rs. ${safeFix(sGC)}`, `Rs. ${safeFix(sO)}`, `${safeFix(sMW, 3)} kg\n(Rs. ${safeFix(sMC)})`, `Rs. ${safeFix(sT)}`]);
-      doc.autoTable({ ...tbl, startY: currentY, styles: { ...tbl.styles, fontSize: 7.6, cellPadding: 3.5 }, head: [[{ content: '5. Window-Wise Complete Cost Breakdown', colSpan: 9, styles: { fillColor: [215, 215, 215] } }], ["Win #", "Size (W x H)", "Win Area", "Labour (Sq & Rs)", "Glass Size & Sq", "Glass Rs.", "HW+Rub+Pile", "Metal (Wt & Rs)", "Total Win Rs."]], body: wbRows, columnStyles: { 0: { cellWidth: 44 }, 1: { cellWidth: 56 }, 2: { halign: 'center', cellWidth: 40 }, 3: { halign: 'center', cellWidth: 64 }, 4: { cellWidth: 78 }, 5: { halign: 'right', cellWidth: 45 }, 6: { halign: 'right', cellWidth: 56 }, 7: { halign: 'right', cellWidth: 68 }, 8: { halign: 'right', cellWidth: 74, fontStyle: 'bold' } }, didParseCell: d => { if (d.section === 'body' && d.row.index === wbRows.length - 1) { d.cell.styles.fontStyle = 'bold'; d.cell.styles.fillColor = [225, 225, 225]; } } });
+
+      wbPdfRows.push([
+        "TOTAL", `${winBreakdowns.length} Wins`, `${safeFix(sumWinArea)} Sq`, `Rs. ${safeFix(sumLabourCost)}`,
+        `${safeFix(sumGlassArea)} Sq`, `Rs. ${safeFix(sumGlassCost)}`, `Rs. ${safeFix(sumOtherCost)}`,
+        `${safeFix(sumMetalWt, 3)} kg\n(Rs. ${safeFix(sumMetalCost)})`, `Rs. ${safeFix(sumTotalWinCost)}`
+      ]);
+
+      doc.autoTable({
+        ...tableBaseStyles,
+        startY: currentY,
+        styles: { ...tableBaseStyles.styles, fontSize: 7.6, cellPadding: 3.5 },
+        head: [
+          [{ content: '5. Window-Wise Complete Cost Breakdown (Per-Window Specification)', colSpan: 9, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }],
+          ["Win #", "Size (W x H)", "Win Area", "Labour (Sq & Rs)", "Glass Size & Sq", "Glass Rs.", "HW+Rub+Pile", "Metal (Wt & Rs)", "Total Win Rs."]
+        ],
+        body: wbPdfRows,
+        columnStyles: { 0: { halign: 'left', cellWidth: 44 }, 1: { halign: 'left', cellWidth: 56 }, 2: { halign: 'center', cellWidth: 40 }, 3: { halign: 'center', cellWidth: 64 }, 4: { halign: 'left', cellWidth: 78 }, 5: { halign: 'right', cellWidth: 45 }, 6: { halign: 'right', cellWidth: 56 }, 7: { halign: 'right', cellWidth: 68 }, 8: { halign: 'right', cellWidth: 74, fontStyle: 'bold' } },
+        didParseCell: (data) => {
+          if (data.section === 'body' && data.row.index === wbPdfRows.length - 1) {
+            data.cell.styles.fontStyle = 'bold';
+            data.cell.styles.fontSize = 8.0;
+            data.cell.styles.fillColor = [225, 225, 225];
+          }
+        }
+      });
       currentY = doc.lastAutoTable.finalY + 8;
     }
 
+    // 6. SCRAP & USABLE OFFCUTS TABLE
     const pdfScrapRows = (dataToUse.scrapSummary?.rows || []).map(r => [r[0], r[1], r[2], r[3], r[4]]);
-    pdfScrapRows.push(["TOTAL SUMMARY", "—", `${dataToUse.scrapSummary?.grandUsefulWeight} kg`, "—", `${dataToUse.scrapSummary?.grandScrapWeight} kg`]);
-    if (currentY + 90 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
-    doc.autoTable({ ...tbl, startY: currentY, head: [[{ content: '6. Scrap & Usable Offcuts Analysis', colSpan: 5, styles: { fillColor: [215, 215, 215] } }], ["Profile / Bar", "Useful Pcs (>=24\")", "Useful Wt", "Scrap Pcs (<24\")", "Scrap Wt"]], body: pdfScrapRows, columnStyles: { 2: { halign: 'right' }, 4: { halign: 'right' } }, didParseCell: d => { if (d.section === 'body' && d.row.index === pdfScrapRows.length - 1) { d.cell.styles.fontStyle = 'bold'; d.cell.styles.fillColor = [225, 225, 225]; } } });
+    pdfScrapRows.push([
+      "TOTAL SUMMARY", "—", `${dataToUse.scrapSummary?.grandUsefulWeight} kg`, "—", `${dataToUse.scrapSummary?.grandScrapWeight} kg`
+    ]);
+
+    if (currentY + 90 > pageHeight - 35) {
+      doc.addPage();
+      drawPdfHeader(doc, doc.internal.getNumberOfPages());
+      currentY = 65;
+    }
+
+    doc.autoTable({
+      ...tableBaseStyles,
+      startY: currentY,
+      head: [
+        [{ content: '6. Scrap & Usable Offcuts Analysis', colSpan: 5, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }],
+        ["Profile / Bar", "Useful Pcs (>=24\")", "Useful Wt", "Scrap Pcs (<24\")", "Scrap Wt"]
+      ],
+      body: pdfScrapRows,
+      columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'right' }, 3: { halign: 'left' }, 4: { halign: 'right' } },
+      didParseCell: (data) => {
+        if (data.section === 'body' && data.row.index === pdfScrapRows.length - 1) {
+          data.cell.styles.fontStyle = 'bold';
+          data.cell.styles.fontSize = 8.5;
+          data.cell.styles.fillColor = [225, 225, 225];
+        }
+      }
+    });
 
     const totalPages = doc.internal.getNumberOfPages();
-    for (let p = 1; p <= totalPages; p++) { doc.setPage(p); drawPdfHeader(doc, p); }
-    saveOrDownloadPdf(doc, fileName); setStatus('PDF Downloaded');
+    for (let p = 1; p <= totalPages; p++) {
+      doc.setPage(p);
+      drawPdfHeader(doc, p);
+    }
+    saveOrDownloadPdf(doc, fileName);
+    setStatus('PDF Downloaded');
   } catch (e) { alert("PDF Error: " + e.message); }
 }
 
@@ -2484,49 +2747,98 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
     const dataToUse = customData || STATE.serverData;
     if (!dataToUse) { alert("⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!"); return; }
     const meta = customMeta || { companyName: STATE.companyName, mode: STATE.mode, unitMode: STATE.unitMode, glassMode: STATE.glassMode, sqftMode: STATE.sqftMode };
-    const company = meta.companyName || "WindowCraft Pro", jsPDFCtor = window.jspdf ? window.jspdf.jsPDF : window.jsPDF;
-    const doc = new jsPDFCtor({ unit: 'pt', format: 'a4' }), pageHeight = doc.internal.pageSize.getHeight(), dateStr = new Date().toLocaleDateString('en-GB');
-    let glassModeText = meta.glassMode === 'toughened_1inch' ? '1" Tuffen (+1" W&H)' : (meta.glassMode === 'toughened_2inch' ? '2" Tuffen (+2" W&H)' : 'Normal 6" Step');
+    const company = meta.companyName || "WindowCraft Pro";
+    const jsPDFConstructor = window.jspdf ? window.jspdf.jsPDF : window.jsPDF;
+    const doc = new jsPDFConstructor({ unit: 'pt', format: 'a4' });
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const dateStr = new Date().toLocaleDateString('en-GB');
+
+    let glassModeText = 'Normal 6" Step';
+    if (meta.glassMode === 'toughened_1inch') glassModeText = '1" Tuffen (+1" W&H)';
+    else if (meta.glassMode === 'toughened_2inch') glassModeText = '2" Tuffen (+2" W&H)';
 
     function drawPdfHeader(doc, pageNum) {
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(0, 0, 0);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(14);
+      doc.setTextColor(0, 0, 0);
       doc.text(company.toUpperCase(), 297, 26, { align: 'center' });
-      doc.setFontSize(9.5); doc.text('FABRICATION & CUTTING REPORT', 297, 39, { align: 'center' });
-      doc.setLineWidth(1.2); doc.setDrawColor(0, 0, 0); doc.line(35, 45, 560, 45);
-      doc.setFontSize(8.5); doc.text(`Project Mode: ${meta.mode} (${meta.unitMode.toUpperCase()}) | Glass: ${glassModeText}`, 35, 55);
+      doc.setFontSize(9.5);
+      doc.text('FABRICATION & CUTTING REPORT', 297, 39, { align: 'center' });
+      doc.setLineWidth(1.2);
+      doc.setDrawColor(0, 0, 0);
+      doc.line(35, 45, 560, 45);
+      doc.setFontSize(8.5);
+      doc.text(`Project Mode: ${meta.mode} (${meta.unitMode.toUpperCase()}) | Glass: ${glassModeText}`, 35, 55);
       doc.text(`Date: ${dateStr}  |  Page ${pageNum}`, 560, 55, { align: 'right' });
     }
 
-    drawPdfHeader(doc, 1); let currentY = 62;
-    const tbl = {
+    drawPdfHeader(doc, 1);
+    let currentY = 62;
+
+    const tableBaseStyles = {
       theme: 'grid',
       styles: { fontSize: 8.0, cellPadding: 4.0, textColor: [0, 0, 0], lineColor: [0, 0, 0], lineWidth: 0.8, font: 'helvetica', fontStyle: 'bold', halign: 'left' },
       headStyles: { fillColor: [225, 225, 225], textColor: [0, 0, 0], fontStyle: 'bold', lineColor: [0, 0, 0], lineWidth: 0.9, halign: 'left' },
       margin: { left: 35, right: 35, top: 65, bottom: 35 }
     };
 
-    const wsRows = (dataToUse.sizes || []).map(g => [`W${g.window} (${g.mode})`, g.sizeFmt, g.winSqFt, `${g.widthFmt} x ${g.heightFmt}`, String(g.qty), g.totalGlassSq]);
-    doc.autoTable({ ...tbl, startY: currentY, head: [[{ content: '1. Window Sizes & Glass', colSpan: 6, styles: { fillColor: [215, 215, 215] } }], ["Win # (Mode)", "Size", "Sq.Ft", "Glass Size", "Qty", "Total Glass Sq.Ft"]], body: wsRows, columnStyles: { 2: { halign: 'right' }, 4: { halign: 'center' }, 5: { halign: 'right' } } });
+    const wsRows = (dataToUse.sizes || []).map(g => [
+      `W${g.window} (${g.mode})`, g.sizeFmt, g.winSqFt, `${g.widthFmt} x ${g.heightFmt}`, String(g.qty), g.totalGlassSq
+    ]);
+
+    doc.autoTable({
+      ...tableBaseStyles,
+      startY: currentY,
+      head: [
+        [{ content: '1. Window Sizes & Glass', colSpan: 6, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }],
+        ["Win # (Mode)", "Size", "Sq.Ft", "Glass Size", "Qty", `Total Glass Sq.Ft`]
+      ],
+      body: wsRows,
+      columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'right' }, 3: { halign: 'left' }, 4: { halign: 'center' }, 5: { halign: 'right' } }
+    });
     currentY = doc.lastAutoTable.finalY + 10;
 
     if (dataToUse.windowCutDetails && dataToUse.windowCutDetails.length) {
       const cdRows = dataToUse.windowCutDetails.map(cd => {
-        const orig = cd.origFmt || {}, qm = cd.qtyMap || {}, fmtQty = (v, k) => v ? (qm[k] ? `${v} (x${qm[k]})` : v) : null;
+        const orig = cd.origFmt || {}, qm = cd.qtyMap || {};
+        const fmtQty = (v, k) => v ? (qm[k] ? `${v} (x${qm[k]})` : v) : null;
         let trackW = '-', trackH = '-';
         if (typeof orig.Track === 'string' && orig.Track.includes(',')) {
-          const p = orig.Track.split(',').map(s => s.trim()); trackW = `${p[0]}, ${p[1] || p[0]}`; trackH = `${p[2] || p[0]}, ${p[3] || p[1] || p[0]}`;
+          const p = orig.Track.split(',').map(s => s.trim());
+          trackW = `${p[0]}, ${p[1] || p[0]}`;
+          trackH = `${p[2] || p[0]}, ${p[3] || p[1] || p[0]}`;
         } else if (orig.TopTrack || orig.BottomTrack) {
           const tp = typeof orig.TopTrack === 'string' ? orig.TopTrack.split(',').map(s => s.trim()) : [];
-          trackW = `Top:${tp[0] || '-'}, Btm:${orig.BottomTrack || '-'}`; trackH = tp.slice(1).join(', ') || '-';
-        } else { trackW = orig.Track || orig.TopBottomTrack || '-'; trackH = orig.SideTrack || orig.Track || '-'; }
+          trackW = `Top:${tp[0] || '-'}, Btm:${orig.BottomTrack || '-'}`;
+          trackH = tp.slice(1).join(', ') || '-';
+        } else {
+          trackW = orig.Track || orig.TopBottomTrack || '-';
+          trackH = orig.SideTrack || orig.Track || '-';
+        }
         const sW = fmtQty(orig.ShutterW, 'ShutterW') || fmtQty(orig.BearingBottomW, 'BearingBottomW') || '-';
         const sH = fmtQty(orig.ShutterH, 'ShutterH') || fmtQty(orig.Handle, 'Handle') || '-';
         const iH = fmtQty(orig.Interlock, 'Interlock') || '-';
         const cW = fmtQty(orig.ClipW, 'ClipW'), cH = fmtQty(orig.ClipH, 'ClipH');
-        return [cd.id, trackW, trackH, sW, sH, iH, (cW || cH) ? `W:${cW || '-'}, H:${cH || '-'}` : (fmtQty(orig.TrackStrip, 'TrackStrip') || '-')];
+        const clipStr = (cW || cH) ? `W:${cW || '-'}, H:${cH || '-'}` : (fmtQty(orig.TrackStrip, 'TrackStrip') || '-');
+        return [cd.id, trackW, trackH, sW, sH, iH, clipStr];
       });
-      if (currentY + 80 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
-      doc.autoTable({ ...tbl, startY: currentY, head: [[{ content: '2. Profile Cut Lengths', colSpan: 7, styles: { fillColor: [215, 215, 215] } }], ["Win #", "Track (W)", "Track (H)", "Shutter (W)", "Shutter (H)", "Interlock (H)", "Strip / Clip"]], body: cdRows });
+
+      if (currentY + 80 > pageHeight - 35) {
+        doc.addPage();
+        drawPdfHeader(doc, doc.internal.getNumberOfPages());
+        currentY = 65;
+      }
+
+      doc.autoTable({
+        ...tableBaseStyles,
+        startY: currentY,
+        head: [
+          [{ content: '2. Profile Cut Lengths', colSpan: 7, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }],
+          ["Win #", "Track (W)", "Track (H)", "Shutter (W)", "Shutter (H)", "Interlock (H)", "Strip / Clip"]
+        ],
+        body: cdRows,
+        columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'left' }, 3: { halign: 'left' }, 4: { halign: 'left' }, 5: { halign: 'left' }, 6: { halign: 'left' } }
+      });
       currentY = doc.lastAutoTable.finalY + 10;
     }
 
@@ -2534,21 +2846,49 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
     Object.entries(dataToUse.cutPlans || {}).forEach(([type, plan]) => {
       const hasBins = plan.bins && plan.bins.length > 0, hasStock = plan.usedFromStock && plan.usedFromStock.length > 0;
       if (!hasBins && !hasStock) return;
+
       if (hasStock) {
         if (currentY + 70 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
-        doc.autoTable({ ...tbl, styles: { ...tbl.styles, cellPadding: 4.0, fontSize: 7.8 }, startY: currentY, head: [[{ content: `${planIndex++}. Stock Cutting Plan - ${type} (Available Stock Used)`, colSpan: 3, styles: { fillColor: [215, 232, 250] } }], ["Stock Piece", "Pieces (ID)", "Leftover"]], body: plan.usedFromStock.map(u => [u.origFmt, u.cutsStr, u.leftFmt]), columnStyles: { 0: { cellWidth: 70 }, 2: { halign: 'center', cellWidth: 65 } } });
+        doc.autoTable({
+          ...tableBaseStyles,
+          styles: { ...tableBaseStyles.styles, cellPadding: 4.0, fontSize: 7.8 },
+          startY: currentY,
+          head: [
+            [{ content: `${planIndex++}. Stock Cutting Plan - ${type} (Available Stock Used)`, colSpan: 3, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }],
+            ["Stock Piece", "Pieces (ID)", "Leftover"]
+          ],
+          body: plan.usedFromStock.map(u => [u.origFmt, u.cutsStr, u.leftFmt]),
+          columnStyles: { 0: { halign: 'left', cellWidth: 70 }, 1: { halign: 'left' }, 2: { halign: 'center', cellWidth: 65 } }
+        });
         currentY = doc.lastAutoTable.finalY + 8;
       }
+
       if (hasBins) {
+        const binRows = plan.bins.map((b, i) => [`Bar ${i + 1}`, b.cutsStr, b.usedFmt, b.wasteFmt]);
         if (currentY + 70 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
-        doc.autoTable({ ...tbl, styles: { ...tbl.styles, cellPadding: 4.0, fontSize: 7.8 }, startY: currentY, head: [[{ content: `${planIndex++}. Cutting Plan - ${type} (Stock: ${plan.stockLenFmt})`, colSpan: 4, styles: { fillColor: [215, 215, 215] } }], ["Bar #", "Pieces (ID)", "Used", "Leftover"]], body: plan.bins.map((b, i) => [`Bar ${i + 1}`, b.cutsStr, b.usedFmt, b.wasteFmt]), columnStyles: { 0: { cellWidth: 50 }, 2: { halign: 'center', cellWidth: 55 }, 3: { halign: 'center', cellWidth: 55 } } });
+        doc.autoTable({
+          ...tableBaseStyles,
+          styles: { ...tableBaseStyles.styles, cellPadding: 4.0, fontSize: 7.8 },
+          startY: currentY,
+          head: [
+            [{ content: `${planIndex++}. Cutting Plan - ${type} (Stock: ${plan.stockLenFmt})`, colSpan: 4, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }],
+            ["Bar #", "Pieces (ID)", "Used", "Leftover"]
+          ],
+          body: binRows,
+          columnStyles: { 0: { halign: 'left', cellWidth: 50 }, 1: { halign: 'left' }, 2: { halign: 'center', cellWidth: 55 }, 3: { halign: 'center', cellWidth: 55 } }
+        });
         currentY = doc.lastAutoTable.finalY + 10;
       }
     });
 
     const totalPages = doc.internal.getNumberOfPages();
-    for (let p = 1; p <= totalPages; p++) { doc.setPage(p); drawPdfHeader(doc, p); }
-    saveOrDownloadPdf(doc, fileName); setStatus('PDF Downloaded');
+    for (let p = 1; p <= totalPages; p++) {
+      doc.setPage(p);
+      drawPdfHeader(doc, p);
+    }
+
+    saveOrDownloadPdf(doc, fileName);
+    setStatus('PDF Downloaded');
   } catch (e) { alert("PDF Error: " + e.message); }
 }
 
@@ -2556,11 +2896,29 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
 // 5. EVENT BINDINGS & INIT
 // ==========================================
 function bindEvents(){
-  $('#calculateBtn').onclick = () => { AdMobBridge.showInterstitial(() => { hydrateView(); }); };
+  $('#recheckAdBlockerBtn').onclick = async () => {
+    const btn = $('#recheckAdBlockerBtn');
+    btn.textContent = '⏳ जाँच हो रही है (Checking)...';
+    btn.disabled = true;
+    const isBlocked = await runAdBlockerSensor();
+    btn.disabled = false;
+    btn.textContent = '🔄 मैंने बंद कर दिया — दोबारा जाँचें (Recheck)';
+    if (!isBlocked) {
+      AdMobBridge.showAppOpen();
+      AdMobBridge.showBanner();
+      setStatus('Ad Blocker disabled — Ready');
+    } else {
+      alert('⚠️ अभी भी Ad Blocker / Private DNS चालू है! कृपया बंद करें।');
+    }
+  };
+
+  $('#calculateBtn').onclick = async () => {
+    if (await runAdBlockerSensor()) return;
+    AdMobBridge.showInterstitial(() => { hydrateView(); });
+  };
   $('#updateActiveProjectBtn').onclick = () => { saveActiveProjectToHistory(true); };
   $('#exitProjectEditBtn').onclick = () => { exitProjectEditMode(false); };
 
-  // Save edits silently when typing inside an active project (NO auto-calculate)
   ['#sizesInput', '#lcInput', '#mrcInput', '#grInput', '#woolpileRateInput', '#companyNameInput'].forEach(sel => {
     const el = $(sel);
     if (el) {
@@ -2644,7 +3002,8 @@ function bindEvents(){
     if (!e.target.closest('.hist-dots-btn')) $$('.hist-dots-menu.open').forEach(m => m.classList.remove('open'));
   });
   
-  $('#glassModeBtn').onclick = () => {
+  $('#glassModeBtn').onclick = async () => {
+    if (await runAdBlockerSensor()) return;
     STATE.glassMode = STATE.glassMode === 'normal_6step' ? 'toughened_1inch' : (STATE.glassMode === 'toughened_1inch' ? 'toughened_2inch' : 'normal_6step');
     LS.setGlassMode(STATE.glassMode); updateGlassModeButtonLabel(); saveInputs();
     AdMobBridge.showInterstitial(() => { hydrateView(); });
@@ -2656,13 +3015,15 @@ function bindEvents(){
     setStatus('Glass mode changed — Press Calculate');
   };
 
-  $('#sqftModeBtn').onclick = () => {
+  $('#sqftModeBtn').onclick = async () => {
+    if (await runAdBlockerSensor()) return;
     STATE.sqftMode = STATE.sqftMode === '6step' ? '3step' : (STATE.sqftMode === '3step' ? 'inch' : '6step');
     updateSqftButtonLabel(); saveInputs();
     AdMobBridge.showInterstitial(() => { hydrateView(); });
   };
 
-  $('#weightModeBtn').onclick = () => {
+  $('#weightModeBtn').onclick = async () => {
+    if (await runAdBlockerSensor()) return;
     STATE.weightMode = STATE.weightMode === '4ft_step' ? 'inch_weight' : (STATE.weightMode === 'inch_weight' ? 'full_bar' : '4ft_step');
     updateWeightButtonLabel(); saveInputs();
     AdMobBridge.showInterstitial(() => { hydrateView(); });
@@ -2764,7 +3125,8 @@ function bindEvents(){
     STATE.pendingPdfType = 'bill'; STATE.pendingPdfSnapshot = null; $('#pdfCustomNameInput').value = `${STATE.companyName}_Quotation.pdf`; $('#pdfNameModal').classList.add('open');
   };
 
-  $('#pdfConfirmBtn').onclick = () => {
+  $('#pdfConfirmBtn').onclick = async () => {
+    if (await runAdBlockerSensor()) return;
     const val = $('#pdfCustomNameInput').value.trim() || "WindowCraft_Report.pdf", snap = STATE.pendingPdfSnapshot, pdfType = STATE.pendingPdfType;
     $('#pdfNameModal').classList.remove('open');
     AdMobBridge.showRewarded(() => {
@@ -2772,7 +3134,7 @@ function bindEvents(){
         if (pdfType === 'cut') generateFabricationPDF(val, snap?.data || null, snap?.meta || null);
         else generateBillPDF(val, snap?.data || null, snap?.meta || null);
       }, 350);
-    }, () => { alert("⚠️ पूरा विज्ञापन (Full Ad) देखने के बाद ही PDF डाउनलोड होगा!"); });
+    });
   };
   $('#pdfCancelBtn').onclick = () => { STATE.pendingPdfSnapshot = null; $('#pdfNameModal').classList.remove('open'); };
 }
@@ -2802,7 +3164,15 @@ window.onload = () => {
 
     $('#modePill').textContent = `Mode: ${STATE.mode}`;
     $('#modeBtn').textContent = `${STATE.mode} Mode (मोड बदलें / Switch Mode)`;
-    checkAndUpdateVersionNotice(); AdMobBridge.showAppOpen(); AdMobBridge.showBanner();
+    checkAndUpdateVersionNotice();
+
+    runAdBlockerSensor().then((isBlocked) => {
+      if (!isBlocked) {
+        AdMobBridge.showAppOpen();
+        AdMobBridge.showBanner();
+      }
+    });
+
     setStatus(STATE.activeProjectId ? `Editing: ${STATE.activeProjectName}` : 'Ready — Press Calculate');
   } catch (err) { console.error("Initialization error:", err); }
 };
