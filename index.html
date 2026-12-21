@@ -30,6 +30,7 @@
   --primary:#007aff; --primary-dark:#0a66c2; --secondary:#334155; --danger:#dc2626; --success:#059669;
   --orange:#ea580c; --action-btn-text:#ffffff; --border:#cbd5e1;
   --header-height: 54px; --zoom-bar-height: 40px; --base-font-size: 0.94rem;
+  --ui-zoom: 1;
 }
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent;}
 html, body { margin: 0; padding: 0; min-height: 100%; width: 100%; background: var(--bg); overflow-x: hidden !important; }
@@ -88,7 +89,7 @@ header.top{
 .zoom-badge { background:var(--primary); color:#ffffff; border-radius:999px; padding:2px 9px; font-family:monospace; font-size:0.78rem; min-width:48px; text-align:center; font-weight:800; }
 .zoom-reset-btn { background:#e2e8f0; border:1.5px solid #94a3b8; border-radius:8px; padding:2px 9px; font-size:0.76rem; font-weight:800; cursor:pointer; color:#000000; }
 
-.wrap{ max-width:1180px; width:100%; margin:0 auto; padding:10px 8px; display:flex; flex-direction:column; gap:12px; transform-origin:top center; }
+.wrap{ max-width:1180px; width:100%; margin:0 auto; padding:10px 8px; display:flex; flex-direction:column; gap:12px; zoom:var(--ui-zoom); transform-origin:top center; }
 .left-col, .right-col { width:100%; min-width:0 !important; }
 .card{
   background:var(--surface); border:1.5px solid var(--border); border-radius:16px; padding:14px 12px;
@@ -143,39 +144,13 @@ h3{margin:12px 0 5px;font-size:0.95rem;font-weight:800;color:#000000;padding-bot
 }
 .use-stock-btn.applied { background:#059669; cursor:default; }
 
-/* CUTTING PLAN VISUAL SIZE BAR & PIECE MOVEMENT ANIMATION */
-.cut-bar-visual {
-  width:100%; height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden;
-  display:flex; margin-top:5px; border:1px solid #cbd5e1;
-}
-.cut-seg {
-  height:100%; transition:width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  border-right:1px solid rgba(255,255,255,0.85);
-}
-.cut-seg-waste {
-  height:100%; background:#cbd5e1; flex:1;
-}
-.cut-pieces-wrap { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
-.cut-piece-pill {
-  display:inline-flex; align-items:center; gap:2px; background:#f1f5f9; border:1px solid #cbd5e1;
-  border-radius:6px; padding:2px 6px; font-size:0.78rem; font-weight:800; color:#000000;
-  transition:all 0.35s ease;
-}
-.cut-piece-moved {
-  background:#fef3c7 !important; border:1.5px solid #f59e0b !important; color:#78350f !important;
-  animation:pieceMoveSlide 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.cut-row-moved {
-  animation:rowMoveHighlight 1.6s ease;
-}
-@keyframes pieceMoveSlide {
-  0% { opacity:0; transform:translateX(-16px) scale(0.85); background:#fde047; box-shadow:0 0 12px rgba(245, 158, 11, 0.85); }
-  45% { opacity:1; transform:translateX(3px) scale(1.07); background:#fef08a; box-shadow:0 0 10px rgba(245, 158, 11, 0.65); }
-  100% { opacity:1; transform:translateX(0) scale(1); background:#fef3c7; box-shadow:none; }
-}
-@keyframes rowMoveHighlight {
-  0% { background:#fef9c3 !important; }
-  100% { background:transparent; }
+/* CLEAN CUTTING PLAN PIECES (NO COLORED LINES, NO HIGHLIGHT) */
+.cut-pieces-wrap { display:inline; line-height:1.55; }
+.cut-piece-item { display:inline-block; font-size:0.82rem; font-weight:700; color:#000000; }
+.cut-flying-clone {
+  position:fixed; z-index:9999; pointer-events:none; margin:0;
+  font-size:0.82rem; font-weight:800; color:#000000;
+  background:transparent; border:none; white-space:nowrap;
 }
 
 .history-card {
@@ -298,7 +273,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
 
 .modal{ position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15, 23, 42, 0.58); backdrop-filter:blur(4px); z-index:1000; display:none; justify-content:center; align-items:flex-start; padding:14px 8px; overflow-y:auto; overflow-x:hidden; }
 .modal.open{ display:flex; }
-.box{ background:#ffffff; border-radius:18px; padding:14px 12px; width:100%; max-width:560px; box-shadow:0 20px 45px rgba(15, 23, 42, 0.28); margin:0 auto; color:#000000; }
+.box{ background:#ffffff; border-radius:18px; padding:14px 12px; width:100%; max-width:560px; box-shadow:0 20px 45px rgba(15, 23, 42, 0.28); margin:0 auto; color:#000000; zoom:var(--ui-zoom); transform-origin:top center; }
 .modal h4{ font-size:1.04rem; font-weight:800; color:#000000; margin:0 0 8px; padding-bottom:6px; border-bottom:1.5px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center;}
 
 .wc-card { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; margin-bottom:9px; }
@@ -312,7 +287,6 @@ tr:nth-child(even) td{ background:#f8fafc; }
 .chk-item { font-size:0.84rem; font-weight:700; color:#000000; display:flex; align-items:center; gap:6px; cursor:pointer; }
 .grid-4 { display:grid; grid-template-columns:1.15fr 1fr 1fr 1fr; gap:6px; }
 
-/* APP-THEMED DIALOG ICON */
 .theme-dialog-badge {
   width:46px; height:46px; border-radius:50%; margin:0 auto 10px; display:flex;
   align-items:center; justify-content:center; font-size:1.45rem;
@@ -524,7 +498,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
   </div>
 </main>
 
-<!-- APP-THEMED CUSTOM DIALOG MODAL (REPLACES BROWSER ALERT / CONFIRM) -->
+<!-- APP-THEMED CUSTOM DIALOG MODAL -->
 <div id="appThemeDialogModal" class="modal" style="z-index:2000;">
   <div class="box" style="max-width:400px; text-align:center; padding:18px 14px;">
     <div id="themeDialogBadge" class="theme-dialog-badge info">ℹ️</div>
@@ -915,22 +889,17 @@ const AdMobBridge = {
     if (window.__adBlockerDetected) { runAdBlockerSensor(); return; }
     let finished = false;
     const adStartTime = Date.now();
-    const MIN_AD_VIEW_MS = 4500; // Ad kam se kam 4.5s chalna zaroori hai (Back daba kar turant skip karne par calculate nahi hoga)
+    const MIN_AD_VIEW_MS = 4500;
 
     const triggerSuccess = () => {
-      if (!finished) {
-        finished = true;
-        setStrictAdLock(false);
-        if (onComplete) onComplete();
-      }
+      if (!finished) { finished = true; setStrictAdLock(false); if (onComplete) onComplete(); }
     };
 
     const handleClosedOrDismissed = () => {
       if (finished) return;
       const elapsed = Date.now() - adStartTime;
       if (elapsed < MIN_AD_VIEW_MS) {
-        finished = true;
-        setStrictAdLock(false);
+        finished = true; setStrictAdLock(false);
         if (typeof showThemeAlert === 'function') {
           showThemeAlert('⚠️ विज्ञापन पूरा देखें', 'कृपया पूरा विज्ञापन देखने के बाद ही आगे बढ़ें। Back दबाकर विज्ञापन बंद करने पर हिसाब नहीं निकलेगा।', 'danger');
         }
@@ -942,41 +911,27 @@ const AdMobBridge = {
     try {
       if (window.AndroidBridge && window.AndroidBridge.showInterstitialAd) {
         setStrictAdLock(true);
-        const failSafeTimer = setTimeout(() => {
-          if (!finished) { finished = true; setStrictAdLock(false); }
-        }, 60000);
+        const failSafeTimer = setTimeout(() => { if (!finished) { finished = true; setStrictAdLock(false); } }, 60000);
         window.onInterstitialClosed = () => { clearTimeout(failSafeTimer); handleClosedOrDismissed(); };
         window.onInterstitialDismissed = () => { clearTimeout(failSafeTimer); handleClosedOrDismissed(); };
         window.onInterstitialCompleted = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
         window.onInterstitialFailed = () => {
           clearTimeout(failSafeTimer);
-          const elapsed = Date.now() - adStartTime;
-          if (elapsed < 1200) {
-            // Ad failed to load (e.g. offline/no fill), allow calculation cleanly
-            triggerSuccess();
-          } else {
-            handleClosedOrDismissed();
-          }
+          if ((Date.now() - adStartTime) < 1200) triggerSuccess();
+          else handleClosedOrDismissed();
         };
         window.AndroidBridge.showInterstitialAd(ADMOB_CONFIG.interstitial);
       } else {
         if (onComplete) onComplete();
       }
-    } catch (e) {
-      setStrictAdLock(false);
-      if (onComplete) onComplete();
-    }
+    } catch (e) { setStrictAdLock(false); if (onComplete) onComplete(); }
   },
   showRewarded(onRewardSuccess, onDismissed) {
     if (window.__adBlockerDetected) { runAdBlockerSensor(); return; }
     let finished = false;
     const triggerSuccess = () => { if (!finished) { finished = true; setStrictAdLock(false); if (onRewardSuccess) onRewardSuccess(); } };
     const triggerFail = () => {
-      if (!finished) {
-        finished = true; setStrictAdLock(false);
-        if (onDismissed) onDismissed();
-        else if (onRewardSuccess) onRewardSuccess();
-      }
+      if (!finished) { finished = true; setStrictAdLock(false); if (onDismissed) onDismissed(); else if (onRewardSuccess) onRewardSuccess(); }
     };
     try {
       if (window.AndroidBridge && window.AndroidBridge.showRewardedAd) {
@@ -1346,7 +1301,6 @@ function optimizeMinWaste(cuts, stockLen){
       const newRemInt = targetInt - itemLenInt; bucketBins[newRemInt].push(newBin); updateTree(newRemInt, 1);
     }
   }
-  // Ensure every bar's cuts are strictly sorted descending (biggest first)
   for (let i = 0; i < bins.length; i++) bins[i].cuts.sort((a, b) => b.len - a.len);
   return bins;
 }
@@ -1721,7 +1675,7 @@ const STATE = {
   currentRulesTab: 'D3', currentWeightTab: 'D3', optStrategy: {}, serverData: null, pdfCount: 0,
   pendingPdfType: null, pendingPdfSnapshot: null, stockDeducted: false,
   activeProjectId: null, activeProjectName: '', homeBackup: null,
-  lastMoveSnapshot: null, rolloutAnimId: null,
+  lastFlightSnapshot: null, rolloutAnimId: null,
   lang: LS.getLang(), zoom: LS.getZoom()
 };
 
@@ -1731,7 +1685,7 @@ function setStatus(msg){
   $('#statusPill').textContent = prefix + msg;
 }
 
-// SMOOTH NUMBER ROLLOUT ANIMATION (SLOWER SPEED ~1300ms)
+// SMOOTH NUMBER ROLLOUT ANIMATION (~1350ms)
 function animateNumberRollout(t) {
   if (!t) return;
   if (STATE.rolloutAnimId) cancelAnimationFrame(STATE.rolloutAnimId);
@@ -1741,20 +1695,15 @@ function animateNumberRollout(t) {
   const targetCount = safeNum(t.windowsCount);
   const targetSqFt = safeNum(t.totalWindowSqFt);
 
-  const elTotal = $('#quickGrandTotalVal');
-  const elRate = $('#quickAvgRateVal');
-  const elCount = $('#quickWinCountVal');
-  const elSqFt = $('#quickWinSqFtVal');
-
+  const elTotal = $('#quickGrandTotalVal'), elRate = $('#quickAvgRateVal');
+  const elCount = $('#quickWinCountVal'), elSqFt = $('#quickWinSqFtVal');
   const boxes = ['#quickBoxTotal', '#quickBoxAvg', '#quickBoxCount', '#quickBoxSqFt'];
   boxes.forEach(s => { const b = $(s); if (b) b.classList.add('rolling'); });
 
-  const duration = 1350;
-  const start = performance.now();
-
+  const duration = 1350, start = performance.now();
   function step(now) {
     const rawProgress = Math.min(1, (now - start) / duration);
-    const ease = 1 - Math.pow(1 - rawProgress, 3); // smooth cubic ease-out
+    const ease = 1 - Math.pow(1 - rawProgress, 3);
 
     if (elTotal) elTotal.textContent = `₹ ${(targetTotal * ease).toFixed(2)}`;
     if (elRate) elRate.textContent = `₹ ${(targetRate * ease).toFixed(2)} / Sq.Ft`;
@@ -1973,23 +1922,15 @@ function checkAndUpdateVersionNotice() {
 
 function dismissUpdateNotice() { LS.setAckVersion(APP_VERSION); checkAndUpdateVersionNotice(); $('#updateNoticeModal').classList.remove('open'); }
 
-// ZOOM PERSISTENT & MAX 100% LOCKED (PRESERVED ON APP RESUME)
+// ZOOM APPLIES TO BOTH MAIN PAGE (.wrap) & ALL MODALS (.box) VIA --ui-zoom + PERSISTS ON RESUME
 function applyScreenZoom(scale) {
   const clamped = Math.max(60, Math.min(100, parseInt(scale, 10) || 100));
   STATE.zoom = clamped;
   LS.setZoom(clamped);
   saveInputs();
+  document.documentElement.style.setProperty('--ui-zoom', (clamped / 100));
   if ($('#zoomSlider')) $('#zoomSlider').value = clamped;
   if ($('#zoomBadge')) $('#zoomBadge').textContent = clamped + '%';
-  const wrap = $('#mainAppWrap');
-  if (wrap) {
-    if ('zoom' in wrap.style) {
-      wrap.style.zoom = (clamped / 100);
-    } else {
-      wrap.style.transform = `scale(${clamped / 100})`;
-      wrap.style.width = `${10000 / clamped}%`;
-    }
-  }
 }
 
 document.addEventListener('visibilitychange', () => {
@@ -2290,7 +2231,6 @@ function loadInputs(){
     if (data.weightMode) { STATE.weightMode = data.weightMode; updateWeightButtonLabel(); }
     if (data.optStrategy) STATE.optStrategy = data.optStrategy;
     if (data.lang) { STATE.lang = data.lang; applyLanguageUI(); }
-    // Always prioritize persistent fs_ui_zoom so zoom stays exact
     const savedZoom = localStorage.getItem('fs_ui_zoom') ? LS.getZoom() : (data.zoom ? parseInt(data.zoom, 10) : 100);
     applyScreenZoom(savedZoom);
   } catch(e) {}
@@ -2314,7 +2254,6 @@ function buildTable(headers, rows, maxLimit = 100) {
       if (c === rowData.length - 1 && rowData.length > 2) td.className = 'text-right';
       tr.appendChild(td);
     }
-    if (rowData.__movedRow) tr.classList.add('cut-row-moved');
     frag.appendChild(tr);
   }
   tbody.appendChild(frag); t.appendChild(tbody);
@@ -2354,21 +2293,90 @@ function deductUsedAvailableStock() {
   setStatus('Used Available Stock deducted');
 }
 
-function captureCutPlanSnapshotForType(type) {
-  const prevPlan = STATE.serverData?.cutPlans?.[type];
-  if (!prevPlan || !Array.isArray(prevPlan.bins)) return null;
-  const barByCutKey = {};
-  prevPlan.bins.forEach((b, bIdx) => {
-    (b.cuts || []).forEach(c => {
-      const key = `${c.id}|${c.originalLen}`;
-      if (!barByCutKey[key]) barByCutKey[key] = [];
-      barByCutKey[key].push(bIdx);
-    });
+// CAPTURE OLD POSITIONS BEFORE TOGGLING MIN WASTE / MIN BARS
+function captureCutPlanFlightSnapshot(type) {
+  const sec = document.querySelector(`.cut-plan-sec[data-cut-type="${CSS.escape(type)}"]`);
+  if (!sec) return null;
+  const itemsByKey = {};
+  sec.querySelectorAll('.cut-piece-item').forEach(el => {
+    const key = el.dataset.cutKey;
+    const barIdx = parseInt(el.dataset.barIdx, 10);
+    const rect = el.getBoundingClientRect();
+    if (!itemsByKey[key]) itemsByKey[key] = [];
+    itemsByKey[key].push({ barIdx, left: rect.left, top: rect.top, text: el.textContent });
   });
-  return { type, barByCutKey };
+  return { type, itemsByKey };
 }
 
-const SEG_COLORS = ['#2563eb', '#059669', '#d97706', '#7c3aed', '#0284c7', '#db2777'];
+// FLY MOVED PIECES OUT OF OLD BAR AND INTO NEW BAR (NO HIGHLIGHT)
+function animateMovedCutPieces(flightSnap) {
+  if (!flightSnap) return;
+  const sec = document.querySelector(`.cut-plan-sec[data-cut-type="${CSS.escape(flightSnap.type)}"]`);
+  if (!sec) return;
+  const prevMap = deepClone(flightSnap.itemsByKey) || {};
+  const newEls = Array.from(sec.querySelectorAll('.cut-piece-item'));
+  const toAnimate = [];
+
+  // First pass: match pieces that stayed in the exact same bar so they don't fly unnecessarily
+  const unmatchedNew = [];
+  newEls.forEach(el => {
+    const key = el.dataset.cutKey;
+    const newBarIdx = parseInt(el.dataset.barIdx, 10);
+    const list = prevMap[key];
+    if (Array.isArray(list)) {
+      const sameIdx = list.findIndex(item => item.barIdx === newBarIdx);
+      if (sameIdx !== -1) {
+        list.splice(sameIdx, 1);
+        return;
+      }
+    }
+    unmatchedNew.push(el);
+  });
+
+  // Second pass: remaining pieces changed bars -> fly from old position to new position!
+  unmatchedNew.forEach((el, idx) => {
+    const key = el.dataset.cutKey;
+    const list = prevMap[key];
+    if (!Array.isArray(list) || list.length === 0) return;
+    const oldInfo = list.shift();
+    const newRect = el.getBoundingClientRect();
+    if (Math.abs(newRect.top - oldInfo.top) > 1600) return;
+    toAnimate.push({ el, oldInfo, newRect, idx });
+  });
+
+  toAnimate.forEach(({ el, oldInfo, newRect, idx }) => {
+    el.style.opacity = '0';
+    const clone = document.createElement('span');
+    clone.className = 'cut-flying-clone';
+    clone.textContent = oldInfo.text.replace(/,\s*$/, '');
+    clone.style.left = oldInfo.left + 'px';
+    clone.style.top = oldInfo.top + 'px';
+    document.body.appendChild(clone);
+
+    const dx = newRect.left - oldInfo.left;
+    const dy = newRect.top - oldInfo.top;
+    const popX = (idx % 2 === 0 ? 34 : -34);
+
+    const cleanup = () => {
+      if (clone.parentNode) clone.parentNode.removeChild(clone);
+      el.style.opacity = '1';
+    };
+
+    if (typeof clone.animate === 'function') {
+      const anim = clone.animate([
+        { transform: 'translate(0px, 0px) scale(1)' },
+        { transform: `translate(${popX}px, ${(dy * 0.4).toFixed(1)}px) scale(1.15)` },
+        { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(1)` }
+      ], { duration: 760, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+      anim.onfinish = cleanup;
+      setTimeout(cleanup, 850);
+    } else {
+      clone.style.transition = 'transform 0.72s cubic-bezier(0.22, 1, 0.36, 1)';
+      requestAnimationFrame(() => { clone.style.transform = `translate(${dx}px, ${dy}px)`; });
+      setTimeout(cleanup, 760);
+    }
+  });
+}
 
 function renderReportTables(data, animateRollout = false) {
   if (!data) return;
@@ -2441,7 +2449,7 @@ function renderReportTables(data, animateRollout = false) {
     cutDetailWrap.appendChild(buildTable(cdHeaders, cdRows, 100));
   }
 
-  // 5. CUTTING PLAN + VISUAL SIZE ADJUST BAR + PIECE MOVEMENT EFFECT
+  // 5. CUTTING PLAN (CLEAN TEXT, NO COLORED LINES, FLYING PIECE FLIGHT ON STRATEGY TOGGLE)
   const cutWrap = $('#cutPlan'); cutWrap.innerHTML = '';
   const hasAnyUsedStock = Object.values(data.cutPlans || {}).some(p => p.usedFromStock && p.usedFromStock.length > 0);
   if (hasAnyUsedStock) {
@@ -2455,22 +2463,25 @@ function renderReportTables(data, animateRollout = false) {
     if (useBtn && !STATE.stockDeducted) useBtn.onclick = deductUsedAvailableStock;
   }
 
-  const moveSnap = STATE.lastMoveSnapshot;
-  STATE.lastMoveSnapshot = null;
+  const flightSnap = STATE.lastFlightSnapshot;
+  STATE.lastFlightSnapshot = null;
 
   Object.entries(data.cutPlans).forEach(([type, plan]) => {
     const hasBins = plan.bins && plan.bins.length > 0, hasStock = plan.usedFromStock && plan.usedFromStock.length > 0;
     if (!hasBins && !hasStock) return;
-    const sec = document.createElement('div'); sec.style.marginBottom = '12px';
+    const sec = document.createElement('div');
+    sec.className = 'cut-plan-sec';
+    sec.dataset.cutType = type;
+    sec.style.marginBottom = '12px';
+
     const h = document.createElement('h3');
     const strategy = STATE.optStrategy[type] || 'minWaste';
     h.innerHTML = `<span>${type} — Cutting Plan <small>(Stock: ${plan.stockLenFmt})</small></span>
                    <button class="${strategy === 'minWaste' ? 'toggle-pill active-orange' : 'toggle-pill active-green'}" data-type="${type}" type="button">${strategy === 'minWaste' ? 'Min Waste' : 'Min Bars'}</button>`;
     sec.appendChild(h);
 
-    // WORKING MIN WASTE / MIN BARS TOGGLE WITH PIECE MOVEMENT ANIMATION
     h.querySelector('button').onclick = () => {
-      STATE.lastMoveSnapshot = captureCutPlanSnapshotForType(type);
+      STATE.lastFlightSnapshot = captureCutPlanFlightSnapshot(type);
       STATE.optStrategy[type] = (STATE.optStrategy[type] === 'minBars') ? 'minWaste' : 'minBars';
       hydrateView(false);
     };
@@ -2483,85 +2494,34 @@ function renderReportTables(data, animateRollout = false) {
     }
 
     if (hasBins) {
-      const prevMap = (moveSnap && moveSnap.type === type) ? deepClone(moveSnap.barByCutKey) : null;
-      const stockLenTotal = plan.stockLen || 192;
-
       const binRows = plan.bins.map((b, bIdx) => {
-        const cellDiv = document.createElement('div');
-        const pillsWrap = document.createElement('div');
-        pillsWrap.className = 'cut-pieces-wrap';
-
-        let rowHasMovedPiece = false;
         const cutsArr = Array.isArray(b.cuts) ? b.cuts : [];
-
-        // Visual size adjust bar
-        const visBar = document.createElement('div');
-        visBar.className = 'cut-bar-visual';
+        const wrapSpan = document.createElement('span');
+        wrapSpan.className = 'cut-pieces-wrap';
 
         if (cutsArr.length > 0) {
           cutsArr.forEach((c, cIdx) => {
-            const pill = document.createElement('span');
-            pill.className = 'cut-piece-pill';
-
-            let moved = false;
-            if (prevMap) {
-              const key = `${c.id}|${c.originalLen}`;
-              const oldList = prevMap[key];
-              if (Array.isArray(oldList) && oldList.length > 0) {
-                if (!oldList.includes(bIdx)) {
-                  moved = true;
-                  oldList.shift();
-                } else {
-                  oldList.splice(oldList.indexOf(bIdx), 1);
-                }
-              }
-            }
-
-            if (moved) {
-              pill.classList.add('cut-piece-moved');
-              pill.innerHTML = `${c.label} ⇄`;
-              rowHasMovedPiece = true;
-            } else {
-              pill.textContent = c.label;
-            }
-            pillsWrap.appendChild(pill);
-
-            const seg = document.createElement('div');
-            seg.className = 'cut-seg';
-            seg.style.width = '0%';
-            seg.style.background = SEG_COLORS[cIdx % SEG_COLORS.length];
-            seg.dataset.targetWidth = `${Math.min(100, (c.len / stockLenTotal) * 100).toFixed(2)}%`;
-            visBar.appendChild(seg);
+            const sp = document.createElement('span');
+            sp.className = 'cut-piece-item';
+            sp.dataset.cutKey = `${c.id}|${c.originalLen}`;
+            sp.dataset.barIdx = String(bIdx);
+            sp.textContent = c.label;
+            wrapSpan.appendChild(sp);
+            if (cIdx < cutsArr.length - 1) wrapSpan.appendChild(document.createTextNode(', '));
           });
-
-          const wasteSeg = document.createElement('div');
-          wasteSeg.className = 'cut-seg-waste';
-          visBar.appendChild(wasteSeg);
         } else {
-          pillsWrap.textContent = b.cutsStr;
+          wrapSpan.textContent = b.cutsStr;
         }
-
-        cellDiv.appendChild(pillsWrap);
-        if (cutsArr.length > 0) cellDiv.appendChild(visBar);
-
-        const rowArr = [`Bar ${bIdx + 1}`, cellDiv, b.usedFmt, b.wasteFmt];
-        if (rowHasMovedPiece) rowArr.__movedRow = true;
-        return rowArr;
+        return [`Bar ${bIdx + 1}`, wrapSpan, b.usedFmt, b.wasteFmt];
       });
-
       sec.appendChild(buildTable(["फुल बार #", "टुकड़े नाप और ID (Pieces)", "कुल इस्तेमाल (Used)", "बचा हुआ वेस्टेज (Leftover)"], binRows, 100));
     }
     cutWrap.appendChild(sec);
   });
 
-  // Trigger smooth size-adjust visual bar transition
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      $$('#cutPlan .cut-seg').forEach(seg => {
-        if (seg.dataset.targetWidth) seg.style.width = seg.dataset.targetWidth;
-      });
-    });
-  });
+  if (flightSnap) {
+    requestAnimationFrame(() => animateMovedCutPieces(flightSnap));
+  }
 }
 
 function buildRulesUI(tabMode){
@@ -2902,7 +2862,7 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
     };
 
     const wsRows = (dataToUse.sizes || []).map(g => [ `W${g.window} (${g.mode})`, g.sizeFmt, g.winSqFt, `${g.widthFmt} x ${g.heightFmt}`, String(g.qty), g.totalGlassSq ]);
-    doc.autoTable({ ...tableBaseStyles, startY: currentY, head: [[{ content: '1. Window Sizes & Glass', colSpan: 6, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }], ["Win # (Mode)", "Size", "Sq.Ft", "Glass Size", "Qty", "Total Glass Sq.Ft"]], body: wsRows, columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'right' }, 3: { halign: 'left' }, 4: { halign: 'center' }, 5: { halign: 'right' } } });
+    doc.autoTable({ ...tableBaseStyles, startY: currentY, head: [[{ content: '1. Window Sizes & Glass', colSpan: 6, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }], ["Win # (Mode)", "Size", "Sq.Ft", "Glass Size", "Qty", `Total Glass Sq.Ft`]], body: wsRows, columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'right' }, 3: { halign: 'left' }, 4: { halign: 'center' }, 5: { halign: 'right' } } });
     currentY = doc.lastAutoTable.finalY + 10;
 
     if (dataToUse.windowCutDetails && dataToUse.windowCutDetails.length) {
@@ -3058,7 +3018,6 @@ function bindEvents(){
     if (!e.target.closest('.hist-dots-btn')) $$('.hist-dots-menu.open').forEach(m => m.classList.remove('open'));
   });
   
-  // ADS REMOVED FROM GLASS MODE, SQFT (INCH MODE) & WEIGHT (BUILD BAR) BUTTONS
   $('#glassModeBtn').onclick = () => {
     STATE.glassMode = STATE.glassMode === 'normal_6step' ? 'toughened_1inch' : (STATE.glassMode === 'toughened_1inch' ? 'toughened_2inch' : 'normal_6step');
     LS.setGlassMode(STATE.glassMode); updateGlassModeButtonLabel(); saveInputs();
