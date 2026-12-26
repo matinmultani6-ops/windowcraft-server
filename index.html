@@ -34,7 +34,7 @@
 }
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent;}
 html, body { margin: 0; padding: 0; min-height: 100%; width: 100%; background: var(--bg); overflow-x: hidden !important; }
-body{ color:#000000; font-weight:600; line-height:1.45; padding-top: calc(var(--header-height) + var(--zoom-bar-height)); padding-bottom: 64px; font-size: var(--base-font-size); }
+body{ color:#000000; font-weight:600; line-height:1.45; padding-top: calc(var(--header-height) + var(--zoom-bar-height)); padding-bottom: 76px; font-size: var(--base-font-size); }
 
 header.top{
   position:fixed;top:0;left:0;right:0;height:var(--header-height);z-index:100;padding:4px 10px;text-align:center;
@@ -55,23 +55,6 @@ header.top{
 .logo-icon { width:28px; height:28px; flex-shrink:0; filter:drop-shadow(0 1px 2px rgba(0,0,0,0.18)); }
 .pill, .status{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.22);color:#fff;font-weight:700;font-size:.73rem;margin-left:2px;backdrop-filter:blur(4px);}
 .status { background:#059669; box-shadow:0 1px 3px rgba(5,150,105,0.35); }
-
-.new-update-banner {
-  background:linear-gradient(90deg, #b45309, #dc2626); color:#ffffff; font-weight:700;
-  font-size:0.78rem; padding:6px 10px; text-align:center; display:none; align-items:center;
-  justify-content:center; gap:6px; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.15);
-}
-.new-update-banner.visible { display:flex; }
-.feature-update-badge {
-  background:#ef4444; color:#ffffff; font-size:0.66rem; font-weight:800; padding:2px 7px;
-  border-radius:999px; margin-left:4px; display:inline-flex; align-items:center; gap:2px;
-  animation:pulseGlow 1.8s infinite; vertical-align:middle;
-}
-@keyframes pulseGlow {
-  0% { box-shadow:0 0 0 0 rgba(239, 68, 68, 0.7); }
-  70% { box-shadow:0 0 0 5px rgba(239, 68, 68, 0); }
-  100% { box-shadow:0 0 0 0 rgba(239, 68, 68, 0); }
-}
 
 .zoom-control-bar {
   position:fixed; top:var(--header-height); left:0; right:0; height:var(--zoom-bar-height);
@@ -183,25 +166,6 @@ h3{margin:12px 0 5px;font-size:0.95rem;font-weight:800;color:#000000;padding-bot
   font-size:0.80rem; font-weight:800; cursor:pointer; white-space:nowrap;
 }
 
-.ad-strict-overlay {
-  position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15, 23, 42, 0.90);
-  backdrop-filter:blur(6px); z-index:99999; display:none; flex-direction:column;
-  justify-content:center; align-items:center; color:#ffffff; text-align:center; padding:20px;
-}
-.ad-strict-overlay.open { display:flex; }
-
-.adblocker-wall {
-  position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15, 23, 42, 0.96);
-  backdrop-filter:blur(8px); z-index:100000; display:none; flex-direction:column;
-  justify-content:center; align-items:center; padding:18px;
-}
-.adblocker-wall.open { display:flex; }
-.adblocker-card {
-  background:#ffffff; color:#000000; border-radius:20px; max-width:420px; width:100%;
-  padding:22px 18px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.45);
-  border:2px solid #dc2626;
-}
-
 .row{display:grid;grid-template-columns:1fr; gap:8px; margin-bottom:8px; width:100%;}
 .lbl { display:block; margin-bottom:2px; font-size:0.86rem; font-weight:800; color:#000000; }
 .sub-lbl { display:block; font-size:0.76rem; color:#1e293b; font-weight:600; margin-top:-1px; margin-bottom:4px; line-height:1.3; }
@@ -301,8 +265,6 @@ tr:nth-child(even) td{ background:#f8fafc; }
 </head>
 <body>
 
-<div id="ad-bait-sensor" class="adsbox ad-banner ad-unit pub_300x250" style="width:1px;height:1px;position:absolute;left:-9999px;top:-9999px;pointer-events:none;">&nbsp;</div>
-
 <header class="top">
   <div class="header-container">
     <button id="historyMenuBtn" class="hamburger-btn" type="button" title="Saved Party History (इतिहास)">
@@ -323,7 +285,6 @@ tr:nth-child(even) td{ background:#f8fafc; }
     <span id="companyHeaderDisplay" style="margin-left:4px; font-weight:800; letter-spacing:-0.01em;">WindowCraft Pro</span>
     <span id="modePill" class="pill">Mode: D3</span>
     <span id="statusPill" class="status">Status: Ready</span>
-    <span id="headerUpdateBtn" class="feature-update-badge" style="cursor:pointer; display:none;">✨ UPDATE APP</span>
   </div>
 </header>
 
@@ -333,11 +294,6 @@ tr:nth-child(even) td{ background:#f8fafc; }
   <span id="zoomBadge" class="zoom-badge">100%</span>
   <button id="zoomInBtn" class="zoom-btn" type="button" title="Zoom In (Max 100%)">➕</button>
   <button id="zoomResetBtn" class="zoom-reset-btn" type="button" title="Reset Zoom">Reset</button>
-</div>
-
-<div id="topUpdateBanner" class="new-update-banner">
-  <span>🚀 नया अपडेट v1.0.5 उपलब्ध है! टफ़न कांच मोड्स व हिस्ट्री एडिट जोड़े गए हैं।</span>
-  <span style="text-decoration:underline; font-weight:900;">यहाँ देखें</span>
 </div>
 
 <main class="wrap" id="mainAppWrap">
@@ -511,31 +467,6 @@ tr:nth-child(even) td{ background:#f8fafc; }
   </div>
 </div>
 
-<!-- AD BLOCKER HARD LOCK WALL -->
-<div id="adBlockerWall" class="adblocker-wall">
-  <div class="adblocker-card">
-    <div style="font-size:2.6rem; margin-bottom:6px;">🚫</div>
-    <h3 style="justify-content:center; color:#dc2626; font-size:1.25rem; margin:0 0 8px; border:none;">⚠️ Disable Ad Blocker!</h3>
-    <div style="font-size:0.95rem; font-weight:800; color:#000000; margin-bottom:8px;">
-      कृपया पहले अपने फ़ोन का Ad Blocker बंद करें!
-    </div>
-    <div style="font-size:0.84rem; font-weight:700; color:#000000; line-height:1.5; margin-bottom:14px; background:#fef2f2; border:1.5px solid #fca5a5; padding:11px; border-radius:10px;">
-      आपके फ़ोन में <strong>Ad Blocker / Private DNS / AdGuard</strong> चालू है। यह एक मुफ़्त ऐप है जो विज्ञापनों (Ads) से चलता है।<br><br>
-      <strong>कैसे बंद करें:</strong><br>
-      Phone Settings → Network / Connections → <strong>Private DNS → Off (बंद करें)</strong> या अपना Ad Blocker / VPN बंद करें।
-    </div>
-    <button id="recheckAdBlockerBtn" class="btn b-danger" type="button" style="font-size:0.92rem; padding:11px;">
-      🔄 मैंने बंद कर दिया — दोबारा जाँचें (Recheck)
-    </button>
-  </div>
-</div>
-
-<!-- STRICT AD LOCK OVERLAY -->
-<div id="adStrictOverlay" class="ad-strict-overlay">
-  <div style="font-size:1.25rem; font-weight:800; margin-bottom:8px;">⏳ विज्ञापन चल रहा है...</div>
-  <div style="font-size:0.90rem; color:#f1f5f9; font-weight:700;">कृपया पूरा विज्ञापन देखने के बाद ही आगे बढ़ें। (Back Disabled)</div>
-</div>
-
 <!-- HISTORY MODAL -->
 <div id="historyModal" class="modal">
   <div class="box" style="max-width:540px;">
@@ -565,29 +496,6 @@ tr:nth-child(even) td{ background:#f8fafc; }
   </div>
 </div>
 
-<!-- WHAT'S NEW / UPDATE NOTICE MODAL -->
-<div id="updateNoticeModal" class="modal">
-  <div class="box" style="max-width:480px;">
-    <h4 style="color:#b45309;">🚀 नया ऐप अपडेट उपलब्ध है! (WindowCraft v1.0.5)</h4>
-    <div style="font-size:0.84rem; font-weight:700; line-height:1.55; color:#000000;">
-      <div style="background:#fef3c7; border-left:4px solid #d97706; padding:10px; border-radius:8px; margin-bottom:8px;">
-        <strong style="color:#78350f;">✨ इस नए अपडेट में जोड़े गए खास फ़ीचर्स:</strong><br>
-        1. <strong>🪟 कांच के 3 नए बिलिंग मोड:</strong> नॉर्मल 6" स्टेप, 1" टफ़न मोड (+1" W&H) और 2" टफ़न मोड (+2" W&H)।<br>
-        2. <strong>📏 ट्रैक पट्टी में आधा सूत (.5):</strong> ट्रैक पट्टी कटिंग में भी अब आधा सूत (.5 / ½) सपोर्ट चालू है।<br>
-        3. <strong>🗑️ 2-स्टेप सेफ क्लियर बटन:</strong> गलती से डेटा डिलीट होने से बचाने के लिए 2-क्लिक कन्फर्मेशन।<br>
-        4. <strong>📜 एडिटेबल पार्टी प्रोजेक्ट हिस्ट्री:</strong> अपने प्रोजेक्ट को पार्टी के नाम से सेव करें, अलग डेटा के साथ एडिट करें और कभी भी PDF निकालें।
-      </div>
-      <div style="color:#1e293b; font-size:0.78rem;">
-        💡 <em>(नोट: यदि आपने प्ले स्टोर से पहले ही अपडेट कर लिया है, तो 'अपडेट देख लिया' पर क्लिक करें।)</em>
-      </div>
-    </div>
-    <div style="margin-top:12px; display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-      <a id="playStoreUpdateLink" href="https://play.google.com/store/apps/details?id=com.windowcraft.pro" target="_blank" class="btn b-success" style="flex:1; text-decoration:none; padding:8px 10px;">📲 Play Store से अपडेट करें</a>
-      <button id="dismissUpdateNoticeBtn" class="btn b-action-2" style="flex:1; padding:8px 10px;">✔️ समझ गया</button>
-    </div>
-  </div>
-</div>
-
 <!-- INFO MODAL -->
 <div id="infoModal" class="modal">
   <div class="box" style="max-width:480px;">
@@ -599,19 +507,20 @@ tr:nth-child(even) td{ background:#f8fafc; }
   </div>
 </div>
 
-<!-- PDF NAME MODAL -->
+<!-- PDF NAME MODAL (OPT-IN REWARDED AD NOTICE) -->
 <div id="pdfNameModal" class="modal">
   <div class="box">
     <h4 id="pdfModalTitle">📄 PDF फाइल / कस्टमर का नाम (PDF & Customer Name)</h4>
     <div class="modal-guide-banner" id="pdfModalBanner">
-      💡 <strong>निर्देश:</strong> कस्टमर या प्रोजेक्ट का नाम लिखें। PDF डाउनलोड करने पर इसी नाम से फाइल सेव होगी।
+      💡 <strong>निर्देश:</strong> कस्टमर या प्रोजेक्ट का नाम लिखें। PDF डाउनलोड करने पर इसी नाम से फाइल सेव होगी।<br>
+      🎬 <em>एक छोटा विज्ञापन (Ad) देखने के बाद आपकी PDF तुरंत डाउनलोड हो जाएगी।</em>
     </div>
     <div class="wc-card">
       <label class="lbl" id="pdfCustLbl" for="pdfCustomNameInput">कस्टमर या प्रोजेक्ट का नाम दर्ज करें:</label>
       <input id="pdfCustomNameInput" class="input" type="text" value="" placeholder="e.g. Ramesh_Window_Project" style="margin-top:4px;" />
     </div>
     <div class="row" style="margin-top:10px; grid-template-columns:1fr 1fr;">
-      <button id="pdfConfirmBtn" class="btn b-success" type="button">📥 डाउनलोड PDF (Download)</button>
+      <button id="pdfConfirmBtn" class="btn b-success" type="button">🎬 Ad देखें व PDF डाउनलोड करें</button>
       <button id="pdfCancelBtn" class="btn b-danger" type="button">बंद करें (Cancel)</button>
     </div>
   </div>
@@ -787,164 +696,72 @@ tr:nth-child(even) td{ background:#f8fafc; }
 </div>
 
 <script>
-const APP_VERSION = "1.0.5";
-
 const ADMOB_CONFIG = {
   appId: "ca-app-pub-7546176089076400~4241275099",
-  appOpen: "ca-app-pub-7546176089076400/4081598194",
   banner: "ca-app-pub-7546176089076400/8435776179",
   interstitial: "ca-app-pub-7546176089076400/5670012030",
   rewarded: "ca-app-pub-7546176089076400/3275677784"
 };
 
-window.__adBlockerDetected = false;
-
-async function probeUrlNoCors(url, timeoutMs = 4000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
-    clearTimeout(timer);
-    return true;
-  } catch (e) {
-    clearTimeout(timer);
-    return false;
-  }
-}
-
-async function runAdBlockerSensor() {
-  let blocked = false;
-  try {
-    if (window.AndroidBridge && typeof window.AndroidBridge.isAdBlockerActive === 'function') {
-      if (window.AndroidBridge.isAdBlockerActive()) blocked = true;
-    }
-
-    const bait = document.getElementById('ad-bait-sensor');
-    if (bait) {
-      const style = window.getComputedStyle(bait);
-      if (style.display === 'none' || style.visibility === 'hidden' || bait.offsetHeight === 0) blocked = true;
-    }
-
-    if (!blocked && navigator.onLine) {
-      const cb = Date.now();
-      const [okGeneral1, okGeneral2] = await Promise.all([
-        probeUrlNoCors('https://www.gstatic.com/generate_204?cb=' + cb, 4000),
-        probeUrlNoCors('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js?cb=' + cb, 4000)
-      ]);
-      if (okGeneral1 || okGeneral2) {
-        const [okAd1, okAd2] = await Promise.all([
-          probeUrlNoCors('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?cb=' + cb, 4000),
-          probeUrlNoCors('https://googleads.g.doubleclick.net/pagead/id?cb=' + cb, 4000)
-        ]);
-        if (!okAd1 && !okAd2) blocked = true;
-      }
-    }
-  } catch (e) {}
-
-  window.__adBlockerDetected = blocked;
-  const wall = document.getElementById('adBlockerWall');
-  if (wall) wall.classList.toggle('open', blocked);
-  return blocked;
-}
-
-window.__isAdShowing = false;
-window.addEventListener('popstate', () => {
-  if (window.__isAdShowing) {
-    try { history.pushState({ adLock: true }, ''); } catch(e) {}
-  }
-});
-document.addEventListener('keydown', (e) => {
-  if (window.__isAdShowing && (e.key === 'Escape' || e.key === 'Backspace')) {
-    e.preventDefault(); e.stopPropagation();
-  }
-}, true);
-
-function setStrictAdLock(active) {
-  window.__isAdShowing = !!active;
-  const ov = document.getElementById('adStrictOverlay');
-  if (ov) ov.classList.toggle('open', !!active);
-  if (active) {
-    try { history.pushState({ adLock: true }, ''); } catch(e) {}
-    try {
-      if (window.AndroidBridge && window.AndroidBridge.setAdCancelable) window.AndroidBridge.setAdCancelable(false);
-      if (window.AndroidBridge && window.AndroidBridge.lockBackOnAd) window.AndroidBridge.lockBackOnAd(true);
-    } catch(e) {}
-  } else {
-    try {
-      if (window.AndroidBridge && window.AndroidBridge.lockBackOnAd) window.AndroidBridge.lockBackOnAd(false);
-    } catch(e) {}
-  }
-}
+const INTERSTITIAL_COOLDOWN_MS = 60000; // 1 Minute Cooldown (Policy-Safe)
 
 const AdMobBridge = {
-  showAppOpen() {
-    if (window.__adBlockerDetected) return;
-    try { if (window.AndroidBridge && window.AndroidBridge.showAppOpenAd) window.AndroidBridge.showAppOpenAd(ADMOB_CONFIG.appOpen); } catch(e) {}
-  },
+  lastInterstitialAt: 0,
   showBanner() {
-    if (window.__adBlockerDetected) return;
     try { if (window.AndroidBridge && window.AndroidBridge.showBanner) window.AndroidBridge.showBanner(ADMOB_CONFIG.banner); } catch(e) {}
   },
-  showInterstitial(onComplete) {
-    if (window.__adBlockerDetected) { runAdBlockerSensor(); return; }
+  showInterstitialWithCooldown(onComplete) {
+    const now = Date.now();
+    if (now - this.lastInterstitialAt < INTERSTITIAL_COOLDOWN_MS) {
+      if (onComplete) onComplete();
+      return;
+    }
     let finished = false;
-    const adStartTime = Date.now();
-    const MIN_AD_VIEW_MS = 4500;
-
-    const triggerSuccess = () => {
-      if (!finished) { finished = true; setStrictAdLock(false); if (onComplete) onComplete(); }
-    };
-
-    const handleClosedOrDismissed = () => {
-      if (finished) return;
-      const elapsed = Date.now() - adStartTime;
-      if (elapsed < MIN_AD_VIEW_MS) {
-        finished = true; setStrictAdLock(false);
-        if (typeof showThemeAlert === 'function') {
-          showThemeAlert('⚠️ विज्ञापन पूरा देखें', 'कृपया पूरा विज्ञापन देखने के बाद ही आगे बढ़ें। Back दबाकर विज्ञापन बंद करने पर हिसाब नहीं निकलेगा।', 'danger');
-        }
-        return;
+    const triggerNext = () => {
+      if (!finished) {
+        finished = true;
+        if (onComplete) onComplete();
       }
-      triggerSuccess();
     };
-
     try {
       if (window.AndroidBridge && window.AndroidBridge.showInterstitialAd) {
-        setStrictAdLock(true);
-        const failSafeTimer = setTimeout(() => { if (!finished) { finished = true; setStrictAdLock(false); } }, 60000);
-        window.onInterstitialClosed = () => { clearTimeout(failSafeTimer); handleClosedOrDismissed(); };
-        window.onInterstitialDismissed = () => { clearTimeout(failSafeTimer); handleClosedOrDismissed(); };
-        window.onInterstitialCompleted = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
-        window.onInterstitialFailed = () => {
-          clearTimeout(failSafeTimer);
-          if ((Date.now() - adStartTime) < 1200) triggerSuccess();
-          else handleClosedOrDismissed();
-        };
+        this.lastInterstitialAt = now;
+        const failSafeTimer = setTimeout(triggerNext, 20000);
+        window.onInterstitialClosed = () => { clearTimeout(failSafeTimer); triggerNext(); };
+        window.onInterstitialDismissed = () => { clearTimeout(failSafeTimer); triggerNext(); };
+        window.onInterstitialCompleted = () => { clearTimeout(failSafeTimer); triggerNext(); };
+        window.onInterstitialFailed = () => { clearTimeout(failSafeTimer); triggerNext(); };
         window.AndroidBridge.showInterstitialAd(ADMOB_CONFIG.interstitial);
       } else {
         if (onComplete) onComplete();
       }
-    } catch (e) { setStrictAdLock(false); if (onComplete) onComplete(); }
+    } catch (e) {
+      triggerNext();
+    }
   },
-  showRewarded(onRewardSuccess, onDismissed) {
-    if (window.__adBlockerDetected) { runAdBlockerSensor(); return; }
+  showRewarded(onRewardSuccess) {
     let finished = false;
-    const triggerSuccess = () => { if (!finished) { finished = true; setStrictAdLock(false); if (onRewardSuccess) onRewardSuccess(); } };
-    const triggerFail = () => {
-      if (!finished) { finished = true; setStrictAdLock(false); if (onDismissed) onDismissed(); else if (onRewardSuccess) onRewardSuccess(); }
+    const triggerSuccess = () => {
+      if (!finished) {
+        finished = true;
+        if (onRewardSuccess) onRewardSuccess();
+      }
     };
     try {
       if (window.AndroidBridge && window.AndroidBridge.showRewardedAd) {
-        setStrictAdLock(true);
         const failSafeTimer = setTimeout(triggerSuccess, 45000);
         window.onRewardSuccess = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
         window.onRewarded = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
         window.onRewardClosed = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
         window.onRewardedAdClosed = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
-        window.onRewardFailed = () => { clearTimeout(failSafeTimer); triggerFail(); };
+        window.onRewardFailed = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
         window.AndroidBridge.showRewardedAd(ADMOB_CONFIG.rewarded);
-      } else { triggerSuccess(); }
-    } catch (e) { triggerSuccess(); }
+      } else {
+        triggerSuccess();
+      }
+    } catch (e) {
+      triggerSuccess();
+    }
   }
 };
 
@@ -1589,7 +1406,6 @@ const $ = (s, r=document)=>r.querySelector(s);
 const $$ = (s, r=document)=>Array.from(r.querySelectorAll(s));
 function deepClone(obj) { try { return obj === undefined ? undefined : JSON.parse(JSON.stringify(obj)); } catch(e) { return null; } }
 
-// APP-THEMED CUSTOM DIALOGS (NO BROWSER POPUPS)
 function showThemeAlert(title, msg, type = 'info') {
   const modal = $('#appThemeDialogModal');
   if (!modal) return;
@@ -1658,8 +1474,6 @@ const LS = {
   setZoom(v){ localStorage.setItem('fs_ui_zoom', Math.max(60, Math.min(100, v))); },
   getGlassMode(){ return localStorage.getItem('fs_glass_mode') || 'normal_6step'; },
   setGlassMode(v){ localStorage.setItem('fs_glass_mode', v); },
-  getAckVersion(){ return localStorage.getItem('wc_acknowledged_version') || ''; },
-  setAckVersion(v){ localStorage.setItem('wc_acknowledged_version', v); },
   getHistory(){ try{ return JSON.parse(localStorage.getItem('wc_project_history')||'[]'); }catch(e){ return []; } },
   setHistory(arr){ localStorage.setItem('wc_project_history', JSON.stringify(arr)); },
   getHomeBackup(){ try{ return JSON.parse(localStorage.getItem('wc_home_backup')||'null'); }catch(e){ return null; } },
@@ -1685,16 +1499,12 @@ function setStatus(msg){
   $('#statusPill').textContent = prefix + msg;
 }
 
-// SMOOTH NUMBER ROLLOUT ANIMATION (~1350ms)
 function animateNumberRollout(t) {
   if (!t) return;
   if (STATE.rolloutAnimId) cancelAnimationFrame(STATE.rolloutAnimId);
 
-  const targetTotal = safeNum(t.grandTotal);
-  const targetRate = safeNum(t.avgRatePerSqFt);
-  const targetCount = safeNum(t.windowsCount);
-  const targetSqFt = safeNum(t.totalWindowSqFt);
-
+  const targetTotal = safeNum(t.grandTotal), targetRate = safeNum(t.avgRatePerSqFt);
+  const targetCount = safeNum(t.windowsCount), targetSqFt = safeNum(t.totalWindowSqFt);
   const elTotal = $('#quickGrandTotalVal'), elRate = $('#quickAvgRateVal');
   const elCount = $('#quickWinCountVal'), elSqFt = $('#quickWinSqFtVal');
   const boxes = ['#quickBoxTotal', '#quickBoxAvg', '#quickBoxCount', '#quickBoxSqFt'];
@@ -1704,7 +1514,6 @@ function animateNumberRollout(t) {
   function step(now) {
     const rawProgress = Math.min(1, (now - start) / duration);
     const ease = 1 - Math.pow(1 - rawProgress, 3);
-
     if (elTotal) elTotal.textContent = `₹ ${(targetTotal * ease).toFixed(2)}`;
     if (elRate) elRate.textContent = `₹ ${(targetRate * ease).toFixed(2)} / Sq.Ft`;
     if (elCount) elCount.textContent = `${Math.round(targetCount * ease)} Nos`;
@@ -1748,22 +1557,12 @@ function reconstructSizesFromServerData(sd, defaultMode = 'D3', unitMode = 'inch
 function captureCurrentWorkspaceState(includeServerData = false) {
   const snap = {
     companyName: $('#companyNameInput').value || 'WindowCraft Pro',
-    unitMode: STATE.unitMode,
-    sizes: $('#sizesInput').value,
-    lc: $('#lcInput').value,
-    mrc: $('#mrcInput').value,
-    woolpileRate: $('#woolpileRateInput').value,
-    gr: $('#grInput').value,
-    mode: STATE.mode,
-    sqftMode: STATE.sqftMode,
-    glassMode: STATE.glassMode,
-    weightMode: STATE.weightMode,
-    optStrategy: deepClone(STATE.optStrategy) || {},
-    customRules: deepClone(STATE.customRules) || {},
-    customModes: deepClone(STATE.customModes) || [],
-    weights: deepClone(LS.getWeights()) || {},
-    stockMap: deepClone(LS.getStock()) || {},
-    stockDeducted: !!STATE.stockDeducted
+    unitMode: STATE.unitMode, sizes: $('#sizesInput').value, lc: $('#lcInput').value,
+    mrc: $('#mrcInput').value, woolpileRate: $('#woolpileRateInput').value, gr: $('#grInput').value,
+    mode: STATE.mode, sqftMode: STATE.sqftMode, glassMode: STATE.glassMode, weightMode: STATE.weightMode,
+    optStrategy: deepClone(STATE.optStrategy) || {}, customRules: deepClone(STATE.customRules) || {},
+    customModes: deepClone(STATE.customModes) || [], weights: deepClone(LS.getWeights()) || {},
+    stockMap: deepClone(LS.getStock()) || {}, stockDeducted: !!STATE.stockDeducted
   };
   if (includeServerData) snap.serverData = deepClone(STATE.serverData);
   return snap;
@@ -1782,8 +1581,7 @@ function applyWorkspaceState(snap) {
   $('#woolpileRateInput').value = snap.woolpileRate !== undefined ? snap.woolpileRate : '2';
   $('#grInput').value = snap.gr !== undefined ? snap.gr : '60';
   STATE.mode = snap.mode || 'D3';
-  STATE.currentRulesTab = STATE.mode;
-  STATE.currentWeightTab = STATE.mode;
+  STATE.currentRulesTab = STATE.mode; STATE.currentWeightTab = STATE.mode;
   STATE.sqftMode = snap.sqftMode || '6step';
   STATE.glassMode = snap.glassMode || 'normal_6step';
   LS.setGlassMode(STATE.glassMode);
@@ -1791,18 +1589,14 @@ function applyWorkspaceState(snap) {
   STATE.optStrategy = deepClone(snap.optStrategy) || {};
 
   STATE.customRules = deepClone(snap.customRules) || {};
-  for (const m in DEFAULT_RULES_CONFIG) {
-    if (!STATE.customRules[m]) STATE.customRules[m] = deepClone(DEFAULT_RULES_CONFIG[m]);
-  }
+  for (const m in DEFAULT_RULES_CONFIG) { if (!STATE.customRules[m]) STATE.customRules[m] = deepClone(DEFAULT_RULES_CONFIG[m]); }
   LS.setRules(STATE.customRules);
 
   STATE.customModes = deepClone(snap.customModes) || [];
   LS.setCustomModes(STATE.customModes);
 
   const w = deepClone(snap.weights) || {};
-  for (const m in DEFAULT_WEIGHTS) {
-    if (!w[m]) w[m] = deepClone(DEFAULT_WEIGHTS[m]);
-  }
+  for (const m in DEFAULT_WEIGHTS) { if (!w[m]) w[m] = deepClone(DEFAULT_WEIGHTS[m]); }
   LS.setWeights(w);
 
   STATE.stockMap = deepClone(snap.stockMap) || {};
@@ -1811,13 +1605,8 @@ function applyWorkspaceState(snap) {
   STATE.serverData = deepClone(snap.serverData) || null;
   STATE.stockDeducted = !!snap.stockDeducted;
 
-  saveInputs();
-  updateModeDropdownsAndTabs();
-  updateHeaderCompany();
-  applyLanguageUI();
-  updateWeightButtonLabel();
-  updateGlassModeButtonLabel();
-  updateSqftButtonLabel();
+  saveInputs(); updateModeDropdownsAndTabs(); updateHeaderCompany(); applyLanguageUI();
+  updateWeightButtonLabel(); updateGlassModeButtonLabel(); updateSqftButtonLabel();
   $('#modePill').textContent = `Mode: ${STATE.mode}`;
   $('#modeBtn').textContent = `${STATE.mode} Mode (मोड बदलें / Switch Mode)`;
 
@@ -1908,21 +1697,6 @@ function exitProjectEditMode(skipSave = false) {
   setStatus('Back to Home');
 }
 
-function checkAndUpdateVersionNotice() {
-  const isOldUser = LS.getAckVersion() !== APP_VERSION;
-  const topBanner = $('#topUpdateBanner'), headerBtn = $('#headerUpdateBtn');
-  if (isOldUser) {
-    if (topBanner) topBanner.classList.add('visible');
-    if (headerBtn) headerBtn.style.display = 'inline-flex';
-  } else {
-    if (topBanner) topBanner.classList.remove('visible');
-    if (headerBtn) headerBtn.style.display = 'none';
-  }
-}
-
-function dismissUpdateNotice() { LS.setAckVersion(APP_VERSION); checkAndUpdateVersionNotice(); $('#updateNoticeModal').classList.remove('open'); }
-
-// ZOOM APPLIES TO BOTH MAIN PAGE (.wrap) & ALL MODALS (.box) VIA --ui-zoom + PERSISTS ON RESUME
 function applyScreenZoom(scale) {
   const clamped = Math.max(60, Math.min(100, parseInt(scale, 10) || 100));
   STATE.zoom = clamped;
@@ -1933,12 +1707,7 @@ function applyScreenZoom(scale) {
   if ($('#zoomBadge')) $('#zoomBadge').textContent = clamped + '%';
 }
 
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) {
-    applyScreenZoom(LS.getZoom());
-    runAdBlockerSensor();
-  }
-});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) applyScreenZoom(LS.getZoom()); });
 window.addEventListener('pageshow', () => { applyScreenZoom(LS.getZoom()); });
 window.addEventListener('focus', () => { applyScreenZoom(LS.getZoom()); });
 
@@ -2140,13 +1909,14 @@ function updateModeDropdownsAndTabs(){
     dropdown.innerHTML = '';
     modes.forEach(m => {
       const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn'; btn.textContent = m;
-      btn.onclick = async (e) => {
+      btn.onclick = (e) => {
         e.stopPropagation();
-        if (await runAdBlockerSensor()) return;
         STATE.mode = m; STATE.currentRulesTab = m; STATE.currentWeightTab = m;
         $('#modeBtn').textContent = `${m} Mode (मोड बदलें / Switch Mode)`; $('#modePill').textContent = `Mode: ${m}`;
         dropdown.classList.remove('open');
-        AdMobBridge.showInterstitial(() => { hydrateView(true); });
+        saveInputs();
+        if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
+        setStatus(`Mode ${m} selected — Press Calculate`);
       };
       dropdown.appendChild(btn);
     });
@@ -2293,9 +2063,8 @@ function deductUsedAvailableStock() {
   setStatus('Used Available Stock deducted');
 }
 
-// CAPTURE OLD POSITIONS BEFORE TOGGLING MIN WASTE / MIN BARS
 function captureCutPlanFlightSnapshot(type) {
-  const sec = document.querySelector(`.cut-plan-sec[data-cut-type="${CSS.escape(type)}"]`);
+  const sec = $$('.cut-plan-sec').find(el => el.dataset.cutType === type);
   if (!sec) return null;
   const itemsByKey = {};
   sec.querySelectorAll('.cut-piece-item').forEach(el => {
@@ -2308,38 +2077,27 @@ function captureCutPlanFlightSnapshot(type) {
   return { type, itemsByKey };
 }
 
-// FLY MOVED PIECES OUT OF OLD BAR AND INTO NEW BAR (NO HIGHLIGHT)
 function animateMovedCutPieces(flightSnap) {
   if (!flightSnap) return;
-  const sec = document.querySelector(`.cut-plan-sec[data-cut-type="${CSS.escape(flightSnap.type)}"]`);
+  const sec = $$('.cut-plan-sec').find(el => el.dataset.cutType === flightSnap.type);
   if (!sec) return;
   const prevMap = deepClone(flightSnap.itemsByKey) || {};
   const newEls = Array.from(sec.querySelectorAll('.cut-piece-item'));
-  const toAnimate = [];
+  const toAnimate = [], unmatchedNew = [];
 
-  // First pass: match pieces that stayed in the exact same bar so they don't fly unnecessarily
-  const unmatchedNew = [];
   newEls.forEach(el => {
-    const key = el.dataset.cutKey;
-    const newBarIdx = parseInt(el.dataset.barIdx, 10);
-    const list = prevMap[key];
+    const key = el.dataset.cutKey, newBarIdx = parseInt(el.dataset.barIdx, 10), list = prevMap[key];
     if (Array.isArray(list)) {
       const sameIdx = list.findIndex(item => item.barIdx === newBarIdx);
-      if (sameIdx !== -1) {
-        list.splice(sameIdx, 1);
-        return;
-      }
+      if (sameIdx !== -1) { list.splice(sameIdx, 1); return; }
     }
     unmatchedNew.push(el);
   });
 
-  // Second pass: remaining pieces changed bars -> fly from old position to new position!
   unmatchedNew.forEach((el, idx) => {
-    const key = el.dataset.cutKey;
-    const list = prevMap[key];
+    const list = prevMap[el.dataset.cutKey];
     if (!Array.isArray(list) || list.length === 0) return;
-    const oldInfo = list.shift();
-    const newRect = el.getBoundingClientRect();
+    const oldInfo = list.shift(), newRect = el.getBoundingClientRect();
     if (Math.abs(newRect.top - oldInfo.top) > 1600) return;
     toAnimate.push({ el, oldInfo, newRect, idx });
   });
@@ -2353,14 +2111,8 @@ function animateMovedCutPieces(flightSnap) {
     clone.style.top = oldInfo.top + 'px';
     document.body.appendChild(clone);
 
-    const dx = newRect.left - oldInfo.left;
-    const dy = newRect.top - oldInfo.top;
-    const popX = (idx % 2 === 0 ? 34 : -34);
-
-    const cleanup = () => {
-      if (clone.parentNode) clone.parentNode.removeChild(clone);
-      el.style.opacity = '1';
-    };
+    const dx = newRect.left - oldInfo.left, dy = newRect.top - oldInfo.top, popX = (idx % 2 === 0 ? 34 : -34);
+    const cleanup = () => { if (clone.parentNode) clone.parentNode.removeChild(clone); el.style.opacity = '1'; };
 
     if (typeof clone.animate === 'function') {
       const anim = clone.animate([
@@ -2382,9 +2134,8 @@ function renderReportTables(data, animateRollout = false) {
   if (!data) return;
   const t = data.totals, l = STATE.lang;
 
-  if (animateRollout) {
-    animateNumberRollout(t);
-  } else {
+  if (animateRollout) animateNumberRollout(t);
+  else {
     if ($('#quickGrandTotalVal')) $('#quickGrandTotalVal').textContent = `₹ ${t.grandTotal}`;
     if ($('#quickAvgRateVal')) $('#quickAvgRateVal').textContent = `₹ ${t.avgRatePerSqFt} / Sq.Ft`;
     if ($('#quickWinCountVal')) $('#quickWinCountVal').textContent = `${t.windowsCount} Nos`;
@@ -2449,7 +2200,7 @@ function renderReportTables(data, animateRollout = false) {
     cutDetailWrap.appendChild(buildTable(cdHeaders, cdRows, 100));
   }
 
-  // 5. CUTTING PLAN (CLEAN TEXT, NO COLORED LINES, FLYING PIECE FLIGHT ON STRATEGY TOGGLE)
+  // 5. CUTTING PLAN
   const cutWrap = $('#cutPlan'); cutWrap.innerHTML = '';
   const hasAnyUsedStock = Object.values(data.cutPlans || {}).some(p => p.usedFromStock && p.usedFromStock.length > 0);
   if (hasAnyUsedStock) {
@@ -2470,9 +2221,7 @@ function renderReportTables(data, animateRollout = false) {
     const hasBins = plan.bins && plan.bins.length > 0, hasStock = plan.usedFromStock && plan.usedFromStock.length > 0;
     if (!hasBins && !hasStock) return;
     const sec = document.createElement('div');
-    sec.className = 'cut-plan-sec';
-    sec.dataset.cutType = type;
-    sec.style.marginBottom = '12px';
+    sec.className = 'cut-plan-sec'; sec.dataset.cutType = type; sec.style.marginBottom = '12px';
 
     const h = document.createElement('h3');
     const strategy = STATE.optStrategy[type] || 'minWaste';
@@ -2496,22 +2245,16 @@ function renderReportTables(data, animateRollout = false) {
     if (hasBins) {
       const binRows = plan.bins.map((b, bIdx) => {
         const cutsArr = Array.isArray(b.cuts) ? b.cuts : [];
-        const wrapSpan = document.createElement('span');
-        wrapSpan.className = 'cut-pieces-wrap';
-
+        const wrapSpan = document.createElement('span'); wrapSpan.className = 'cut-pieces-wrap';
         if (cutsArr.length > 0) {
           cutsArr.forEach((c, cIdx) => {
             const sp = document.createElement('span');
-            sp.className = 'cut-piece-item';
-            sp.dataset.cutKey = `${c.id}|${c.originalLen}`;
-            sp.dataset.barIdx = String(bIdx);
+            sp.className = 'cut-piece-item'; sp.dataset.cutKey = `${c.id}|${c.originalLen}`; sp.dataset.barIdx = String(bIdx);
             sp.textContent = c.label;
             wrapSpan.appendChild(sp);
             if (cIdx < cutsArr.length - 1) wrapSpan.appendChild(document.createTextNode(', '));
           });
-        } else {
-          wrapSpan.textContent = b.cutsStr;
-        }
+        } else wrapSpan.textContent = b.cutsStr;
         return [`Bar ${bIdx + 1}`, wrapSpan, b.usedFmt, b.wasteFmt];
       });
       sec.appendChild(buildTable(["फुल बार #", "टुकड़े नाप और ID (Pieces)", "कुल इस्तेमाल (Used)", "बचा हुआ वेस्टेज (Leftover)"], binRows, 100));
@@ -2519,9 +2262,7 @@ function renderReportTables(data, animateRollout = false) {
     cutWrap.appendChild(sec);
   });
 
-  if (flightSnap) {
-    requestAnimationFrame(() => animateMovedCutPieces(flightSnap));
-  }
+  if (flightSnap) requestAnimationFrame(() => animateMovedCutPieces(flightSnap));
 }
 
 function buildRulesUI(tabMode){
@@ -2641,7 +2382,7 @@ function hydrateView(animateRollout = true) {
 }
 
 // ==========================================
-// 3. HISTORY MANAGEMENT (THEMED POPUPS)
+// 3. HISTORY MANAGEMENT
 // ==========================================
 function deleteHistoryProject(id) {
   const list = LS.getHistory().filter(item => String(item.id) !== String(id));
@@ -2688,8 +2429,7 @@ function renderHistoryList() {
     const dotsBtn = card.querySelector('.hist-dots-btn'), dotsMenu = card.querySelector('.hist-dots-menu');
     dotsBtn.onclick = (e) => { e.stopPropagation(); $$('.hist-dots-menu.open').forEach(m => { if (m !== dotsMenu) m.classList.remove('open'); }); dotsMenu.classList.toggle('open'); };
     card.querySelector('.hist-delete-opt').onclick = (e) => {
-      e.stopPropagation();
-      dotsMenu.classList.remove('open');
+      e.stopPropagation(); dotsMenu.classList.remove('open');
       showThemeConfirm('प्रोजेक्ट डिलीट करें?', `क्या आप वाकई <strong>"${partySafe}"</strong> प्रोजेक्ट को हिस्ट्री से डिलीट करना चाहते हैं?`, () => deleteHistoryProject(item.id));
     };
 
@@ -2723,7 +2463,7 @@ function renderHistoryList() {
 }
 
 // ==========================================
-// 4. PDF GENERATION & SAVE (ORIGINAL FORMAT)
+// 4. PDF GENERATION & SAVE
 // ==========================================
 function saveOrDownloadPdf(doc, fileName) {
   try {
@@ -2912,25 +2652,8 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
 // 5. EVENT BINDINGS & INIT
 // ==========================================
 function bindEvents(){
-  $('#recheckAdBlockerBtn').onclick = async () => {
-    const btn = $('#recheckAdBlockerBtn');
-    btn.textContent = '⏳ जाँच हो रही है (Checking)...';
-    btn.disabled = true;
-    const isBlocked = await runAdBlockerSensor();
-    btn.disabled = false;
-    btn.textContent = '🔄 मैंने बंद कर दिया — दोबारा जाँचें (Recheck)';
-    if (!isBlocked) {
-      AdMobBridge.showAppOpen();
-      AdMobBridge.showBanner();
-      setStatus('Ad Blocker disabled — Ready');
-    } else {
-      showThemeAlert('Ad Blocker चालू है', '⚠️ अभी भी Ad Blocker / Private DNS चालू है! कृपया बंद करें।', 'danger');
-    }
-  };
-
-  $('#calculateBtn').onclick = async () => {
-    if (await runAdBlockerSensor()) return;
-    AdMobBridge.showInterstitial(() => { hydrateView(true); });
+  $('#calculateBtn').onclick = () => {
+    AdMobBridge.showInterstitialWithCooldown(() => { hydrateView(true); });
   };
   $('#updateActiveProjectBtn').onclick = () => { saveActiveProjectToHistory(true); };
   $('#exitProjectEditBtn').onclick = () => { exitProjectEditMode(false); };
@@ -3001,10 +2724,6 @@ function bindEvents(){
   $('#sqftInfoBtn').onclick = () => { showInfoModal('sqft'); };
   $('#weightInfoBtn').onclick = () => { showInfoModal('weight'); };
   $('#infoModalCloseBtn').onclick = () => { $('#infoModal').classList.remove('open'); };
-
-  $('#topUpdateBanner').onclick = () => { $('#updateNoticeModal').classList.add('open'); };
-  $('#headerUpdateBtn').onclick = () => { $('#updateNoticeModal').classList.add('open'); };
-  $('#dismissUpdateNoticeBtn').onclick = () => { dismissUpdateNotice(); };
 
   $('#directStockBtn').onclick = () => { loadDynamicStockModal(); $('#stockModal').classList.add('open'); };
   $('#languageSelect').onchange = (e) => { STATE.lang = e.target.value; LS.setLang(STATE.lang); saveInputs(); applyLanguageUI(); if (STATE.serverData) renderReportTables(STATE.serverData, false); };
@@ -3138,8 +2857,7 @@ function bindEvents(){
     STATE.pendingPdfType = 'bill'; STATE.pendingPdfSnapshot = null; $('#pdfCustomNameInput').value = `${STATE.companyName}_Quotation.pdf`; $('#pdfNameModal').classList.add('open');
   };
 
-  $('#pdfConfirmBtn').onclick = async () => {
-    if (await runAdBlockerSensor()) return;
+  $('#pdfConfirmBtn').onclick = () => {
     const val = $('#pdfCustomNameInput').value.trim() || "WindowCraft_Report.pdf", snap = STATE.pendingPdfSnapshot, pdfType = STATE.pendingPdfType;
     $('#pdfNameModal').classList.remove('open');
     AdMobBridge.showRewarded(() => {
@@ -3175,18 +2893,14 @@ window.onload = () => {
       }
     }
 
+    if (!STATE.serverData && $('#sizesInput').value.trim()) {
+      hydrateView(false);
+    }
+
     $('#modePill').textContent = `Mode: ${STATE.mode}`;
     $('#modeBtn').textContent = `${STATE.mode} Mode (मोड बदलें / Switch Mode)`;
-    checkAndUpdateVersionNotice();
-
-    runAdBlockerSensor().then((isBlocked) => {
-      if (!isBlocked) {
-        AdMobBridge.showAppOpen();
-        AdMobBridge.showBanner();
-      }
-    });
-
-    setStatus(STATE.activeProjectId ? `Editing: ${STATE.activeProjectName}` : 'Ready — Press Calculate');
+    AdMobBridge.showBanner();
+    setStatus(STATE.activeProjectId ? `Editing: ${STATE.activeProjectName}` : 'Ready');
   } catch (err) { console.error("Initialization error:", err); }
 };
 </script>
