@@ -2893,6 +2893,10 @@ window.onload = () => {
       }
     }
 
+    // If Home page opens with empty sizes (e.g. after Clear All + reopen), auto-restore default sample calculation silently (no ad)
+    if (!STATE.activeProjectId && !$('#sizesInput').value.trim()) {
+      $('#sizesInput').value = '48.5.5*48 (4)\n36*36 (2)\n43*50';
+    }
     if (!STATE.serverData && $('#sizesInput').value.trim()) {
       hydrateView(false);
     }
