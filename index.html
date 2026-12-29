@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes,maximum-scale=3.0" />
 <title>WindowCraft Pro</title>
 
+<!-- Google tag (gtag.js) - Live & Daily Users Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-048BZ6XPZV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-048BZ6XPZV');
+</script>
+
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0a66c2">
 <meta name="mobile-web-app-capable" content="yes">
@@ -127,7 +136,6 @@ h3{margin:12px 0 5px;font-size:0.95rem;font-weight:800;color:#000000;padding-bot
 }
 .use-stock-btn.applied { background:#059669; cursor:default; }
 
-/* CLEAN CUTTING PLAN PIECES (NO COLORED LINES, NO HIGHLIGHT) */
 .cut-pieces-wrap { display:inline; line-height:1.55; }
 .cut-piece-item { display:inline-block; font-size:0.82rem; font-weight:700; color:#000000; }
 .cut-flying-clone {
@@ -704,6 +712,14 @@ const ADMOB_CONFIG = {
 };
 
 const INTERSTITIAL_COOLDOWN_MS = 60000; // 1 Minute Cooldown (Policy-Safe)
+
+function trackGAEvent(eventName, params = {}) {
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+    }
+  } catch (e) {}
+}
 
 const AdMobBridge = {
   lastInterstitialAt: 0,
@@ -2376,6 +2392,14 @@ function hydrateView(animateRollout = true) {
   renderReportTables(data, animateRollout);
   if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
 
+  if (animateRollout) {
+    trackGAEvent('calculate_project', {
+      window_mode: STATE.mode,
+      unit_mode: STATE.unitMode,
+      windows_count: data?.totals?.windowsCount || 0
+    });
+  }
+
   $('#modePill').textContent = `Mode: ${STATE.mode}`;
   $('#modeBtn').textContent = `${STATE.mode} Mode (मोड बदलें / Switch Mode)`;
   setStatus(`Calculated in ${(t1 - t0).toFixed(1)}ms`);
@@ -2568,6 +2592,7 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
 
     const totalPages = doc.internal.getNumberOfPages();
     for (let p = 1; p <= totalPages; p++) { doc.setPage(p); drawPdfHeader(doc, p); }
+    trackGAEvent('download_pdf', { pdf_type: 'bill', window_mode: meta.mode });
     saveOrDownloadPdf(doc, fileName); setStatus('PDF Downloaded');
   } catch (e) { showThemeAlert('PDF त्रुटि', 'PDF Error: ' + e.message, 'danger'); }
 }
@@ -2644,6 +2669,7 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
 
     const totalPages = doc.internal.getNumberOfPages();
     for (let p = 1; p <= totalPages; p++) { doc.setPage(p); drawPdfHeader(doc, p); }
+    trackGAEvent('download_pdf', { pdf_type: 'cut', window_mode: meta.mode });
     saveOrDownloadPdf(doc, fileName); setStatus('PDF Downloaded');
   } catch (e) { showThemeAlert('PDF त्रुटि', 'PDF Error: ' + e.message, 'danger'); }
 }
@@ -2689,6 +2715,7 @@ function bindEvents(){
       workspace: captureCurrentWorkspaceState(false)
     });
     LS.setHistory(list);
+    trackGAEvent('save_project', { window_mode: STATE.mode });
     $('#saveProjectModal').classList.remove('open');
     showThemeAlert('प्रोजेक्ट सेव हो गया', `✅ "${partyName}" का प्रोजेक्ट हिस्ट्री में सेव हो गया है!`, 'success');
     setStatus('Project saved to history');
@@ -2893,7 +2920,6 @@ window.onload = () => {
       }
     }
 
-    // If Home page opens with empty sizes (e.g. after Clear All + reopen), auto-restore default sample calculation silently (no ad)
     if (!STATE.activeProjectId && !$('#sizesInput').value.trim()) {
       $('#sizesInput').value = '48.5.5*48 (4)\n36*36 (2)\n43*50';
     }
@@ -2904,6 +2930,7 @@ window.onload = () => {
     $('#modePill').textContent = `Mode: ${STATE.mode}`;
     $('#modeBtn').textContent = `${STATE.mode} Mode (मोड बदलें / Switch Mode)`;
     AdMobBridge.showBanner();
+    trackGAEvent('app_loaded', { window_mode: STATE.mode, unit_mode: STATE.unitMode });
     setStatus(STATE.activeProjectId ? `Editing: ${STATE.activeProjectName}` : 'Ready');
   } catch (err) { console.error("Initialization error:", err); }
 };
