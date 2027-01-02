@@ -112,9 +112,7 @@ h3{margin:12px 0 5px;font-size:0.95rem;font-weight:800;color:#000000;padding-bot
   text-align:center; display:flex; flex-direction:column; justify-content:center;
   box-shadow:0 2px 6px rgba(15, 23, 42, 0.04); transition:transform 0.25s ease, box-shadow 0.25s ease;
 }
-.quick-total-box.rolling {
-  transform:scale(1.03); box-shadow:0 4px 14px rgba(5, 150, 105, 0.22);
-}
+.quick-total-box.rolling { transform:scale(1.03); box-shadow:0 4px 14px rgba(5, 150, 105, 0.22); }
 .quick-total-lbl { font-size:0.76rem; color:#000000; font-weight:800; display:block; margin-bottom:2px; }
 .quick-total-val { font-size:1.12rem; color:#047857; font-weight:900; letter-spacing:-0.01em; font-variant-numeric:tabular-nums; }
 
@@ -140,8 +138,7 @@ h3{margin:12px 0 5px;font-size:0.95rem;font-weight:800;color:#000000;padding-bot
 .cut-piece-item { display:inline-block; font-size:0.82rem; font-weight:700; color:#000000; }
 .cut-flying-clone {
   position:fixed; z-index:9999; pointer-events:none; margin:0;
-  font-size:0.82rem; font-weight:800; color:#000000;
-  background:transparent; border:none; white-space:nowrap;
+  font-size:0.82rem; font-weight:800; color:#000000; background:transparent; border:none; white-space:nowrap;
 }
 
 .history-card {
@@ -173,6 +170,38 @@ h3{margin:12px 0 5px;font-size:0.95rem;font-weight:800;color:#000000;padding-bot
   background:#dc2626; color:#ffffff; border:none; border-radius:7px; padding:7px 12px;
   font-size:0.80rem; font-weight:800; cursor:pointer; white-space:nowrap;
 }
+
+/* PROFESSIONAL LIST VIEW MODE PICKER & MODE SELECTOR BAR */
+.mode-list-container { display:flex; flex-direction:column; gap:8px; max-height:60vh; overflow-y:auto; padding-right:2px; }
+.mode-list-row {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px 12px;
+  cursor:pointer; transition:all 0.14s ease;
+}
+.mode-list-row.active { background:#eff6ff; border:2px solid #2563eb; box-shadow:0 3px 10px rgba(37, 99, 235, 0.15); }
+.mode-list-row:active { transform:scale(0.99); }
+.mode-list-info { display:flex; align-items:center; gap:8px; flex:1; min-width:0; }
+.mode-list-name { font-size:0.98rem; font-weight:800; color:#000000; word-break:break-word; }
+.mode-code-chip { background:#e2e8f0; color:#000000; font-family:monospace; font-size:0.75rem; font-weight:800; padding:2px 7px; border-radius:6px; flex-shrink:0; }
+.mode-list-row.active .mode-code-chip { background:#2563eb; color:#ffffff; }
+.mode-edit-btn {
+  background:#ffffff; border:1.5px solid #94a3b8; border-radius:9px; padding:6px 10px;
+  font-size:0.82rem; font-weight:800; color:#000000; cursor:pointer; flex-shrink:0;
+}
+.mode-edit-btn:active { background:#e2e8f0; }
+
+.mode-select-bar {
+  display:flex; gap:6px; align-items:center; margin-bottom:10px; background:#f1f5f9;
+  padding:8px; border-radius:12px; border:1.5px solid #cbd5e1; flex-wrap:wrap;
+}
+.mode-select-bar select { flex:1; min-width:150px; background:#ffffff; font-size:0.92rem; font-weight:800; padding:8px 10px; }
+.mode-bar-btn {
+  background:#ffffff; border:1.5px solid #94a3b8; color:#000000; border-radius:10px;
+  padding:8px 11px; font-size:0.82rem; font-weight:800; cursor:pointer; white-space:nowrap;
+}
+
+.glass-base-box { background:#ffffff; border:1.5px solid #cbd5e1; border-radius:10px; padding:8px; margin-bottom:6px; }
+.glass-base-grid { display:grid; grid-template-columns:1.4fr 1fr; gap:7px; align-items:end; }
 
 .row{display:grid;grid-template-columns:1fr; gap:8px; margin-bottom:8px; width:100%;}
 .lbl { display:block; margin-bottom:2px; font-size:0.86rem; font-weight:800; color:#000000; }
@@ -211,15 +240,6 @@ textarea.input[rows="4"] { min-height:142px; padding:9px 10px; font-size:0.96rem
 .btn:active { transform:scale(0.97); }
 .b-action-2 { background:#334155; } .b-danger { background:#dc2626; } .b-success { background:#059669; }
 
-.mode-selector { position:relative; width:100%; }
-.mode-dropdown {
-  position:absolute; top:100%; left:0; right:0; z-index:100; background:#ffffff;
-  border:1.5px solid #94a3b8; border-radius:12px; box-shadow:0 10px 25px rgba(15, 23, 42, 0.18);
-  display:none; padding:6px; margin-top:5px; max-height:220px; overflow-y:auto;
-}
-.mode-dropdown.open { display:grid; grid-template-columns:repeat(2, 1fr); gap:5px; }
-.mode-dropdown .btn { padding:7px 4px; font-size:0.82rem; background-color:#1e293b; border-radius:8px; }
-
 .toggle-group { display:inline-flex; align-items:center; gap:4px; }
 .toggle-pill { background:#334155; color:#fff; border:none; padding:5px 11px; border-radius:999px; font-size:0.76rem; font-weight:800; cursor:pointer; white-space:nowrap; }
 .toggle-pill.active-orange { background:var(--orange); }
@@ -250,10 +270,6 @@ tr:nth-child(even) td{ background:#f8fafc; }
 
 .wc-card { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; margin-bottom:9px; }
 .wc-card h4 { font-size:0.90rem; border-bottom:1px dashed #94a3b8; padding-bottom:4px; margin-bottom:7px; color:#000000; font-weight:800; }
-
-.wc-tab-row { display:flex; gap:5px; margin-bottom:8px; border-bottom:1px solid #cbd5e1; padding-bottom:6px; flex-wrap:wrap; }
-.wc-tab-row .tab { background-color:#475569; padding:6px 11px; font-size:0.80rem; font-weight:800; border-radius:999px; color:#ffffff !important; border:none; cursor:pointer; min-width:42px; text-align:center; display:inline-block; }
-.wc-tab-row .tab.active { background-color:var(--primary) !important; color:#ffffff !important; }
 
 .chk-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
 .chk-item { font-size:0.84rem; font-weight:700; color:#000000; display:flex; align-items:center; gap:6px; cursor:pointer; }
@@ -362,10 +378,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
         <button id="unitModeBtn" class="btn b-action-2" type="button">📏 यूनिट बदलें (Unit: Inches / Sut)</button>
 
         <div class="btn-row-2">
-          <div class="mode-selector">
-            <button id="modeBtn" class="btn" type="button">D3 Mode (मोड बदलें / Switch Mode)</button>
-            <div id="modeDropdown" class="mode-dropdown"></div>
-          </div>
+          <button id="modeBtn" class="btn" type="button">D3 Mode (मोड बदलें)</button>
           <button id="clearAllBtn" class="btn b-danger" type="button" data-confirming="false">🗑️ साफ़ करें (Clear All)</button>
         </div>
         
@@ -462,6 +475,35 @@ tr:nth-child(even) td{ background:#f8fafc; }
   </div>
 </main>
 
+<!-- LARGE LIST VIEW MODE PICKER MODAL -->
+<div id="modePickerModal" class="modal">
+  <div class="box" style="max-width:480px;">
+    <h4>
+      <span>🪟 विंडो मोड चुनें (Select Window Mode)</span>
+      <button id="modePickerCloseBtn" class="btn b-danger" type="button" style="width:auto; padding:5px 13px; font-size:0.82rem;">✖ बंद करें</button>
+    </h4>
+    <div class="modal-guide-banner">
+      💡 किसी भी मोड को चुनने के लिए उस पर टैप करें, या नाम बदलने के लिए सामने <strong>✏️ नाम बदलें</strong> दबाएं।
+    </div>
+    <div id="modePickerList" class="mode-list-container"></div>
+  </div>
+</div>
+
+<!-- RENAME MODE MODAL -->
+<div id="renameModeModal" class="modal" style="z-index:1500;">
+  <div class="box" style="max-width:420px;">
+    <h4>✏️ मोड का नाम बदलें (Rename Mode)</h4>
+    <div class="wc-card">
+      <label class="lbl" for="renameModeInput">नया नाम लिखें (Mode Display Name):</label>
+      <input id="renameModeInput" class="input" type="text" placeholder="e.g. Domal 3 Track" style="margin-top:4px;" />
+    </div>
+    <div class="row" style="margin-top:10px; grid-template-columns:1fr 1fr;">
+      <button id="renameModeSaveBtn" class="btn b-success" type="button">✔️ सेव करें (Save)</button>
+      <button id="renameModeCancelBtn" class="btn b-danger" type="button">रद्द करें (Cancel)</button>
+    </div>
+  </div>
+</div>
+
 <!-- APP-THEMED CUSTOM DIALOG MODAL -->
 <div id="appThemeDialogModal" class="modal" style="z-index:2000;">
   <div class="box" style="max-width:400px; text-align:center; padding:18px 14px;">
@@ -515,17 +557,27 @@ tr:nth-child(even) td{ background:#f8fafc; }
   </div>
 </div>
 
-<!-- PDF NAME MODAL (OPT-IN REWARDED AD NOTICE) -->
+<!-- PDF NAME + CUSTOMER NAME MODAL -->
 <div id="pdfNameModal" class="modal">
   <div class="box">
-    <h4 id="pdfModalTitle">📄 PDF फाइल / कस्टमर का नाम (PDF & Customer Name)</h4>
+    <h4 id="pdfModalTitle">📄 कस्टमर व PDF फाइल का नाम (Customer & PDF Name)</h4>
     <div class="modal-guide-banner" id="pdfModalBanner">
-      💡 <strong>निर्देश:</strong> कस्टमर या प्रोजेक्ट का नाम लिखें। PDF डाउनलोड करने पर इसी नाम से फाइल सेव होगी।<br>
+      💡 <strong>निर्देश:</strong> कस्टमर का नाम लिखें—यह नाम <strong>PDF के अंदर भी प्रिंट होगा</strong>।<br>
       🎬 <em>एक छोटा विज्ञापन (Ad) देखने के बाद आपकी PDF तुरंत डाउनलोड हो जाएगी।</em>
     </div>
     <div class="wc-card">
-      <label class="lbl" id="pdfCustLbl" for="pdfCustomNameInput">कस्टमर या प्रोजेक्ट का नाम दर्ज करें:</label>
-      <input id="pdfCustomNameInput" class="input" type="text" value="" placeholder="e.g. Ramesh_Window_Project" style="margin-top:4px;" />
+      <div class="row" style="margin-bottom:6px;">
+        <div class="group">
+          <label class="lbl" for="pdfCustomerDisplayInput">कस्टमर / पार्टी का नाम (Customer Name on PDF):</label>
+          <input id="pdfCustomerDisplayInput" class="input" type="text" value="" placeholder="e.g. Ramesh Ji" style="margin-top:3px;" />
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <div class="group">
+          <label class="lbl" id="pdfCustLbl" for="pdfCustomNameInput">PDF फाइल का नाम (File Name):</label>
+          <input id="pdfCustomNameInput" class="input" type="text" value="" placeholder="e.g. Ramesh_Window_Project.pdf" style="margin-top:3px;" />
+        </div>
+      </div>
     </div>
     <div class="row" style="margin-top:10px; grid-template-columns:1fr 1fr;">
       <button id="pdfConfirmBtn" class="btn b-success" type="button">🎬 Ad देखें व PDF डाउनलोड करें</button>
@@ -623,19 +675,20 @@ tr:nth-child(even) td{ background:#f8fafc; }
   </div>
 </div>
 
-<!-- RULES MODAL -->
+<!-- RULES MODAL (PROFESSIONAL MODE DROPDOWN BAR) -->
 <div id="rulesModal" class="modal">
   <div class="box" style="max-width:580px;">
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #cbd5e1; padding-bottom:6px; margin-bottom:6px;">
-      <h4 id="rulesModalHeader" style="border-bottom:none; margin-bottom:0; font-size:1.00rem;">📐 विंडो रूल्स और कटिंग फ़ॉर्मूला (Window Rules & Formulas)</h4>
+      <h4 id="rulesModalHeader" style="border-bottom:none; margin-bottom:0; font-size:1.00rem;">📐 विंडो रूल्स और कटिंग फ़ॉर्मूला (Window Rules)</h4>
     </div>
     <div class="modal-guide-banner" id="rulesModalBanner">
-      💡 <strong>निर्देश:</strong> भाग (Divide By) में 0, 1, 2, 3... अपनी पसंद से लिखें। (0 या 1 = पूरा पीस, 2 = 2 टुकड़ों में divide). आधा सूत के लिए <span class="guide-pill">3.5.5</span> लिखें।
+      💡 <strong>निर्देश:</strong> ऊपर से मोड चुनें। भाग में 0, 1, 2, 3... लिखें। आधा सूत के लिए <span class="guide-pill">3.5.5</span> लिखें।
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px; flex-wrap:wrap;">
-      <div class="wc-tab-row" id="rulesTabContainer" style="margin-bottom:0; border-bottom:none; flex:1;"></div>
-      <button id="addCustomModeBtn" class="btn b-success" type="button" style="width:auto; padding:6px 12px; font-size:0.80rem;">➕ नई विंडो जोड़ें (Add Custom)</button>
+    <div class="mode-select-bar">
+      <select id="rulesModeSelect" class="input"></select>
+      <button id="rulesRenameModeBtn" class="mode-bar-btn" type="button" title="मोड का नाम बदलें">✏️ नाम</button>
+      <button id="addCustomModeBtn" class="btn b-success" type="button" style="width:auto; padding:8px 12px; font-size:0.80rem;">➕ नया मोड</button>
     </div>
     
     <div id="rulesBody"></div>
@@ -690,11 +743,14 @@ tr:nth-child(even) td{ background:#f8fafc; }
   </div>
 </div>
 
-<!-- WEIGHT MODAL -->
+<!-- WEIGHT MODAL (PROFESSIONAL MODE DROPDOWN BAR) -->
 <div id="weightModal" class="modal">
   <div class="box">
     <h4 id="weightModalHeader">⚖️ प्रोफाइल बार वजन (Bar Weight - Kg per 16 Ft Bar)</h4>
-    <div class="wc-tab-row" id="weightTabContainer"></div>
+    <div class="mode-select-bar">
+      <select id="weightModeSelect" class="input"></select>
+      <button id="weightRenameModeBtn" class="mode-bar-btn" type="button" title="मोड का नाम बदलें">✏️ नाम</button>
+    </div>
     <div id="wcBody"></div>
     <div class="row" style="margin-top:10px; grid-template-columns:1fr 1fr;">
       <button id="weightSave" class="btn b-success" type="button">💾 वजन सुरक्षित करें (Save Weights)</button>
@@ -711,13 +767,11 @@ const ADMOB_CONFIG = {
   rewarded: "ca-app-pub-7546176089076400/3275677784"
 };
 
-const INTERSTITIAL_COOLDOWN_MS = 60000; // 1 Minute Cooldown (Policy-Safe)
+const INTERSTITIAL_COOLDOWN_MS = 60000;
 
 function trackGAEvent(eventName, params = {}) {
   try {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, params);
-    }
+    if (typeof window.gtag === 'function') window.gtag('event', eventName, params);
   } catch (e) {}
 }
 
@@ -733,12 +787,7 @@ const AdMobBridge = {
       return;
     }
     let finished = false;
-    const triggerNext = () => {
-      if (!finished) {
-        finished = true;
-        if (onComplete) onComplete();
-      }
-    };
+    const triggerNext = () => { if (!finished) { finished = true; if (onComplete) onComplete(); } };
     try {
       if (window.AndroidBridge && window.AndroidBridge.showInterstitialAd) {
         this.lastInterstitialAt = now;
@@ -748,21 +797,12 @@ const AdMobBridge = {
         window.onInterstitialCompleted = () => { clearTimeout(failSafeTimer); triggerNext(); };
         window.onInterstitialFailed = () => { clearTimeout(failSafeTimer); triggerNext(); };
         window.AndroidBridge.showInterstitialAd(ADMOB_CONFIG.interstitial);
-      } else {
-        if (onComplete) onComplete();
-      }
-    } catch (e) {
-      triggerNext();
-    }
+      } else { if (onComplete) onComplete(); }
+    } catch (e) { triggerNext(); }
   },
   showRewarded(onRewardSuccess) {
     let finished = false;
-    const triggerSuccess = () => {
-      if (!finished) {
-        finished = true;
-        if (onRewardSuccess) onRewardSuccess();
-      }
-    };
+    const triggerSuccess = () => { if (!finished) { finished = true; if (onRewardSuccess) onRewardSuccess(); } };
     try {
       if (window.AndroidBridge && window.AndroidBridge.showRewardedAd) {
         const failSafeTimer = setTimeout(triggerSuccess, 45000);
@@ -772,12 +812,8 @@ const AdMobBridge = {
         window.onRewardedAdClosed = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
         window.onRewardFailed = () => { clearTimeout(failSafeTimer); triggerSuccess(); };
         window.AndroidBridge.showRewardedAd(ADMOB_CONFIG.rewarded);
-      } else {
-        triggerSuccess();
-      }
-    } catch (e) {
-      triggerSuccess();
-    }
+      } else { triggerSuccess(); }
+    } catch (e) { triggerSuccess(); }
   }
 };
 
@@ -912,12 +948,12 @@ function applySutRounding(valInInches, profileType, isWidth) {
 }
 
 const DEFAULT_RULES_CONFIG = {
-  D2: { arw: 500, lr: 100, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -4.1, glassH_offset: -4.1, ShutterW: { formula: 'W / 2', qty: 4, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 4, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' } },
-  D3: { arw: 700, lr: 120, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -4.1, glassH_offset: -4.1, ShutterW: { formula: 'W / 2', qty: 6, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 6, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' } },
-  S2: { arw: 1000, lr: 130, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -1.5, glassH_offset: -4.1, ShutterW: { formula: '(W - 4) / 2', qty: 4, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 4, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' }, TrackStrip: { formula: 'W - 3.5', qty: 2, divisor: 0, base: 'W', stockLen: 192, rate: 800 } },
-  S3: { arw: 1500, lr: 150, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -1.5, glassH_offset: -4.1, ShutterW: { formula: '(W - 4) / 2', qty: 6, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 3, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 3, divisor: 0, base: 'H' }, TrackStrip: { formula: 'W - 3.5', qty: 3, divisor: 0, base: 'W', stockLen: 192, rate: 800 } },
-  N2: { arw: 200, lr: 80, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: 0.5, glassH_offset: -2.4, BearingBottomW: { formula: '(W - 6.2) / 2', qty: 4, divisor: 2, base: 'W' }, Handle: { formula: 'H - 1.4', qty: 2, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 1.4', qty: 2, divisor: 0, base: 'H' } },
-  N3: { arw: 300, lr: 80, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: 0.5, glassH_offset: -2.4, BearingBottomW: { formula: '(W - 6.2) / 2', qty: 6, divisor: 2, base: 'W' }, Handle: { formula: 'H - 1.4', qty: 3, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 1.4', qty: 3, divisor: 0, base: 'H' } }
+  D2: { arw: 500, lr: 100, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -4.1, glassH_offset: -4.1, glassW_base: 'ShutterW', glassH_base: 'ShutterH', ShutterW: { formula: 'W / 2', qty: 4, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 4, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' } },
+  D3: { arw: 700, lr: 120, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -4.1, glassH_offset: -4.1, glassW_base: 'ShutterW', glassH_base: 'ShutterH', ShutterW: { formula: 'W / 2', qty: 6, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 6, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' } },
+  S2: { arw: 1000, lr: 130, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -1.5, glassH_offset: -4.1, glassW_base: 'ShutterW', glassH_base: 'ShutterH', ShutterW: { formula: '(W - 4) / 2', qty: 4, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 4, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 2, divisor: 0, base: 'H' }, TrackStrip: { formula: 'W - 3.5', qty: 2, divisor: 0, base: 'W', stockLen: 192, rate: 800 } },
+  S3: { arw: 1500, lr: 150, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: -1.5, glassH_offset: -4.1, glassW_base: 'ShutterW', glassH_base: 'ShutterH', ShutterW: { formula: '(W - 4) / 2', qty: 6, divisor: 2, base: 'W' }, ShutterH: { formula: 'H - 2.5', qty: 3, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 2.5', qty: 3, divisor: 0, base: 'H' }, TrackStrip: { formula: 'W - 3.5', qty: 3, divisor: 0, base: 'W', stockLen: 192, rate: 800 } },
+  N2: { arw: 200, lr: 80, jaliRate: 0, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: 0.5, glassH_offset: -2.4, glassW_base: 'BearingBottomW', glassH_base: 'Handle', BearingBottomW: { formula: '(W - 6.2) / 2', qty: 4, divisor: 2, base: 'W' }, Handle: { formula: 'H - 1.4', qty: 2, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 1.4', qty: 2, divisor: 0, base: 'H' } },
+  N3: { arw: 300, lr: 80, jaliRate: 30, rubberWtFt: 0.025, rubberRate: 160, glassQty: 2, glassW_offset: 0.5, glassH_offset: -2.4, glassW_base: 'BearingBottomW', glassH_base: 'Handle', BearingBottomW: { formula: '(W - 6.2) / 2', qty: 6, divisor: 2, base: 'W' }, Handle: { formula: 'H - 1.4', qty: 3, divisor: 0, base: 'H' }, Interlock: { formula: 'H - 1.4', qty: 3, divisor: 0, base: 'H' } }
 };
 
 const DEFAULT_WEIGHTS = {
@@ -1015,7 +1051,7 @@ function getWindowPiecesAndGlass(W, H, mode, rules) {
   const included = rules.includedProfiles;
 
   for (const key in rules) {
-    if (['glassQty','glassW_offset','glassH_offset','glassW','glassH','arw','lr','jaliRate','rubberWtFt','rubberRate','hasJali','includedProfiles','trackType'].includes(key)) continue;
+    if (['glassQty','glassW_offset','glassH_offset','glassW_base','glassH_base','glassW','glassH','arw','lr','jaliRate','rubberWtFt','rubberRate','hasJali','includedProfiles','trackType'].includes(key)) continue;
     if (!isBuiltIn && Array.isArray(included) && !included.includes(key)) continue;
 
     const rule = rules[key];
@@ -1054,20 +1090,44 @@ function getWindowPiecesAndGlass(W, H, mode, rules) {
     pieces[key] = lenArr;
   }
 
-  let hasSashW = false, hasSashH = false;
-  if (isBuiltIn) { hasSashW = true; hasSashH = true; }
+  // GLASS WIDTH BASE SELECTION
+  let defaultWBase = 'W';
+  if (isBuiltIn) defaultWBase = (mode.startsWith('N')) ? 'BearingBottomW' : 'ShutterW';
   else if (Array.isArray(included)) {
-    hasSashW = included.some(p => p === 'ShutterW' || p === 'BearingBottomW');
-    hasSashH = included.some(p => p === 'ShutterH' || p === 'Handle');
+    if (included.includes('ShutterW')) defaultWBase = 'ShutterW';
+    else if (included.includes('BearingBottomW')) defaultWBase = 'BearingBottomW';
   } else {
-    hasSashW = !!(rules.ShutterW || rules.BearingBottomW);
-    hasSashH = !!(rules.ShutterH || rules.Handle);
+    if (rules.ShutterW) defaultWBase = 'ShutterW';
+    else if (rules.BearingBottomW) defaultWBase = 'BearingBottomW';
   }
 
-  const shutterW_val = hasSashW ? evaluateFormula(rules.ShutterW?.formula || rules.BearingBottomW?.formula || 'W / 2', W_shutter, H_shutter) : W_shutter;
-  const shutterH_val = hasSashH ? evaluateFormula(rules.ShutterH?.formula || rules.Handle?.formula || 'H', W_shutter, H_shutter) : H_shutter;
-  const rawGlassW = safeNum(shutterW_val) + parseSutOffset(rules.glassW_offset ?? -4.1);
-  const rawGlassH = safeNum(shutterH_val) + parseSutOffset(rules.glassH_offset ?? -4.1);
+  let defaultHBase = 'H';
+  if (isBuiltIn) defaultHBase = (mode.startsWith('N')) ? 'Handle' : 'ShutterH';
+  else if (Array.isArray(included)) {
+    if (included.includes('ShutterH')) defaultHBase = 'ShutterH';
+    else if (included.includes('Handle')) defaultHBase = 'Handle';
+  } else {
+    if (rules.ShutterH) defaultHBase = 'ShutterH';
+    else if (rules.Handle) defaultHBase = 'Handle';
+  }
+
+  const chosenWBase = rules.glassW_base || defaultWBase;
+  const chosenHBase = rules.glassH_base || defaultHBase;
+
+  let baseW_val = W_shutter;
+  if (chosenWBase !== 'W' && rules[chosenWBase]?.formula) {
+    const evW = evaluateFormula(rules[chosenWBase].formula, W_shutter, H_shutter);
+    if (!isNaN(evW)) baseW_val = evW;
+  }
+
+  let baseH_val = H_shutter;
+  if (chosenHBase !== 'H' && rules[chosenHBase]?.formula) {
+    const evH = evaluateFormula(rules[chosenHBase].formula, W_shutter, H_shutter);
+    if (!isNaN(evH)) baseH_val = evH;
+  }
+
+  const rawGlassW = safeNum(baseW_val) + parseSutOffset(rules.glassW_offset ?? -4.1);
+  const rawGlassH = safeNum(baseH_val) + parseSutOffset(rules.glassH_offset ?? -4.1);
 
   return {
     pieces, originalLengths,
@@ -1416,11 +1476,20 @@ function runCalculationEngine(reqBody) {
   };
 }
   // ==========================================
-// 2. APP STATE, THEMED DIALOGS, ROLLOUT & UI
+// 2. APP STATE, EDITABLE MODES, DIALOGS & UI
 // ==========================================
 const $ = (s, r=document)=>r.querySelector(s);
 const $$ = (s, r=document)=>Array.from(r.querySelectorAll(s));
 function deepClone(obj) { try { return obj === undefined ? undefined : JSON.parse(JSON.stringify(obj)); } catch(e) { return null; } }
+
+const DEFAULT_MODE_LABELS = {
+  D2: 'D2 (Domal 2 Track)',
+  D3: 'D3 (Domal 3 Track)',
+  S2: 'S2 (Slim 2 Track)',
+  S3: 'S3 (Slim 3 Track)',
+  N2: 'N2 (Normal 2 Track)',
+  N3: 'N3 (Normal 3 Track)'
+};
 
 function showThemeAlert(title, msg, type = 'info') {
   const modal = $('#appThemeDialogModal');
@@ -1484,6 +1553,8 @@ const LS = {
   setStock(obj){ localStorage.setItem('fs_stock_map', JSON.stringify(obj)); },
   getCustomModes(){ try{ return JSON.parse(localStorage.getItem('fs_custom_modes')||'[]'); }catch(e){ return []; } },
   setCustomModes(arr){ localStorage.setItem('fs_custom_modes', JSON.stringify(arr)); },
+  getModeLabels(){ try{ return JSON.parse(localStorage.getItem('fs_mode_labels')||'{}'); }catch(e){ return {}; } },
+  setModeLabels(obj){ localStorage.setItem('fs_mode_labels', JSON.stringify(obj)); },
   getLang(){ return localStorage.getItem('fs_app_lang') || 'hi_en'; },
   setLang(v){ localStorage.setItem('fs_app_lang', v); },
   getZoom(){ return Math.max(60, Math.min(100, parseInt(localStorage.getItem('fs_ui_zoom')||'100', 10) || 100)); },
@@ -1502,12 +1573,18 @@ const STATE = {
   companyName: 'WindowCraft Pro', unitMode: 'inch', mode: 'D3', sqftMode: '6step',
   glassMode: LS.getGlassMode(), weightMode: '4ft_step',
   customRules: LS.getRules(), stockMap: LS.getStock(), customModes: LS.getCustomModes(),
+  modeLabels: LS.getModeLabels(),
   currentRulesTab: 'D3', currentWeightTab: 'D3', optStrategy: {}, serverData: null, pdfCount: 0,
-  pendingPdfType: null, pendingPdfSnapshot: null, stockDeducted: false,
+  pendingPdfType: null, pendingPdfSnapshot: null, lastCustomerName: '', stockDeducted: false,
   activeProjectId: null, activeProjectName: '', homeBackup: null,
-  lastFlightSnapshot: null, rolloutAnimId: null,
+  lastFlightSnapshot: null, rolloutAnimId: null, renamingModeCode: null,
   lang: LS.getLang(), zoom: LS.getZoom()
 };
+
+function getModeLabel(code) {
+  if (!code) return '';
+  return (STATE.modeLabels && STATE.modeLabels[code]) ? STATE.modeLabels[code] : (DEFAULT_MODE_LABELS[code] || code);
+}
 
 function setStatus(msg){
   const l = STATE.lang;
@@ -1577,8 +1654,9 @@ function captureCurrentWorkspaceState(includeServerData = false) {
     mrc: $('#mrcInput').value, woolpileRate: $('#woolpileRateInput').value, gr: $('#grInput').value,
     mode: STATE.mode, sqftMode: STATE.sqftMode, glassMode: STATE.glassMode, weightMode: STATE.weightMode,
     optStrategy: deepClone(STATE.optStrategy) || {}, customRules: deepClone(STATE.customRules) || {},
-    customModes: deepClone(STATE.customModes) || [], weights: deepClone(LS.getWeights()) || {},
-    stockMap: deepClone(LS.getStock()) || {}, stockDeducted: !!STATE.stockDeducted
+    customModes: deepClone(STATE.customModes) || [], modeLabels: deepClone(STATE.modeLabels) || {},
+    weights: deepClone(LS.getWeights()) || {}, stockMap: deepClone(LS.getStock()) || {},
+    stockDeducted: !!STATE.stockDeducted
   };
   if (includeServerData) snap.serverData = deepClone(STATE.serverData);
   return snap;
@@ -1611,6 +1689,11 @@ function applyWorkspaceState(snap) {
   STATE.customModes = deepClone(snap.customModes) || [];
   LS.setCustomModes(STATE.customModes);
 
+  if (snap.modeLabels) {
+    STATE.modeLabels = deepClone(snap.modeLabels) || {};
+    LS.setModeLabels(STATE.modeLabels);
+  }
+
   const w = deepClone(snap.weights) || {};
   for (const m in DEFAULT_WEIGHTS) { if (!w[m]) w[m] = deepClone(DEFAULT_WEIGHTS[m]); }
   LS.setWeights(w);
@@ -1623,11 +1706,16 @@ function applyWorkspaceState(snap) {
 
   saveInputs(); updateModeDropdownsAndTabs(); updateHeaderCompany(); applyLanguageUI();
   updateWeightButtonLabel(); updateGlassModeButtonLabel(); updateSqftButtonLabel();
-  $('#modePill').textContent = `Mode: ${STATE.mode}`;
-  $('#modeBtn').textContent = `${STATE.mode} Mode (मोड बदलें / Switch Mode)`;
+  updateModeButtonDisplay();
 
   if (STATE.serverData) renderReportTables(STATE.serverData, false);
   else clearReportView();
+}
+
+function updateModeButtonDisplay() {
+  const lbl = getModeLabel(STATE.mode);
+  if ($('#modePill')) $('#modePill').textContent = `Mode: ${lbl}`;
+  if ($('#modeBtn')) $('#modeBtn').textContent = `${lbl} (बदलें)`;
 }
 
 function updateActiveProjectBannerUI() {
@@ -1652,7 +1740,7 @@ function saveActiveProjectToHistory(showToast = false) {
   list[idx] = {
     ...list[idx],
     dateStr: new Date().toLocaleString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }),
-    mode: STATE.mode, unitMode: STATE.unitMode, companyName: STATE.companyName,
+    mode: STATE.mode, modeLabel: getModeLabel(STATE.mode), unitMode: STATE.unitMode, companyName: STATE.companyName,
     glassMode: STATE.glassMode, sqftMode: STATE.sqftMode, weightMode: STATE.weightMode,
     serverData: deepClone(STATE.serverData), workspace: snap
   };
@@ -1693,7 +1781,8 @@ function openHistoryProjectForEdit(id) {
       gr: item.serverData?.totals?.glassRate ?? '60', mode: item.mode || 'D3', sqftMode: item.sqftMode || '6step',
       glassMode: item.glassMode || 'normal_6step', weightMode: item.weightMode || '4ft_step',
       optStrategy: {}, customRules: deepClone(LS.getRules()), customModes: deepClone(LS.getCustomModes()),
-      weights: deepClone(LS.getWeights()), stockMap: {}, serverData: deepClone(item.serverData) || null, stockDeducted: false
+      modeLabels: deepClone(LS.getModeLabels()), weights: deepClone(LS.getWeights()), stockMap: {},
+      serverData: deepClone(item.serverData) || null, stockDeducted: false
     };
   }
 
@@ -1876,6 +1965,7 @@ function applyLanguageUI() {
     $('#settingsClose').textContent = '✔️ सेटिंग्स सेव और बंद करें (Close)';
   }
   updateGlassModeButtonLabel();
+  updateModeButtonDisplay();
 }
 
 function updateWeightButtonLabel() {
@@ -1918,43 +2008,72 @@ function convertUnitModeToggle() {
 
 function getAllModesList(){ return ['D2', 'D3', 'S2', 'S3', 'N2', 'N3', ...(STATE.customModes || [])]; }
 
+function openRenameModeModal(code) {
+  STATE.renamingModeCode = code;
+  $('#renameModeInput').value = getModeLabel(code);
+  $('#renameModeModal').classList.add('open');
+  setTimeout(() => { if ($('#renameModeInput')) $('#renameModeInput').focus(); }, 80);
+}
+
+// PROFESSIONAL LIST VIEW + DROPDOWN MODE SELECTORS (NO CROWDED TABS)
 function updateModeDropdownsAndTabs(){
   const modes = getAllModesList();
-  const dropdown = $('#modeDropdown');
-  if (dropdown) {
-    dropdown.innerHTML = '';
+
+  // 1. Home Page Large List View Modal
+  const listWrap = $('#modePickerList');
+  if (listWrap) {
+    listWrap.innerHTML = '';
     modes.forEach(m => {
-      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn'; btn.textContent = m;
-      btn.onclick = (e) => {
-        e.stopPropagation();
+      const row = document.createElement('div');
+      row.className = 'mode-list-row' + (m === STATE.mode ? ' active' : '');
+      const lbl = getModeLabel(m);
+      const safeLbl = lbl.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      row.innerHTML = `
+        <div class="mode-list-info">
+          <span class="mode-code-chip">${m}</span>
+          <span class="mode-list-name">${safeLbl} ${m === STATE.mode ? '✓' : ''}</span>
+        </div>
+        <button class="mode-edit-btn" type="button">✏️ नाम</button>
+      `;
+      row.onclick = () => {
         STATE.mode = m; STATE.currentRulesTab = m; STATE.currentWeightTab = m;
-        $('#modeBtn').textContent = `${m} Mode (मोड बदलें / Switch Mode)`; $('#modePill').textContent = `Mode: ${m}`;
-        dropdown.classList.remove('open');
+        updateModeButtonDisplay();
+        $('#modePickerModal').classList.remove('open');
         saveInputs();
         if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
-        setStatus(`Mode ${m} selected — Press Calculate`);
+        setStatus(`Mode ${getModeLabel(m)} selected — Press Calculate`);
       };
-      dropdown.appendChild(btn);
+      row.querySelector('.mode-edit-btn').onclick = (e) => {
+        e.stopPropagation();
+        openRenameModeModal(m);
+      };
+      listWrap.appendChild(row);
     });
   }
-  const rTabs = $('#rulesTabContainer');
-  if (rTabs) {
-    rTabs.innerHTML = '';
+
+  // 2. Cutting Rules Professional Select Dropdown
+  const rSel = $('#rulesModeSelect');
+  if (rSel) {
+    rSel.innerHTML = '';
     modes.forEach(m => {
-      const btn = document.createElement('button'); btn.type = 'button'; btn.dataset.mode = m;
-      btn.className = 'tab' + (m === STATE.currentRulesTab ? ' active' : ''); btn.textContent = m;
-      btn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); STATE.currentRulesTab = m; $$('#rulesTabContainer .tab').forEach(x => x.classList.toggle('active', x.dataset.mode === m)); buildRulesUI(m); };
-      rTabs.appendChild(btn);
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.textContent = `${getModeLabel(m)} [${m}]`;
+      if (m === STATE.currentRulesTab) opt.selected = true;
+      rSel.appendChild(opt);
     });
   }
-  const wTabs = $('#weightTabContainer');
-  if (wTabs) {
-    wTabs.innerHTML = '';
+
+  // 3. Profile Weights Professional Select Dropdown
+  const wSel = $('#weightModeSelect');
+  if (wSel) {
+    wSel.innerHTML = '';
     modes.forEach(m => {
-      const btn = document.createElement('button'); btn.type = 'button'; btn.dataset.mode = m;
-      btn.className = 'tab' + (m === STATE.currentWeightTab ? ' active' : ''); btn.textContent = m;
-      btn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); STATE.currentWeightTab = m; $$('#weightTabContainer .tab').forEach(x => x.classList.toggle('active', x.dataset.mode === m)); buildWeightUI(m); };
-      wTabs.appendChild(btn);
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.textContent = `${getModeLabel(m)} [${m}]`;
+      if (m === STATE.currentWeightTab) opt.selected = true;
+      wSel.appendChild(opt);
     });
   }
 }
@@ -2162,7 +2281,6 @@ function renderReportTables(data, animateRollout = false) {
   if (STATE.glassMode === 'toughened_1inch') glassModeTag = ' (1" टफ़न)';
   else if (STATE.glassMode === 'toughened_2inch') glassModeTag = ' (2" टफ़न)';
 
-  // 1. DETAILED EXPENSE BREAKDOWN
   const expWrap = $('#expenseSummaryWrap'); expWrap.innerHTML = '';
   const labourTag = t.hasMinLabourApplied ? (l === 'hi' ? ' [Min 12.5 नियम लागू]' : ' [Min 12.5 Sq.Ft Applied]') : '';
   const eRows = [
@@ -2177,7 +2295,6 @@ function renderReportTables(data, animateRollout = false) {
   if (parseFloat(t.trackStripTotalCost) > 0) eRows.push([l === 'hi' ? "ट्रैक पट्टी खर्च" : "Track Strip Cost", `Rs. ${t.trackStripTotalCost}`]);
   expWrap.appendChild(buildTable([l === 'hi' ? "खर्च विवरण" : "Expense Description", l === 'hi' ? "रकम (₹)" : "Amount (Rs.)"], eRows));
 
-  // 2. PROFILE BARS & WEIGHT SUMMARY
   const barWrap = $('#barSummaryWrap'); barWrap.innerHTML = '';
   const barRows = data.barSummary.rows.map(r => [...r]);
   barRows.push([
@@ -2192,13 +2309,11 @@ function renderReportTables(data, animateRollout = false) {
     : ["Profile / Bar", "Bars", "Full Bar Wt", "Purchase Cost (खरीद ₹)", "Stock Wt (स्टॉक)", "Used Wt (इस्तेमाल)", "Billed Wt (बिलिंग)", "Billed Cost (लागत ₹)"]);
   barWrap.appendChild(buildTable(barHeaders, barRows));
 
-  // 3. WINDOW SIZES & GLASS
   const winWrap = $('#windowSizeGlassDetails'); winWrap.innerHTML = '';
-  const winRows = data.sizes.map(g => [ `W${g.window} (${g.mode})`, g.sizeFmt, g.winSqFt, `${g.widthFmt} x ${g.heightFmt}`, String(g.qty), g.totalGlassSq ]);
+  const winRows = data.sizes.map(g => [ `W${g.window} (${getModeLabel(g.mode)})`, g.sizeFmt, g.winSqFt, `${g.widthFmt} x ${g.heightFmt}`, String(g.qty), g.totalGlassSq ]);
   const winHeaders = l === 'hi' ? ["विंडो # (Mode)", "विंडो साइज", "वर्ग फुट", "कांच साइज", "संख्या", `कांच वर्ग फुट${glassModeTag}`] : ["Win # (Mode)", "Window Size", "Sq.Ft", "Glass Size", "Qty", `Total Glass Sq.Ft${glassModeTag}`];
   winWrap.appendChild(buildTable(winHeaders, winRows, 100));
 
-  // 4. PROFILE CUT LENGTHS
   const cutDetailWrap = $('#windowDetails'); cutDetailWrap.innerHTML = '';
   if (data.windowCutDetails && data.windowCutDetails.length) {
     const cdRows = data.windowCutDetails.map(cd => {
@@ -2216,7 +2331,6 @@ function renderReportTables(data, animateRollout = false) {
     cutDetailWrap.appendChild(buildTable(cdHeaders, cdRows, 100));
   }
 
-  // 5. CUTTING PLAN
   const cutWrap = $('#cutPlan'); cutWrap.innerHTML = '';
   const hasAnyUsedStock = Object.values(data.cutPlans || {}).some(p => p.usedFromStock && p.usedFromStock.length > 0);
   if (hasAnyUsedStock) {
@@ -2281,9 +2395,19 @@ function renderReportTables(data, animateRollout = false) {
   if (flightSnap) requestAnimationFrame(() => animateMovedCutPieces(flightSnap));
 }
 
+function getProfileNiceName(k) {
+  const map = {
+    ShutterW: 'Shutter (W)', BearingBottomW: 'Bearing Bottom (W)', ShutterH: 'Shutter (H)',
+    ClipW: 'Clip (W)', ClipH: 'Clip (H)', Handle: 'Handle (H)',
+    Interlock: 'Interlock (H)', TrackStrip: 'Track Strip (W)'
+  };
+  return map[k] || k;
+}
+
 function buildRulesUI(tabMode){
   STATE.currentRulesTab = tabMode;
-  $$('#rulesTabContainer .tab').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === tabMode));
+  if ($('#rulesModeSelect')) $('#rulesModeSelect').value = tabMode;
+
   const defaults = DEFAULT_RULES_CONFIG[tabMode] || DEFAULT_RULES_CONFIG.D3, custom = STATE.customRules[tabMode] || {};
   const body = $("#rulesBody"); body.innerHTML = "";
   const isBuiltIn = ['D2','D3','S2','S3','N2','N3'].includes(tabMode);
@@ -2297,13 +2421,6 @@ function buildRulesUI(tabMode){
     <div class="row" style="grid-template-columns:1fr 1fr;"><div class="group"><label class="lbl">कांच के पल्ले (Glass Qty)</label><input class="input wc-field" data-type="glassQty" type="number" value="${custom.glassQty ?? defaults.glassQty ?? 2}" /></div>${showJali ? `<div class="group"><label class="lbl">जाली का भाव (₹/Sq.Ft)</label><input class="input wc-field" data-type="jaliRate" type="number" value="${custom.jaliRate ?? defaults.jaliRate ?? 30}" /></div>` : ''}</div>`;
   body.appendChild(rateCard);
 
-  const glassWOff = getGlassOffset(custom.glassW_offset ?? custom.glassW ?? defaults.glassW_offset ?? defaults.glassW, -4.1);
-  const glassHOff = getGlassOffset(custom.glassH_offset ?? custom.glassH ?? defaults.glassH_offset ?? defaults.glassH, -4.1);
-  const isMM = STATE.unitMode === 'mm';
-  const glassCard = document.createElement('div'); glassCard.className = 'wc-card';
-  glassCard.innerHTML = `<h4>🪟 2. कांच कटिंग नियम</h4><div class="row" style="grid-template-columns:1fr 1fr;"><div class="group"><label class="lbl">कांच चौड़ाई (+/- Sut)</label><input class="input wc-field" data-type="glassW_offset" type="text" value="${isMM ? safeFix(glassWOff * 25.4, 1) : fmtSutOffset(glassWOff)}" placeholder="e.g. -4.1" /></div><div class="group"><label class="lbl">कांच ऊंचाई (+/- Sut)</label><input class="input wc-field" data-type="glassH_offset" type="text" value="${isMM ? safeFix(glassHOff * 25.4, 1) : fmtSutOffset(glassHOff)}" placeholder="e.g. -4.1" /></div></div>`;
-  body.appendChild(glassCard);
-
   let keys = custom.includedProfiles ? custom.includedProfiles.slice() : [];
   if (!custom.includedProfiles) {
     keys = tabMode.startsWith('D') || tabMode.startsWith('S') ? ['ShutterW', 'ShutterH', 'Interlock'] : ['BearingBottomW', 'Handle', 'Interlock'];
@@ -2311,10 +2428,57 @@ function buildRulesUI(tabMode){
   }
   keys = keys.filter(k => !['Track','TopTrack','BottomTrack','TopBottomTrack','SideTrack'].includes(k));
 
+  // DYNAMIC GLASS BASE SECTIONS (ONLY SECTIONS USED IN THIS MODE'S WIDTH / HEIGHT)
+  const wOptions = [{ val: 'W', label: 'Track Width (Outer W)' }];
+  const hOptions = [{ val: 'H', label: 'Track Height (Outer H)' }];
+
+  keys.forEach(k => {
+    const defK = defaults[k] || {}, curK = custom[k] || defK;
+    const defBase = (k.toLowerCase().includes('w') || k === 'BearingBottomW' || k === 'TrackStrip') ? 'W' : 'H';
+    const partsK = parseFormulaToParts(curK.formula, defBase, 0);
+    const effBase = curK.base || partsK.base || defBase;
+
+    if (effBase === 'W' || k === 'ShutterW' || k === 'BearingBottomW' || k === 'ClipW' || k === 'TrackStrip') {
+      if (!wOptions.some(o => o.val === k)) wOptions.push({ val: k, label: getProfileNiceName(k) });
+    }
+    if (effBase === 'H' || k === 'ShutterH' || k === 'Handle' || k === 'Interlock' || k === 'ClipH') {
+      if (!hOptions.some(o => o.val === k)) hOptions.push({ val: k, label: getProfileNiceName(k) });
+    }
+  });
+
+  const defaultWBase = wOptions.some(o => o.val === 'ShutterW') ? 'ShutterW' : (wOptions.some(o => o.val === 'BearingBottomW') ? 'BearingBottomW' : 'W');
+  const defaultHBase = hOptions.some(o => o.val === 'ShutterH') ? 'ShutterH' : (hOptions.some(o => o.val === 'Handle') ? 'Handle' : 'H');
+
+  const chosenWBase = custom.glassW_base || defaults.glassW_base || defaultWBase;
+  const chosenHBase = custom.glassH_base || defaults.glassH_base || defaultHBase;
+
+  const glassWOff = getGlassOffset(custom.glassW_offset ?? custom.glassW ?? defaults.glassW_offset ?? defaults.glassW, -4.1);
+  const glassHOff = getGlassOffset(custom.glassH_offset ?? custom.glassH ?? defaults.glassH_offset ?? defaults.glassH, -4.1);
+  const isMM = STATE.unitMode === 'mm';
+
+  const wSelectHtml = wOptions.map(o => `<option value="${o.val}" ${chosenWBase === o.val ? 'selected' : ''}>${o.label}</option>`).join('');
+  const hSelectHtml = hOptions.map(o => `<option value="${o.val}" ${chosenHBase === o.val ? 'selected' : ''}>${o.label}</option>`).join('');
+
+  const glassCard = document.createElement('div'); glassCard.className = 'wc-card';
+  glassCard.innerHTML = `<h4>🪟 2. कांच कटिंग नियम (Glass Base & +/- Offset)</h4>
+    <div class="glass-base-box">
+      <div class="glass-base-grid">
+        <div class="group"><label class="lbl">चौड़ाई किस से (Width Base):</label><select class="input wc-field" data-type="glassW_base">${wSelectHtml}</select></div>
+        <div class="group"><label class="lbl">चौड़ाई (+/- Sut):</label><input class="input wc-field" data-type="glassW_offset" type="text" value="${isMM ? safeFix(glassWOff * 25.4, 1) : fmtSutOffset(glassWOff)}" placeholder="e.g. -4.1" /></div>
+      </div>
+    </div>
+    <div class="glass-base-box" style="margin-bottom:0;">
+      <div class="glass-base-grid">
+        <div class="group"><label class="lbl">ऊंचाई किस से (Height Base):</label><select class="input wc-field" data-type="glassH_base">${hSelectHtml}</select></div>
+        <div class="group"><label class="lbl">ऊंचाई (+/- Sut):</label><input class="input wc-field" data-type="glassH_offset" type="text" value="${isMM ? safeFix(glassHOff * 25.4, 1) : fmtSutOffset(glassHOff)}" placeholder="e.g. -4.1" /></div>
+      </div>
+    </div>`;
+  body.appendChild(glassCard);
+
   let secNum = 3;
   keys.forEach(key => {
     const def = defaults[key] || { formula: key.endsWith('W') ? 'W / 2' : 'H - 2.5', qty: 2 }, cur = custom[key] || def;
-    const isW = key.toLowerCase().includes('w') || key === 'BearingBottomW', isTrackStrip = key === 'TrackStrip', defaultBase = isW ? 'W' : 'H';
+    const isW = key.toLowerCase().includes('w') || key === 'BearingBottomW' || key === 'TrackStrip', isTrackStrip = key === 'TrackStrip', defaultBase = isW ? 'W' : 'H';
     const parts = parseFormulaToParts(cur.formula, defaultBase, 0);
     const chosenBase = cur.base || parts.base || defaultBase;
     const chosenDivisor = (cur.divisor !== undefined && cur.divisor !== null && cur.divisor !== '') ? cur.divisor : (parts.divisor ?? 0);
@@ -2338,7 +2502,7 @@ function buildRulesUI(tabMode){
 
 function buildWeightUI(tabMode){
   STATE.currentWeightTab = tabMode;
-  $$('#weightTabContainer .tab').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === tabMode));
+  if ($('#weightModeSelect')) $('#weightModeSelect').value = tabMode;
   const weightsAll = LS.getWeights(), stored = weightsAll[tabMode] || {}, defaults = DEFAULT_WEIGHTS[tabMode] || {}, body = $("#wcBody");
   body.innerHTML = "";
   getWeightTypesForMode(tabMode).forEach(tp => {
@@ -2400,8 +2564,7 @@ function hydrateView(animateRollout = true) {
     });
   }
 
-  $('#modePill').textContent = `Mode: ${STATE.mode}`;
-  $('#modeBtn').textContent = `${STATE.mode} Mode (मोड बदलें / Switch Mode)`;
+  updateModeButtonDisplay();
   setStatus(`Calculated in ${(t1 - t0).toFixed(1)}ms`);
 }
 
@@ -2431,11 +2594,12 @@ function renderHistoryList() {
 
     const t = item.serverData?.totals || item.totals || {};
     const partySafe = (item.partyName || 'Party').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const modeDisplay = getModeLabel(item.mode || 'D3');
     card.innerHTML = `
       <div class="history-card-top">
         <div>
           <div class="history-party-name">👤 ${partySafe} ${isCurrent ? '<span style="font-size:0.70rem; background:#2563eb; color:#fff; padding:2px 7px; border-radius:999px;">OPEN</span>' : ''}</div>
-          <div class="history-meta">📅 ${item.dateStr || ''} | Mode: ${item.mode || 'D3'} | Windows: ${t.windowsCount || 0} Nos (${t.totalWindowSqFt || 0} Sq.Ft)</div>
+          <div class="history-meta">📅 ${item.dateStr || ''} | Mode: ${modeDisplay} | Windows: ${t.windowsCount || 0} Nos (${t.totalWindowSqFt || 0} Sq.Ft)</div>
         </div>
         <button class="hist-dots-btn" type="button" title="Options">⋮</button>
       </div>
@@ -2476,8 +2640,10 @@ function renderHistoryList() {
     const openPdfModal = (type, suffix) => {
       if (!item.serverData) { showThemeAlert('सूचना', '⚠️ पहले इस प्रोजेक्ट को खोलकर Calculate करें!', 'danger'); return; }
       STATE.pendingPdfType = type;
-      STATE.pendingPdfSnapshot = { data: item.serverData, meta: { companyName: item.companyName || STATE.companyName, mode: item.mode || STATE.mode, unitMode: item.unitMode || STATE.unitMode, glassMode: item.glassMode || STATE.glassMode, sqftMode: item.sqftMode || STATE.sqftMode } };
+      STATE.pendingPdfSnapshot = { data: item.serverData, meta: { companyName: item.companyName || STATE.companyName, mode: item.mode || STATE.mode, unitMode: item.unitMode || STATE.unitMode, glassMode: item.glassMode || STATE.glassMode, sqftMode: item.sqftMode || STATE.sqftMode, customerName: item.partyName || '' } };
+      $('#pdfCustomerDisplayInput').value = item.partyName || '';
       $('#pdfCustomNameInput').value = `${cleanPartyFile}_${suffix}.pdf`;
+      $('#pdfCustomNameInput').dataset.manual = 'false';
       $('#pdfNameModal').classList.add('open');
     };
     card.querySelector('.hist-cut-pdf').onclick = (e) => { e.stopPropagation(); openPdfModal('cut', 'CutReport'); };
@@ -2487,7 +2653,7 @@ function renderHistoryList() {
 }
 
 // ==========================================
-// 4. PDF GENERATION & SAVE
+// 4. PDF GENERATION & SAVE (WITH CUSTOMER NAME)
 // ==========================================
 function saveOrDownloadPdf(doc, fileName) {
   try {
@@ -2514,13 +2680,16 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
   try {
     const dataToUse = customData || STATE.serverData;
     if (!dataToUse) { showThemeAlert('सूचना', "⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!", 'danger'); return; }
-    const meta = customMeta || { companyName: STATE.companyName, mode: STATE.mode, unitMode: STATE.unitMode, glassMode: STATE.glassMode, sqftMode: STATE.sqftMode };
+    const meta = customMeta || { companyName: STATE.companyName, mode: STATE.mode, unitMode: STATE.unitMode, glassMode: STATE.glassMode, sqftMode: STATE.sqftMode, customerName: STATE.lastCustomerName || '' };
     const company = meta.companyName || "WindowCraft Pro", jsPDFConstructor = window.jspdf ? window.jspdf.jsPDF : window.jsPDF;
     const doc = new jsPDFConstructor({ unit: 'pt', format: 'a4' }), pageHeight = doc.internal.pageSize.getHeight(), dateStr = new Date().toLocaleDateString('en-GB');
+    const custName = (meta.customerName || '').trim();
 
     let glassModeText = 'Normal 6" Step';
     if (meta.glassMode === 'toughened_1inch') glassModeText = '1" Tuffen (+1" W&H)';
     else if (meta.glassMode === 'toughened_2inch') glassModeText = '2" Tuffen (+2" W&H)';
+
+    const topOffset = custName ? 76 : 65;
 
     function drawPdfHeader(doc, pageNum) {
       doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(0, 0, 0);
@@ -2528,16 +2697,22 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
       doc.setFontSize(9.5); doc.text('DETAILED COST ESTIMATION & BILLING QUOTATION', 297, 39, { align: 'center' });
       doc.setLineWidth(1.2); doc.setDrawColor(0, 0, 0); doc.line(35, 45, 560, 45);
       doc.setFontSize(8.5);
-      doc.text(`Project Mode: ${meta.mode} (${meta.unitMode.toUpperCase()}) | Glass Mode: ${glassModeText}`, 35, 55);
-      doc.text(`Date: ${dateStr}  |  Page ${pageNum}`, 560, 55, { align: 'right' });
+      if (custName) {
+        doc.text(`Customer: ${custName}`, 35, 56);
+        doc.text(`Date: ${dateStr}  |  Page ${pageNum}`, 560, 56, { align: 'right' });
+        doc.text(`Project Mode: ${getModeLabel(meta.mode)} (${meta.unitMode.toUpperCase()}) | Glass Mode: ${glassModeText}`, 35, 67);
+      } else {
+        doc.text(`Project Mode: ${getModeLabel(meta.mode)} (${meta.unitMode.toUpperCase()}) | Glass Mode: ${glassModeText}`, 35, 55);
+        doc.text(`Date: ${dateStr}  |  Page ${pageNum}`, 560, 55, { align: 'right' });
+      }
     }
 
-    drawPdfHeader(doc, 1); let currentY = 62;
+    drawPdfHeader(doc, 1); let currentY = topOffset;
     const tableBaseStyles = {
       theme: 'grid',
       styles: { fontSize: 8.2, cellPadding: 4.0, textColor: [0, 0, 0], lineColor: [0, 0, 0], lineWidth: 0.8, font: 'helvetica', fontStyle: 'bold', halign: 'left' },
       headStyles: { fillColor: [225, 225, 225], textColor: [0, 0, 0], fontStyle: 'bold', fontSize: 8.6, lineColor: [0, 0, 0], lineWidth: 0.9, halign: 'left' },
-      margin: { left: 35, right: 35, top: 65, bottom: 35 }
+      margin: { left: 35, right: 35, top: topOffset, bottom: 35 }
     };
 
     const t = dataToUse.totals || {};
@@ -2567,13 +2742,13 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
 
     const pdfBarRows = (dataToUse.barSummary?.rows || []).map(r => [r[0], r[1], r[2], r[3], r[5], r[6], r[7]]);
     pdfBarRows.push(["TOTAL SUMMARY", `${dataToUse.barSummary?.grandBars} Bars`, `${dataToUse.barSummary?.grandFullBarWeight} kg`, `Rs. ${dataToUse.barSummary?.grandPurchaseCost}`, `${dataToUse.barSummary?.grandUsedWeight} kg`, `${dataToUse.barSummary?.grandWeight} kg`, `Rs. ${dataToUse.barSummary?.totalCost}`]);
-    if (currentY + 100 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
+    if (currentY + 100 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = topOffset; }
     doc.autoTable({ ...tableBaseStyles, startY: currentY, head: [[{ content: '4. Profile Bars & Weight Summary', colSpan: 7, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }], ["Profile / Bar", "Bars", "Full Bar Wt", "Purchase Cost", "Used Wt", "Billed Wt", "Billed Cost"]], body: pdfBarRows, columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'right' }, 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right' }, 6: { halign: 'right', fontStyle: 'bold' } }, didParseCell: (d) => { if (d.section === 'body' && d.row.index === pdfBarRows.length - 1) { d.cell.styles.fontStyle = 'bold'; d.cell.styles.fontSize = 8.5; d.cell.styles.fillColor = [225, 225, 225]; } } });
     currentY = doc.lastAutoTable.finalY + 10;
 
     const winBreakdowns = dataToUse.windowBreakdowns || [];
     if (winBreakdowns.length > 0) {
-      if (currentY + 110 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
+      if (currentY + 110 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = topOffset; }
       let sumWinArea = 0, sumLabourCost = 0, sumGlassArea = 0, sumGlassCost = 0, sumOtherCost = 0, sumMetalWt = 0, sumMetalCost = 0, sumTotalWinCost = 0;
       const wbPdfRows = winBreakdowns.map(wb => {
         sumWinArea += safeNum(wb.winSqFt); sumLabourCost += safeNum(wb.labourCost); sumGlassArea += safeNum(wb.glassSqFt); sumGlassCost += safeNum(wb.glassCost); sumOtherCost += safeNum(wb.otherAccCost); sumMetalWt += safeNum(wb.metalWeight); sumMetalCost += safeNum(wb.metalCost); sumTotalWinCost += safeNum(wb.totalCost);
@@ -2587,7 +2762,7 @@ function generateBillPDF(fileName, customData = null, customMeta = null) {
 
     const pdfScrapRows = (dataToUse.scrapSummary?.rows || []).map(r => [r[0], r[1], r[2], r[3], r[4]]);
     pdfScrapRows.push([ "TOTAL SUMMARY", "—", `${dataToUse.scrapSummary?.grandUsefulWeight} kg`, "—", `${dataToUse.scrapSummary?.grandScrapWeight} kg` ]);
-    if (currentY + 90 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
+    if (currentY + 90 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = topOffset; }
     doc.autoTable({ ...tableBaseStyles, startY: currentY, head: [[{ content: '6. Scrap & Usable Offcuts Analysis', colSpan: 5, styles: { halign: 'left', fontStyle: 'bold', fontSize: 9.0, fillColor: [215, 215, 215], textColor: [0, 0, 0] } }], ["Profile / Bar", "Useful Pcs (>=24\")", "Useful Wt", "Scrap Pcs (<24\")", "Scrap Wt"]], body: pdfScrapRows, columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'right' }, 3: { halign: 'left' }, 4: { halign: 'right' } }, didParseCell: (d) => { if (d.section === 'body' && d.row.index === pdfScrapRows.length - 1) { d.cell.styles.fontStyle = 'bold'; d.cell.styles.fontSize = 8.5; d.cell.styles.fillColor = [225, 225, 225]; } } });
 
     const totalPages = doc.internal.getNumberOfPages();
@@ -2601,29 +2776,39 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
   try {
     const dataToUse = customData || STATE.serverData;
     if (!dataToUse) { showThemeAlert('सूचना', "⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!", 'danger'); return; }
-    const meta = customMeta || { companyName: STATE.companyName, mode: STATE.mode, unitMode: STATE.unitMode, glassMode: STATE.glassMode, sqftMode: STATE.sqftMode };
+    const meta = customMeta || { companyName: STATE.companyName, mode: STATE.mode, unitMode: STATE.unitMode, glassMode: STATE.glassMode, sqftMode: STATE.sqftMode, customerName: STATE.lastCustomerName || '' };
     const company = meta.companyName || "WindowCraft Pro", jsPDFConstructor = window.jspdf ? window.jspdf.jsPDF : window.jsPDF;
     const doc = new jsPDFConstructor({ unit: 'pt', format: 'a4' }), pageHeight = doc.internal.pageSize.getHeight(), dateStr = new Date().toLocaleDateString('en-GB');
+    const custName = (meta.customerName || '').trim();
 
     let glassModeText = 'Normal 6" Step';
     if (meta.glassMode === 'toughened_1inch') glassModeText = '1" Tuffen (+1" W&H)';
     else if (meta.glassMode === 'toughened_2inch') glassModeText = '2" Tuffen (+2" W&H)';
+
+    const topOffset = custName ? 76 : 65;
 
     function drawPdfHeader(doc, pageNum) {
       doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(0, 0, 0);
       doc.text(company.toUpperCase(), 297, 26, { align: 'center' });
       doc.setFontSize(9.5); doc.text('FABRICATION & CUTTING REPORT', 297, 39, { align: 'center' });
       doc.setLineWidth(1.2); doc.setDrawColor(0, 0, 0); doc.line(35, 45, 560, 45);
-      doc.setFontSize(8.5); doc.text(`Project Mode: ${meta.mode} (${meta.unitMode.toUpperCase()}) | Glass: ${glassModeText}`, 35, 55);
-      doc.text(`Date: ${dateStr}  |  Page ${pageNum}`, 560, 55, { align: 'right' });
+      doc.setFontSize(8.5);
+      if (custName) {
+        doc.text(`Customer: ${custName}`, 35, 56);
+        doc.text(`Date: ${dateStr}  |  Page ${pageNum}`, 560, 56, { align: 'right' });
+        doc.text(`Project Mode: ${getModeLabel(meta.mode)} (${meta.unitMode.toUpperCase()}) | Glass: ${glassModeText}`, 35, 67);
+      } else {
+        doc.text(`Project Mode: ${getModeLabel(meta.mode)} (${meta.unitMode.toUpperCase()}) | Glass: ${glassModeText}`, 35, 55);
+        doc.text(`Date: ${dateStr}  |  Page ${pageNum}`, 560, 55, { align: 'right' });
+      }
     }
 
-    drawPdfHeader(doc, 1); let currentY = 62;
+    drawPdfHeader(doc, 1); let currentY = topOffset;
     const tableBaseStyles = {
       theme: 'grid',
       styles: { fontSize: 8.0, cellPadding: 4.0, textColor: [0, 0, 0], lineColor: [0, 0, 0], lineWidth: 0.8, font: 'helvetica', fontStyle: 'bold', halign: 'left' },
       headStyles: { fillColor: [225, 225, 225], textColor: [0, 0, 0], fontStyle: 'bold', lineColor: [0, 0, 0], lineWidth: 0.9, halign: 'left' },
-      margin: { left: 35, right: 35, top: 65, bottom: 35 }
+      margin: { left: 35, right: 35, top: topOffset, bottom: 35 }
     };
 
     const wsRows = (dataToUse.sizes || []).map(g => [ `W${g.window} (${g.mode})`, g.sizeFmt, g.winSqFt, `${g.widthFmt} x ${g.heightFmt}`, String(g.qty), g.totalGlassSq ]);
@@ -2646,7 +2831,7 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
         const cW = fmtQty(orig.ClipW, 'ClipW'), cH = fmtQty(orig.ClipH, 'ClipH');
         return [cd.id, trackW, trackH, sW, sH, iH, (cW || cH) ? `W:${cW || '-'}, H:${cH || '-'}` : (fmtQty(orig.TrackStrip, 'TrackStrip') || '-')];
       });
-      if (currentY + 80 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
+      if (currentY + 80 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = topOffset; }
       doc.autoTable({ ...tableBaseStyles, startY: currentY, head: [[{ content: '2. Profile Cut Lengths', colSpan: 7, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }], ["Win #", "Track (W)", "Track (H)", "Shutter (W)", "Shutter (H)", "Interlock (H)", "Strip / Clip"]], body: cdRows });
       currentY = doc.lastAutoTable.finalY + 10;
     }
@@ -2656,12 +2841,12 @@ function generateFabricationPDF(fileName, customData = null, customMeta = null) 
       const hasBins = plan.bins && plan.bins.length > 0, hasStock = plan.usedFromStock && plan.usedFromStock.length > 0;
       if (!hasBins && !hasStock) return;
       if (hasStock) {
-        if (currentY + 70 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
+        if (currentY + 70 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = topOffset; }
         doc.autoTable({ ...tableBaseStyles, styles: { ...tableBaseStyles.styles, cellPadding: 4.0, fontSize: 7.8 }, startY: currentY, head: [[{ content: `${planIndex++}. Stock Cutting Plan - ${type} (Available Stock Used)`, colSpan: 3, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }], ["Stock Piece", "Pieces (ID)", "Leftover"]], body: plan.usedFromStock.map(u => [u.origFmt, u.cutsStr, u.leftFmt]), columnStyles: { 0: { halign: 'left', cellWidth: 70 }, 1: { halign: 'left' }, 2: { halign: 'center', cellWidth: 65 } } });
         currentY = doc.lastAutoTable.finalY + 8;
       }
       if (hasBins) {
-        if (currentY + 70 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = 65; }
+        if (currentY + 70 > pageHeight - 35) { doc.addPage(); drawPdfHeader(doc, doc.internal.getNumberOfPages()); currentY = topOffset; }
         doc.autoTable({ ...tableBaseStyles, styles: { ...tableBaseStyles.styles, cellPadding: 4.0, fontSize: 7.8 }, startY: currentY, head: [[{ content: `${planIndex++}. Cutting Plan - ${type} (Stock: ${plan.stockLenFmt})`, colSpan: 4, styles: { halign: 'left', fontStyle: 'bold', fillColor: [215, 215, 215] } }], ["Bar #", "Pieces (ID)", "Used", "Leftover"]], body: plan.bins.map((b, i) => [`Bar ${i + 1}`, b.cutsStr, b.usedFmt, b.wasteFmt]), columnStyles: { 0: { halign: 'left', cellWidth: 50 }, 1: { halign: 'left' }, 2: { halign: 'center', cellWidth: 55 }, 3: { halign: 'center', cellWidth: 55 } } });
         currentY = doc.lastAutoTable.finalY + 10;
       }
@@ -2695,6 +2880,34 @@ function bindEvents(){
     }
   });
 
+  // MODE PICKER MODAL (LARGE LIST VIEW) + RENAME MODE
+  $('#modeBtn').onclick = () => {
+    updateModeDropdownsAndTabs();
+    $('#modePickerModal').classList.add('open');
+  };
+  $('#modePickerCloseBtn').onclick = () => { $('#modePickerModal').classList.remove('open'); };
+
+  $('#renameModeSaveBtn').onclick = () => {
+    const code = STATE.renamingModeCode;
+    if (!code) return;
+    const newName = $('#renameModeInput').value.trim();
+    if (!newName) { showThemeAlert('नाम लिखें', '⚠️ कृपया मोड का नाम लिखें!', 'danger'); return; }
+    STATE.modeLabels[code] = newName;
+    LS.setModeLabels(STATE.modeLabels);
+    if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
+    $('#renameModeModal').classList.remove('open');
+    updateModeDropdownsAndTabs();
+    updateModeButtonDisplay();
+    if (STATE.serverData) renderReportTables(STATE.serverData, false);
+    setStatus(`Renamed ${code} to ${newName}`);
+  };
+  $('#renameModeCancelBtn').onclick = () => { $('#renameModeModal').classList.remove('open'); };
+
+  $('#rulesModeSelect').onchange = (e) => { buildRulesUI(e.target.value); };
+  $('#weightModeSelect').onchange = (e) => { buildWeightUI(e.target.value); };
+  $('#rulesRenameModeBtn').onclick = () => { openRenameModeModal(STATE.currentRulesTab); };
+  $('#weightRenameModeBtn').onclick = () => { openRenameModeModal(STATE.currentWeightTab); };
+
   $('#saveProjectBtn').onclick = () => {
     if (STATE.activeProjectId !== null) { saveActiveProjectToHistory(true); return; }
     if (!STATE.serverData) { showThemeAlert('सूचना', "⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाकर हिसाब निकालें!", 'danger'); return; }
@@ -2709,7 +2922,7 @@ function bindEvents(){
     list.unshift({
       id: Date.now(), partyName,
       dateStr: new Date().toLocaleString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }),
-      mode: STATE.mode, unitMode: STATE.unitMode, companyName: STATE.companyName,
+      mode: STATE.mode, modeLabel: getModeLabel(STATE.mode), unitMode: STATE.unitMode, companyName: STATE.companyName,
       glassMode: STATE.glassMode, sqftMode: STATE.sqftMode, weightMode: STATE.weightMode,
       serverData: deepClone(STATE.serverData),
       workspace: captureCurrentWorkspaceState(false)
@@ -2755,12 +2968,7 @@ function bindEvents(){
   $('#directStockBtn').onclick = () => { loadDynamicStockModal(); $('#stockModal').classList.add('open'); };
   $('#languageSelect').onchange = (e) => { STATE.lang = e.target.value; LS.setLang(STATE.lang); saveInputs(); applyLanguageUI(); if (STATE.serverData) renderReportTables(STATE.serverData, false); };
 
-  const modeBtn = $('#modeBtn');
-  if (modeBtn) modeBtn.onclick = (e) => { e.stopPropagation(); $('#modeDropdown').classList.toggle('open'); };
-
   document.addEventListener('click', (e) => {
-    const dropdown = $('#modeDropdown'), mBtn = $('#modeBtn');
-    if (dropdown && dropdown.classList.contains('open') && !dropdown.contains(e.target) && e.target !== mBtn) dropdown.classList.remove('open');
     if (!e.target.closest('.hist-dots-btn')) $$('.hist-dots-menu.open').forEach(m => m.classList.remove('open'));
   });
   
@@ -2802,10 +3010,13 @@ function bindEvents(){
   $('#cancelCustomMode').onclick = () => $('#addCustomModal').classList.remove('open');
 
   $('#saveNewCustomMode').onclick = () => {
-    const name = $('#customModeName').value.trim().toUpperCase().replace(/[^A-Z0-9_\-]/g, '');
-    if (!name) { showThemeAlert('नाम लिखें', '⚠️ कृपया कस्टम विंडो का नाम दर्ज करें!', 'danger'); return; }
+    const rawDisplay = $('#customModeName').value.trim();
+    const name = rawDisplay.toUpperCase().replace(/[^A-Z0-9_\-]/g, '') || ('C' + (STATE.customModes.length + 1));
+    if (!rawDisplay) { showThemeAlert('नाम लिखें', '⚠️ कृपया कस्टम विंडो का नाम दर्ज करें!', 'danger'); return; }
     const trackArch = $('#customTrackArchitecture').value, selectedProfiles = $$('#customProfilesChecklist input:checked').map(c => c.value), hasJali = $('#customIncludeJali').checked;
     if (!STATE.customModes.includes(name)) { STATE.customModes.push(name); LS.setCustomModes(STATE.customModes); }
+    STATE.modeLabels[name] = rawDisplay; LS.setModeLabels(STATE.modeLabels);
+
     const actualProfiles = [];
     selectedProfiles.forEach(p => { if (p === 'Clip') actualProfiles.push('ClipW', 'ClipH'); else actualProfiles.push(p); });
     const newRules = { trackType: trackArch, includedProfiles: actualProfiles, hasJali, glassQty: 2, glassW_offset: -4.1, glassH_offset: -4.1, arw: 500, lr: 100, jaliRate: hasJali ? 30 : 0, rubberWtFt: 0.025, rubberRate: 160 };
@@ -2825,20 +3036,19 @@ function bindEvents(){
     LS.setWeights(weightsAll);
     $('#addCustomModal').classList.remove('open');
     STATE.mode = name; STATE.currentRulesTab = name; STATE.currentWeightTab = name;
-    $('#modePill').textContent = `Mode: ${name}`; $('#modeBtn').textContent = `${name} Mode (मोड बदलें / Switch Mode)`;
-    updateModeDropdownsAndTabs(); saveInputs();
+    updateModeDropdownsAndTabs(); updateModeButtonDisplay(); buildRulesUI(name); saveInputs();
     if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
     setStatus('Custom window added — Press Calculate');
   };
 
   $('#deleteCustomModeBtn').onclick = () => {
     const active = STATE.currentRulesTab;
-    showThemeConfirm('कस्टम विंडो डिलीट करें?', `क्या आप कस्टम विंडो <strong>"${active}"</strong> को डिलीट करना चाहते हैं?`, () => {
+    showThemeConfirm('कस्टम विंडो डिलीट करें?', `क्या आप कस्टम विंडो <strong>"${getModeLabel(active)}"</strong> को डिलीट करना चाहते हैं?`, () => {
       STATE.customModes = STATE.customModes.filter(m => m !== active); LS.setCustomModes(STATE.customModes);
       delete STATE.customRules[active]; LS.setRules(STATE.customRules);
+      delete STATE.modeLabels[active]; LS.setModeLabels(STATE.modeLabels);
       STATE.mode = 'D3'; STATE.currentRulesTab = 'D3'; STATE.currentWeightTab = 'D3';
-      $('#modePill').textContent = `Mode: D3`; $('#modeBtn').textContent = `D3 Mode (मोड बदलें / Switch Mode)`;
-      updateModeDropdownsAndTabs(); buildRulesUI('D3'); saveInputs();
+      updateModeDropdownsAndTabs(); updateModeButtonDisplay(); buildRulesUI('D3'); saveInputs();
       if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
       setStatus('Custom window deleted — Press Calculate');
     });
@@ -2863,7 +3073,7 @@ function bindEvents(){
     STATE.customRules[active] = currentRules; LS.setRules(STATE.customRules); FORMULA_CACHE.clear();
     if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
     $('#rulesModal').classList.remove('open');
-    setStatus('Rules saved for ' + active + ' — Press Calculate');
+    setStatus('Rules saved for ' + getModeLabel(active) + ' — Press Calculate');
   };
 
   $('#weightSave').onclick = () => {
@@ -2872,25 +3082,56 @@ function bindEvents(){
     LS.setWeights(all);
     if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false);
     $('#weightModal').classList.remove('open');
-    setStatus('Weights saved for ' + active + ' — Press Calculate');
+    setStatus('Weights saved for ' + getModeLabel(active) + ' — Press Calculate');
   };
+
+  $('#pdfCustomerDisplayInput').addEventListener('input', (e) => {
+    const cVal = e.target.value.trim();
+    STATE.lastCustomerName = cVal;
+    const fInput = $('#pdfCustomNameInput');
+    if (fInput && fInput.dataset.manual !== 'true') {
+      const cleanC = cVal.replace(/[^a-zA-Z0-9_\-\u0900-\u097F ]/g, '').trim() || STATE.companyName;
+      fInput.value = `${cleanC}_${STATE.pendingPdfType === 'cut' ? 'CutReport' : 'Quotation'}.pdf`;
+    }
+  });
+  $('#pdfCustomNameInput').addEventListener('input', (e) => { e.target.dataset.manual = 'true'; });
 
   $('#pdfCutBtn').onclick = () => {
     if (!STATE.serverData) { showThemeAlert('सूचना', "⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!", 'danger'); return; }
-    STATE.pendingPdfType = 'cut'; STATE.pendingPdfSnapshot = null; $('#pdfCustomNameInput').value = `${STATE.companyName}_CutReport.pdf`; $('#pdfNameModal').classList.add('open');
+    STATE.pendingPdfType = 'cut'; STATE.pendingPdfSnapshot = null;
+    const defCust = STATE.activeProjectName || STATE.lastCustomerName || '';
+    $('#pdfCustomerDisplayInput').value = defCust;
+    const cleanC = (defCust || STATE.companyName).replace(/[^a-zA-Z0-9_\-\u0900-\u097F ]/g, '').trim() || 'WindowCraft';
+    $('#pdfCustomNameInput').value = `${cleanC}_CutReport.pdf`;
+    $('#pdfCustomNameInput').dataset.manual = 'false';
+    $('#pdfNameModal').classList.add('open');
   };
+
   $('#pdfBillBtn').onclick = () => {
     if (!STATE.serverData) { showThemeAlert('सूचना', "⚠️ कृपया पहले 'हिसाब लगाएं (Calculate Project)' बटन दबाएं!", 'danger'); return; }
-    STATE.pendingPdfType = 'bill'; STATE.pendingPdfSnapshot = null; $('#pdfCustomNameInput').value = `${STATE.companyName}_Quotation.pdf`; $('#pdfNameModal').classList.add('open');
+    STATE.pendingPdfType = 'bill'; STATE.pendingPdfSnapshot = null;
+    const defCust = STATE.activeProjectName || STATE.lastCustomerName || '';
+    $('#pdfCustomerDisplayInput').value = defCust;
+    const cleanC = (defCust || STATE.companyName).replace(/[^a-zA-Z0-9_\-\u0900-\u097F ]/g, '').trim() || 'WindowCraft';
+    $('#pdfCustomNameInput').value = `${cleanC}_Quotation.pdf`;
+    $('#pdfCustomNameInput').dataset.manual = 'false';
+    $('#pdfNameModal').classList.add('open');
   };
 
   $('#pdfConfirmBtn').onclick = () => {
-    const val = $('#pdfCustomNameInput').value.trim() || "WindowCraft_Report.pdf", snap = STATE.pendingPdfSnapshot, pdfType = STATE.pendingPdfType;
+    const val = $('#pdfCustomNameInput').value.trim() || "WindowCraft_Report.pdf";
+    const custName = $('#pdfCustomerDisplayInput').value.trim();
+    STATE.lastCustomerName = custName;
+    const snap = STATE.pendingPdfSnapshot, pdfType = STATE.pendingPdfType;
+    const metaToUse = snap?.meta ? { ...snap.meta, customerName: custName || snap.meta.customerName || '' } : {
+      companyName: STATE.companyName, mode: STATE.mode, unitMode: STATE.unitMode,
+      glassMode: STATE.glassMode, sqftMode: STATE.sqftMode, customerName: custName
+    };
     $('#pdfNameModal').classList.remove('open');
     AdMobBridge.showRewarded(() => {
       setTimeout(() => {
-        if (pdfType === 'cut') generateFabricationPDF(val, snap?.data || null, snap?.meta || null);
-        else generateBillPDF(val, snap?.data || null, snap?.meta || null);
+        if (pdfType === 'cut') generateFabricationPDF(val, snap?.data || null, metaToUse);
+        else generateBillPDF(val, snap?.data || null, metaToUse);
       }, 350);
     });
   };
@@ -2927,8 +3168,7 @@ window.onload = () => {
       hydrateView(false);
     }
 
-    $('#modePill').textContent = `Mode: ${STATE.mode}`;
-    $('#modeBtn').textContent = `${STATE.mode} Mode (मोड बदलें / Switch Mode)`;
+    updateModeButtonDisplay();
     AdMobBridge.showBanner();
     trackGAEvent('app_loaded', { window_mode: STATE.mode, unit_mode: STATE.unitMode });
     setStatus(STATE.activeProjectId ? `Editing: ${STATE.activeProjectName}` : 'Ready');
