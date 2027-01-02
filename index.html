@@ -171,24 +171,155 @@ h3{margin:12px 0 5px;font-size:0.95rem;font-weight:800;color:#000000;padding-bot
   font-size:0.80rem; font-weight:800; cursor:pointer; white-space:nowrap;
 }
 
-/* PROFESSIONAL LIST VIEW MODE PICKER & MODE SELECTOR BAR */
+/* PROFESSIONAL LIST VIEW MODE PICKER & APP-THEMED SELECT LISTS */
 .mode-list-container { display:flex; flex-direction:column; gap:8px; max-height:60vh; overflow-y:auto; padding-right:2px; }
 .mode-list-row {
   display:flex; align-items:center; justify-content:space-between; gap:8px;
-  background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px 12px;
-  cursor:pointer; transition:all 0.14s ease;
+  background:#ffffff; border:1.5px solid #cbd5e1; border-radius:12px; padding:11px 12px;
+  cursor:pointer; transition:all 0.14s ease; box-shadow:0 1px 3px rgba(15,23,42,0.04);
 }
-.mode-list-row.active { background:#eff6ff; border:2px solid #2563eb; box-shadow:0 3px 10px rgba(37, 99, 235, 0.15); }
+.mode-list-row.active { background:#eff6ff; border:2px solid #2563eb; box-shadow:0 3px 10px rgba(37, 99, 235, 0.16); }
 .mode-list-row:active { transform:scale(0.99); }
 .mode-list-info { display:flex; align-items:center; gap:8px; flex:1; min-width:0; }
-.mode-list-name { font-size:0.98rem; font-weight:800; color:#000000; word-break:break-word; }
+.mode-list-name { font-size:0.96rem; font-weight:800; color:#000000; word-break:break-word; }
 .mode-code-chip { background:#e2e8f0; color:#000000; font-family:monospace; font-size:0.75rem; font-weight:800; padding:2px 7px; border-radius:6px; flex-shrink:0; }
 .mode-list-row.active .mode-code-chip { background:#2563eb; color:#ffffff; }
 .mode-edit-btn {
-  background:#ffffff; border:1.5px solid #94a3b8; border-radius:9px; padding:6px 10px;
+  background:#f8fafc; border:1.5px solid #94a3b8; border-radius:9px; padding:6px 10px;
   font-size:0.82rem; font-weight:800; color:#000000; cursor:pointer; flex-shrink:0;
 }
 .mode-edit-btn:active { background:#e2e8f0; }
+
+/* FULL-PAGE APP-THEMED MODAL (FOR HOME MODE LIST) */
+.modal.fullpage-modal {
+  padding: 0 !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  overflow: hidden !important;
+  background: var(--bg);
+}
+.modal.fullpage-modal .box {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  zoom: 1 !important;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  box-shadow: none;
+  overflow: hidden;
+}
+.fullpage-header {
+  background: linear-gradient(135deg, #0a66c2 0%, #1a73e8 100%);
+  color: #ffffff;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(10, 102, 194, 0.25);
+  flex-shrink: 0;
+}
+.fullpage-close-btn {
+  background: rgba(220, 38, 38, 0.92);
+  color: #ffffff;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  border-radius: 10px;
+  padding: 6px 13px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.fullpage-close-btn:active { transform: scale(0.95); }
+.fullpage-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px 24px;
+  zoom: var(--ui-zoom);
+  -webkit-overflow-scrolling: touch;
+}
+.modal.fullpage-modal .mode-list-container {
+  max-height: none !important;
+  overflow-y: visible !important;
+  gap: 8px;
+}
+
+/* APP-THEMED CUSTOM SELECT TRIGGER (REPLACES ALL NATIVE OS DROPDOWNS) */
+.app-native-select-hidden { display: none !important; }
+.app-select-trigger {
+  width: 100%;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #000000;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.90rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  min-height: 40px;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+.app-select-trigger:focus, .app-select-trigger:active {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, .16);
+}
+.app-select-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-select-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  color: #0a66c2;
+}
+.mode-select-bar .app-select-trigger {
+  flex: 1;
+  min-width: 150px;
+  background: #ffffff;
+  font-size: 0.92rem;
+}
+.btn-arrow-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.22);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  margin-left: 2px;
+}
+.app-select-check-badge {
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  flex-shrink: 0;
+}
 
 .mode-select-bar {
   display:flex; gap:6px; align-items:center; margin-bottom:10px; background:#f1f5f9;
@@ -266,7 +397,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
 .modal{ position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15, 23, 42, 0.58); backdrop-filter:blur(4px); z-index:1000; display:none; justify-content:center; align-items:flex-start; padding:14px 8px; overflow-y:auto; overflow-x:hidden; }
 .modal.open{ display:flex; }
 .box{ background:#ffffff; border-radius:18px; padding:14px 12px; width:100%; max-width:560px; box-shadow:0 20px 45px rgba(15, 23, 42, 0.28); margin:0 auto; color:#000000; zoom:var(--ui-zoom); transform-origin:top center; }
-.modal h4{ font-size:1.04rem; font-weight:800; color:#000000; margin:0 0 8px; padding-bottom:6px; border-bottom:1.5px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center;}
+.modal h4{ font-size:1.04rem; font-weight:800; color:#000000; margin:0 0 8px; padding-bottom:6px; border-bottom:1.5px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center; gap:8px;}
 
 .wc-card { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; margin-bottom:9px; }
 .wc-card h4 { font-size:0.90rem; border-bottom:1px dashed #94a3b8; padding-bottom:4px; margin-bottom:7px; color:#000000; font-weight:800; }
@@ -378,7 +509,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
         <button id="unitModeBtn" class="btn b-action-2" type="button">📏 यूनिट बदलें (Unit: Inches / Sut)</button>
 
         <div class="btn-row-2">
-          <button id="modeBtn" class="btn" type="button">D3 Mode (मोड बदलें)</button>
+          <button id="modeBtn" class="btn" type="button"><span>D3 Mode (बदलें)</span><span class="btn-arrow-icon">▾</span></button>
           <button id="clearAllBtn" class="btn b-danger" type="button" data-confirming="false">🗑️ साफ़ करें (Clear All)</button>
         </div>
         
@@ -475,17 +606,19 @@ tr:nth-child(even) td{ background:#f8fafc; }
   </div>
 </main>
 
-<!-- LARGE LIST VIEW MODE PICKER MODAL -->
-<div id="modePickerModal" class="modal">
-  <div class="box" style="max-width:480px;">
-    <h4>
-      <span>🪟 विंडो मोड चुनें (Select Window Mode)</span>
-      <button id="modePickerCloseBtn" class="btn b-danger" type="button" style="width:auto; padding:5px 13px; font-size:0.82rem;">✖ बंद करें</button>
-    </h4>
-    <div class="modal-guide-banner">
-      💡 किसी भी मोड को चुनने के लिए उस पर टैप करें, या नाम बदलने के लिए सामने <strong>✏️ नाम बदलें</strong> दबाएं।
+<!-- FULL PAGE LIST VIEW MODE PICKER MODAL -->
+<div id="modePickerModal" class="modal fullpage-modal" style="z-index:1100;">
+  <div class="box">
+    <div class="fullpage-header">
+      <span style="font-size:1.02rem; font-weight:800;">🪟 विंडो मोड चुनें (Select Window Mode)</span>
+      <button id="modePickerCloseBtn" class="fullpage-close-btn" type="button">✖ बंद करें</button>
     </div>
-    <div id="modePickerList" class="mode-list-container"></div>
+    <div class="fullpage-body">
+      <div class="modal-guide-banner" style="margin-bottom:10px;">
+        💡 किसी भी मोड को चुनने के लिए उस पर टैप करें, या नाम बदलने के लिए सामने <strong>✏️ नाम</strong> दबाएं।
+      </div>
+      <div id="modePickerList" class="mode-list-container"></div>
+    </div>
   </div>
 </div>
 
@@ -514,6 +647,17 @@ tr:nth-child(even) td{ background:#f8fafc; }
       <button id="themeDialogCancelBtn" class="btn b-action-2" type="button">रद्द करें (Cancel)</button>
       <button id="themeDialogConfirmBtn" class="btn b-success" type="button">✔️ ठीक है (OK)</button>
     </div>
+  </div>
+</div>
+
+<!-- APP-THEMED SELECT LIST MODAL (REPLACES ALL NATIVE DROPDOWNS) -->
+<div id="appSelectModal" class="modal" style="z-index:2500;">
+  <div class="box" style="max-width:460px;">
+    <h4>
+      <span id="appSelectModalTitle">विकल्प चुनें (Select Option)</span>
+      <button id="appSelectModalCloseBtn" class="btn b-danger" type="button" style="width:auto; padding:5px 13px; font-size:0.82rem;">✖ बंद करें</button>
+    </h4>
+    <div id="appSelectList" class="mode-list-container" style="max-height:62vh;"></div>
   </div>
 </div>
 
@@ -599,7 +743,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
       <div class="row" style="grid-template-columns:1fr;">
         <div class="group">
           <label class="lbl" id="langSelectLbl">ऐप की भाषा चुनें (Select App Language):</label>
-          <select id="languageSelect" class="input" style="font-weight:800;">
+          <select id="languageSelect" class="input" style="font-weight:800;" data-modal-title="🌐 भाषा चुनें (Select App Language)">
             <option value="hi_en">हिन्दी + English (Bilingual - मिश्रित)</option>
             <option value="hi">केवल हिन्दी (Pure Hindi)</option>
             <option value="en">English (Pure English)</option>
@@ -633,7 +777,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
       <div class="row" style="margin-top:4px; grid-template-columns:1fr;">
         <div class="group">
           <label class="lbl" id="glassModeLbl">कांच बिलिंग मोड (Glass Area Calculation Mode):</label>
-          <select id="glassModeSelect" class="input" style="font-weight:800; color:#312e81;">
+          <select id="glassModeSelect" class="input" style="font-weight:800; color:#312e81;" data-modal-title="🪟 कांच बिलिंग मोड चुनें (Glass Mode)">
             <option value="normal_6step">1. सामान्य 6" स्टेप मोड (Normal 6" Step)</option>
             <option value="toughened_1inch">2. 1" टफ़न मोड (+1" Width & Height टफ़न ग्लास)</option>
             <option value="toughened_2inch">3. 2" टफ़न मोड (+2" Width & Height टफ़न ग्लास)</option>
@@ -675,8 +819,8 @@ tr:nth-child(even) td{ background:#f8fafc; }
   </div>
 </div>
 
-<!-- RULES MODAL (PROFESSIONAL MODE DROPDOWN BAR) -->
-<div id="rulesModal" class="modal">
+<!-- RULES MODAL (APP-THEMED SELECT BAR) -->
+<div id="rulesModal" class="modal" style="z-index:1100;">
   <div class="box" style="max-width:580px;">
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #cbd5e1; padding-bottom:6px; margin-bottom:6px;">
       <h4 id="rulesModalHeader" style="border-bottom:none; margin-bottom:0; font-size:1.00rem;">📐 विंडो रूल्स और कटिंग फ़ॉर्मूला (Window Rules)</h4>
@@ -686,7 +830,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
     </div>
 
     <div class="mode-select-bar">
-      <select id="rulesModeSelect" class="input"></select>
+      <select id="rulesModeSelect" class="input" data-modal-title="📐 रूल्स के लिए मोड चुनें (Select Mode)"></select>
       <button id="rulesRenameModeBtn" class="mode-bar-btn" type="button" title="मोड का नाम बदलें">✏️ नाम</button>
       <button id="addCustomModeBtn" class="btn b-success" type="button" style="width:auto; padding:8px 12px; font-size:0.80rem;">➕ नया मोड</button>
     </div>
@@ -702,7 +846,7 @@ tr:nth-child(even) td{ background:#f8fafc; }
 </div>
 
 <!-- ADD CUSTOM MODAL -->
-<div id="addCustomModal" class="modal">
+<div id="addCustomModal" class="modal" style="z-index:1200;">
   <div class="box">
     <h4 id="addCustomModalHeader">➕ नई विंडो / कस्टम मोड बनाएं (Add Custom Window)</h4>
     <div class="wc-card">
@@ -712,9 +856,9 @@ tr:nth-child(even) td{ background:#f8fafc; }
           <input id="customModeName" class="input" type="text" placeholder="e.g. C2, 3TRACK-HEAVY" />
         </div>
       </div>
-      <div style="margin-top:6px; margin-bottom:6px;">
+      <div class="group" style="margin-top:6px; margin-bottom:6px;">
         <label class="lbl">ट्रैक का प्रकार (Track Architecture):</label>
-        <select id="customTrackArchitecture" class="input" style="font-weight:700;">
+        <select id="customTrackArchitecture" class="input" style="font-weight:700;" data-modal-title="🏗️ ट्रैक का प्रकार चुनें (Track Architecture)">
           <option value="sameOuter">1. चारों तरफ एक जैसी ट्रैक (Domal Style - 1 Track Bin)</option>
           <option value="topSidesBottom">2. 3 साइड टॉप + 1 बॉटम ट्रैक (N2/N3 Style - 2 Track Bins)</option>
           <option value="topBottomSides">3. टॉप/बॉटम + साइड्स अलग (2+2 Style - 2 Track Bins)</option>
@@ -743,12 +887,12 @@ tr:nth-child(even) td{ background:#f8fafc; }
   </div>
 </div>
 
-<!-- WEIGHT MODAL (PROFESSIONAL MODE DROPDOWN BAR) -->
-<div id="weightModal" class="modal">
+<!-- WEIGHT MODAL (APP-THEMED SELECT BAR) -->
+<div id="weightModal" class="modal" style="z-index:1100;">
   <div class="box">
     <h4 id="weightModalHeader">⚖️ प्रोफाइल बार वजन (Bar Weight - Kg per 16 Ft Bar)</h4>
     <div class="mode-select-bar">
-      <select id="weightModeSelect" class="input"></select>
+      <select id="weightModeSelect" class="input" data-modal-title="⚖️ वजन के लिए मोड चुनें (Select Mode)"></select>
       <button id="weightRenameModeBtn" class="mode-bar-btn" type="button" title="मोड का नाम बदलें">✏️ नाम</button>
     </div>
     <div id="wcBody"></div>
@@ -1526,6 +1670,86 @@ function showThemeConfirm(title, msg, onConfirm, confirmText = '🗑️ हा�
   modal.classList.add('open');
 }
 
+// ==========================================
+// APP-THEMED SELECT LIST CONTROLLER
+// ==========================================
+function syncAppSelect(selectEl) {
+  if (!selectEl || !selectEl._appTrigger) return;
+  const textEl = selectEl._appTrigger.querySelector('.app-select-text');
+  if (!textEl) return;
+  const selOpt = selectEl.options[selectEl.selectedIndex] || selectEl.options[0];
+  textEl.textContent = selOpt ? selOpt.textContent : '—';
+}
+
+function syncAllAppSelects(root = document) {
+  $$('select', root).forEach(sel => {
+    if (!sel.dataset.native) syncAppSelect(sel);
+  });
+}
+
+function openAppSelectModal(selectEl) {
+  const modal = $('#appSelectModal');
+  const listWrap = $('#appSelectList');
+  const titleEl = $('#appSelectModalTitle');
+  if (!modal || !listWrap || !selectEl) return;
+
+  let modalTitle = selectEl.dataset.modalTitle || '';
+  if (!modalTitle) {
+    const grp = selectEl.closest('.group');
+    const lbl = grp ? grp.querySelector('.lbl') : null;
+    modalTitle = lbl ? lbl.textContent.replace(/[:：]\s*$/, '').trim() : 'विकल्प चुनें (Select Option)';
+  }
+  titleEl.textContent = modalTitle;
+  listWrap.innerHTML = '';
+
+  const currentVal = selectEl.value;
+  Array.from(selectEl.options).forEach(opt => {
+    const isActive = opt.value === currentVal;
+    const row = document.createElement('div');
+    row.className = 'mode-list-row' + (isActive ? ' active' : '');
+    const safeText = String(opt.textContent || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    row.innerHTML = `
+      <div class="mode-list-info">
+        <span class="mode-list-name">${safeText}</span>
+      </div>
+      ${isActive ? '<span class="app-select-check-badge">✓ Selected</span>' : ''}
+    `;
+    row.onclick = () => {
+      selectEl.value = opt.value;
+      syncAppSelect(selectEl);
+      modal.classList.remove('open');
+      selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    listWrap.appendChild(row);
+  });
+
+  modal.classList.add('open');
+}
+
+function initAppSelects(root = document) {
+  $$('select', root).forEach(selectEl => {
+    if (selectEl.dataset.native === 'true') return;
+    if (!selectEl._appTrigger) {
+      selectEl.classList.add('app-native-select-hidden');
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'app-select-trigger';
+      trigger.innerHTML = `
+        <span class="app-select-text"></span>
+        <span class="app-select-arrow" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      `;
+      trigger.onclick = () => openAppSelectModal(selectEl);
+      selectEl.parentNode.insertBefore(trigger, selectEl.nextSibling);
+      selectEl._appTrigger = trigger;
+    }
+    syncAppSelect(selectEl);
+  });
+}
+
 (function safeDataMigration() {
   try {
     const existingRules = JSON.parse(localStorage.getItem('fs_customRules') || '{}');
@@ -1706,7 +1930,7 @@ function applyWorkspaceState(snap) {
 
   saveInputs(); updateModeDropdownsAndTabs(); updateHeaderCompany(); applyLanguageUI();
   updateWeightButtonLabel(); updateGlassModeButtonLabel(); updateSqftButtonLabel();
-  updateModeButtonDisplay();
+  updateModeButtonDisplay(); syncAllAppSelects();
 
   if (STATE.serverData) renderReportTables(STATE.serverData, false);
   else clearReportView();
@@ -1714,8 +1938,9 @@ function applyWorkspaceState(snap) {
 
 function updateModeButtonDisplay() {
   const lbl = getModeLabel(STATE.mode);
+  const safeLbl = lbl.replace(/</g, '&lt;').replace(/>/g, '&gt;');
   if ($('#modePill')) $('#modePill').textContent = `Mode: ${lbl}`;
-  if ($('#modeBtn')) $('#modeBtn').textContent = `${lbl} (बदलें)`;
+  if ($('#modeBtn')) $('#modeBtn').innerHTML = `<span>${safeLbl} (बदलें)</span><span class="btn-arrow-icon">▾</span>`;
 }
 
 function updateActiveProjectBannerUI() {
@@ -1818,7 +2043,7 @@ window.addEventListener('focus', () => { applyScreenZoom(LS.getZoom()); });
 
 function updateGlassModeButtonLabel() {
   const btn = $('#glassModeBtn'), select = $('#glassModeSelect');
-  if (select) select.value = STATE.glassMode;
+  if (select) { select.value = STATE.glassMode; syncAppSelect(select); }
   if (!btn) return;
   const l = STATE.lang;
   if (STATE.glassMode === 'toughened_1inch') { btn.textContent = l === 'hi' ? 'कांच: 1" टफ़न (+1")' : 'Glass: 1" Tuffen (+1")'; btn.className = 'toggle-pill active-blue'; }
@@ -1828,7 +2053,7 @@ function updateGlassModeButtonLabel() {
 
 function applyLanguageUI() {
   const l = STATE.lang || 'hi_en';
-  if ($('#languageSelect')) $('#languageSelect').value = l;
+  if ($('#languageSelect')) { $('#languageSelect').value = l; syncAppSelect($('#languageSelect')); }
   const isEditingProj = STATE.activeProjectId !== null;
 
   if (l === 'hi') {
@@ -2015,11 +2240,11 @@ function openRenameModeModal(code) {
   setTimeout(() => { if ($('#renameModeInput')) $('#renameModeInput').focus(); }, 80);
 }
 
-// PROFESSIONAL LIST VIEW + DROPDOWN MODE SELECTORS (NO CROWDED TABS)
+// FULL-PAGE MODE PICKER + APP-THEMED SELECT OPTIONS
 function updateModeDropdownsAndTabs(){
   const modes = getAllModesList();
 
-  // 1. Home Page Large List View Modal
+  // 1. Home Page Full-Page List View Modal
   const listWrap = $('#modePickerList');
   if (listWrap) {
     listWrap.innerHTML = '';
@@ -2051,7 +2276,7 @@ function updateModeDropdownsAndTabs(){
     });
   }
 
-  // 2. Cutting Rules Professional Select Dropdown
+  // 2. Cutting Rules App-Themed Select
   const rSel = $('#rulesModeSelect');
   if (rSel) {
     rSel.innerHTML = '';
@@ -2062,9 +2287,11 @@ function updateModeDropdownsAndTabs(){
       if (m === STATE.currentRulesTab) opt.selected = true;
       rSel.appendChild(opt);
     });
+    initAppSelects(rSel.parentNode);
+    syncAppSelect(rSel);
   }
 
-  // 3. Profile Weights Professional Select Dropdown
+  // 3. Profile Weights App-Themed Select
   const wSel = $('#weightModeSelect');
   if (wSel) {
     wSel.innerHTML = '';
@@ -2075,6 +2302,8 @@ function updateModeDropdownsAndTabs(){
       if (m === STATE.currentWeightTab) opt.selected = true;
       wSel.appendChild(opt);
     });
+    initAppSelects(wSel.parentNode);
+    syncAppSelect(wSel);
   }
 }
 
@@ -2406,7 +2635,7 @@ function getProfileNiceName(k) {
 
 function buildRulesUI(tabMode){
   STATE.currentRulesTab = tabMode;
-  if ($('#rulesModeSelect')) $('#rulesModeSelect').value = tabMode;
+  if ($('#rulesModeSelect')) { $('#rulesModeSelect').value = tabMode; syncAppSelect($('#rulesModeSelect')); }
 
   const defaults = DEFAULT_RULES_CONFIG[tabMode] || DEFAULT_RULES_CONFIG.D3, custom = STATE.customRules[tabMode] || {};
   const body = $("#rulesBody"); body.innerHTML = "";
@@ -2463,13 +2692,13 @@ function buildRulesUI(tabMode){
   glassCard.innerHTML = `<h4>🪟 2. कांच कटिंग नियम (Glass Base & +/- Offset)</h4>
     <div class="glass-base-box">
       <div class="glass-base-grid">
-        <div class="group"><label class="lbl">चौड़ाई किस से (Width Base):</label><select class="input wc-field" data-type="glassW_base">${wSelectHtml}</select></div>
+        <div class="group"><label class="lbl">चौड़ाई किस से (Width Base):</label><select class="input wc-field" data-type="glassW_base" data-modal-title="🪟 चौड़ाई का आधार चुनें (Width Base)">${wSelectHtml}</select></div>
         <div class="group"><label class="lbl">चौड़ाई (+/- Sut):</label><input class="input wc-field" data-type="glassW_offset" type="text" value="${isMM ? safeFix(glassWOff * 25.4, 1) : fmtSutOffset(glassWOff)}" placeholder="e.g. -4.1" /></div>
       </div>
     </div>
     <div class="glass-base-box" style="margin-bottom:0;">
       <div class="glass-base-grid">
-        <div class="group"><label class="lbl">ऊंचाई किस से (Height Base):</label><select class="input wc-field" data-type="glassH_base">${hSelectHtml}</select></div>
+        <div class="group"><label class="lbl">ऊंचाई किस से (Height Base):</label><select class="input wc-field" data-type="glassH_base" data-modal-title="🪟 ऊंचाई का आधार चुनें (Height Base)">${hSelectHtml}</select></div>
         <div class="group"><label class="lbl">ऊंचाई (+/- Sut):</label><input class="input wc-field" data-type="glassH_offset" type="text" value="${isMM ? safeFix(glassHOff * 25.4, 1) : fmtSutOffset(glassHOff)}" placeholder="e.g. -4.1" /></div>
       </div>
     </div>`;
@@ -2491,18 +2720,21 @@ function buildRulesUI(tabMode){
     const stockExtra = isTrackStrip ? `<div class="row" style="margin-top:4px; grid-template-columns:1fr 1fr;"><div class="group"><label class="lbl">पट्टी लंबाई</label><input class="input wc-prof-part" data-type="TrackStrip" data-prop="stockLen" type="number" step="0.25" value="${isMM ? safeFix((cur.stockLen ?? 192) * 25.4, 1) : (cur.stockLen ?? 192)}" /></div><div class="group"><label class="lbl">पट्टी भाव (₹/Bar)</label><input class="input wc-prof-part" data-type="TrackStrip" data-prop="rate" type="number" value="${cur.rate ?? 800}" /></div></div>` : '';
     card.innerHTML = `<h4>📐 ${secNum++}. ${titles[key] || key}</h4>
       <div class="grid-4">
-        <div class="group"><label class="lbl">आधार</label><select class="input wc-prof-part" data-type="${key}" data-prop="base"><option value="W" ${chosenBase === 'W' ? 'selected' : ''}>चौड़ाई (W)</option><option value="H" ${chosenBase === 'H' ? 'selected' : ''}>ऊंचाई (H)</option></select></div>
+        <div class="group"><label class="lbl">आधार</label><select class="input wc-prof-part" data-type="${key}" data-prop="base" data-modal-title="📐 आधार चुनें (${titles[key] || key})"><option value="W" ${chosenBase === 'W' ? 'selected' : ''}>चौड़ाई (W)</option><option value="H" ${chosenBase === 'H' ? 'selected' : ''}>ऊंचाई (H)</option></select></div>
         <div class="group"><label class="lbl">माइनस सूत</label><input class="input wc-prof-part" data-type="${key}" data-prop="offset" type="text" value="${offDisp}" /></div>
         <div class="group"><label class="lbl">भाग</label><input class="input wc-prof-part" data-type="${key}" data-prop="divisor" type="number" step="any" min="0" value="${chosenDivisor}" /></div>
         <div class="group"><label class="lbl">कुल पीस (Qty)</label><input class="input wc-prof-part" data-type="${key}" data-prop="qty" type="number" min="0" value="${curQtyVal}" /></div>
       </div>${stockExtra}`;
     body.appendChild(card);
   });
+
+  // Upgrade all newly added dynamic selects inside #rulesBody to App-Themed Select Lists
+  initAppSelects(body);
 }
 
 function buildWeightUI(tabMode){
   STATE.currentWeightTab = tabMode;
-  if ($('#weightModeSelect')) $('#weightModeSelect').value = tabMode;
+  if ($('#weightModeSelect')) { $('#weightModeSelect').value = tabMode; syncAppSelect($('#weightModeSelect')); }
   const weightsAll = LS.getWeights(), stored = weightsAll[tabMode] || {}, defaults = DEFAULT_WEIGHTS[tabMode] || {}, body = $("#wcBody");
   body.innerHTML = "";
   getWeightTypesForMode(tabMode).forEach(tp => {
@@ -2868,6 +3100,7 @@ function bindEvents(){
   };
   $('#updateActiveProjectBtn').onclick = () => { saveActiveProjectToHistory(true); };
   $('#exitProjectEditBtn').onclick = () => { exitProjectEditMode(false); };
+  $('#appSelectModalCloseBtn').onclick = () => { $('#appSelectModal').classList.remove('open'); };
 
   ['#sizesInput', '#lcInput', '#mrcInput', '#grInput', '#woolpileRateInput', '#companyNameInput'].forEach(sel => {
     const el = $(sel);
@@ -2880,10 +3113,12 @@ function bindEvents(){
     }
   });
 
-  // MODE PICKER MODAL (LARGE LIST VIEW) + RENAME MODE
+  // MODE PICKER MODAL (FULL PAGE LIST VIEW) + RENAME MODE
   $('#modeBtn').onclick = () => {
     updateModeDropdownsAndTabs();
     $('#modePickerModal').classList.add('open');
+    const body = $('#modePickerModal .fullpage-body');
+    if (body) body.scrollTop = 0;
   };
   $('#modePickerCloseBtn').onclick = () => { $('#modePickerModal').classList.remove('open'); };
 
@@ -2898,6 +3133,7 @@ function bindEvents(){
     $('#renameModeModal').classList.remove('open');
     updateModeDropdownsAndTabs();
     updateModeButtonDisplay();
+    syncAllAppSelects();
     if (STATE.serverData) renderReportTables(STATE.serverData, false);
     setStatus(`Renamed ${code} to ${newName}`);
   };
@@ -2996,7 +3232,7 @@ function bindEvents(){
     hydrateView(false);
   };
 
-  $('#settingsBtn').onclick = () => $('#settingsModal').classList.add('open');
+  $('#settingsBtn').onclick = () => { syncAllAppSelects($('#settingsModal')); $('#settingsModal').classList.add('open'); };
   $('#settingsClose').onclick = () => { $('#settingsModal').classList.remove('open'); saveInputs(); updateHeaderCompany(); if (STATE.activeProjectId !== null) saveActiveProjectToHistory(false); setStatus('Settings saved — Press Calculate'); };
 
   $('#modalRulesBtn').onclick = () => { STATE.currentRulesTab = STATE.mode; updateModeDropdownsAndTabs(); buildRulesUI(STATE.currentRulesTab); $('#rulesModal').classList.add('open'); };
@@ -3006,7 +3242,7 @@ function bindEvents(){
   $('#stockSave').onclick = saveStockModal;
   $('#rulesClose').onclick = () => $('#rulesModal').classList.remove('open');
   $('#weightClose').onclick = () => $('#weightModal').classList.remove('open');
-  $('#addCustomModeBtn').onclick = () => $('#addCustomModal').classList.add('open');
+  $('#addCustomModeBtn').onclick = () => { syncAppSelect($('#customTrackArchitecture')); $('#addCustomModal').classList.add('open'); };
   $('#cancelCustomMode').onclick = () => $('#addCustomModal').classList.remove('open');
 
   $('#saveNewCustomMode').onclick = () => {
@@ -3140,8 +3376,10 @@ function bindEvents(){
 
 window.onload = () => {
   try {
+    initAppSelects(document);
     loadInputs(); updateModeDropdownsAndTabs(); bindEvents(); applyLanguageUI(); updateHeaderCompany(); updateUnitUI();
     updateWeightButtonLabel(); updateGlassModeButtonLabel(); updateSqftButtonLabel();
+    syncAllAppSelects(document);
 
     const activeId = LS.getActiveProjectId();
     if (activeId) {
